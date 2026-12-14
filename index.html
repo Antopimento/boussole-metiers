@@ -284,6 +284,7 @@ footer{max-width:880px;margin:0 auto;padding:10px max(4vw,16px) 40px;color:var(-
 <script src="metiers_master.js"></script>
 <script src="grandes_ecoles.js"></script>
 <script src="ecoles.js"></script>
+<script src="questions2.js"></script>
 <script>
 {
 /* ---------- icônes ---------- */
@@ -332,10 +333,20 @@ const MODES={st:["Stage","Collège ou lycée : trouver où faire mon stage ou un
 const LIST=()=>MODE==='m'?JM:MODE==='st'?J:J.filter(j=>PS.P[j[0]]);
 
 /* ---------- état (sauvegardé sur l'appareil uniquement) ---------- */
-let MODE='pb',Q=byMode('pb'),i=0,ans=Array(Q.length).fill(null),zone='',screen='intro';
+/* Tirage des questions : pour chaque partie, autant de questions que dans la 1re série, prises au hasard
+   parmi les deux séries (questions.js + questions2.js), dans un ordre mélangé. Les questions FIXES sont toujours posées. */
+const FIXES=[/^Les matières que tu aimes vraiment/,/^Ta filière ou tes spécialités/,/^Pour te former/,/^Une classe prépa/,/^Te former en alternance/,/^Ta licence ou ton domaine/,/^Juste après le master/,/^Faire ton master en alternance/,/^Les matières que tu préfères/,/^Tu es en/,/^Deux ans de prépa ECG/,/^Le salaire, pour toi/,/^Étudier en alternance/];
+const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a};
+function drawQ(m){const all=byMode(m),parts=[...new Set(all.map(q=>q.s))],out=[];
+  for(const p of parts){const pool=all.filter(q=>q.s===p),n=pool.filter(q=>!q.b).length,fix=pool.filter(q=>FIXES.some(r=>r.test(q.q)));
+    out.push(...mix([...fix,...mix(pool.filter(q=>!fix.includes(q))).slice(0,Math.max(0,n-fix.length))]))}
+  return out}
+let MODE='pb',Q=drawQ('pb'),i=0,ans=Array(Q.length).fill(null),zone='',screen='intro';
 const blank=()=>Array(Q.length).fill(null);
-const save=()=>{try{localStorage.setItem('bm-state2',JSON.stringify({MODE,zone,ans,i}))}catch(e){}};
-try{const s=JSON.parse(localStorage.getItem('bm-state2')||'null');if(s&&MODES[s.MODE]){MODE=s.MODE;Q=byMode(MODE);zone=s.zone||'';ans=Array.isArray(s.ans)&&s.ans.length===Q.length?s.ans:blank();i=Math.min(s.i|0,Q.length-1)}}catch(e){}
+const save=()=>{try{localStorage.setItem('bm-state3',JSON.stringify({MODE,zone,ans,i,ids:Q.map(q=>QB.indexOf(q))}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('bm-state3')||'null');if(s&&MODES[s.MODE]){MODE=s.MODE;const back=Array.isArray(s.ids)?s.ids.map(k=>QB[k]):[];
+  if(back.length&&back.every(q=>q&&(q.modes||'st pb m').split(' ').includes(MODE))){Q=back;ans=Array.isArray(s.ans)&&s.ans.length===Q.length?s.ans:blank()}else{Q=drawQ(MODE);ans=blank()}
+  zone=s.zone||'';i=Math.min(s.i|0,Q.length-1)}}catch(e){}
 
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -385,7 +396,7 @@ function intro(){
     sg.onpointerdown=e=>{const li=e.target.closest('li');if(li){e.preventDefault();pick(list[+li.dataset.k])}};
     z.onblur=()=>setTimeout(()=>{list=[];draw()},120);
     if(z.value)status();
-    document.getElementById('go').onclick=()=>{Q=byMode(MODE);ans=blank();zone=z.value.trim();i=0;save();dataFor(MODE);ask()};
+    document.getElementById('go').onclick=()=>{Q=drawQ(MODE);ans=blank();zone=z.value.trim();i=0;save();dataFor(MODE);ask()};
     const r=document.getElementById('resume');if(r)r.onclick=()=>{zone=z.value.trim();dataFor(MODE);ask()};
     const s=document.getElementById('seeres');if(s)s.onclick=()=>{zone=z.value.trim();save();result()};
   });
