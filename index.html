@@ -65,7 +65,7 @@ h1{font:800 clamp(38px,8.5vw,76px)/.98 var(--disp);letter-spacing:-.035em;margin
 .step+.step,.modes+.step{margin-top:28px}
 .step .n{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--ink);color:var(--bg);font:800 14px var(--disp)}
 .step h2{margin:0;font:700 21px/1.2 var(--disp);letter-spacing:-.015em}
-.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mc{position:relative;display:grid;align-content:start;gap:6px;text-align:left;padding:16px;border:1.5px solid var(--line);border-radius:18px;background:var(--card2);cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
 .mc:hover{transform:translateY(-2px);box-shadow:var(--sh)}
 .mc .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--track);margin-bottom:6px;transition:background .2s,color .2s}
@@ -203,6 +203,35 @@ footer{max-width:880px;margin:0 auto;padding:10px max(4vw,16px) 40px;color:var(-
 .maint h1{font-size:clamp(30px,6vw,46px);margin:0 0 12px}
 .loading{display:grid;place-items:center;gap:14px;min-height:50dvh;color:var(--soft)}
 .spin{width:36px;height:36px;border-radius:50%;border:3px solid var(--track);border-top-color:var(--a2);animation:rot .8s linear infinite}
+/* parcours grandes écoles */
+.sal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 4px}
+.sal div{padding:9px 10px;border-radius:12px;background:var(--track);display:grid;gap:2px}
+.sal small{font-size:11.5px;color:var(--soft);font-weight:600}
+.sal b{font:700 16px/1.15 var(--disp);font-variant-numeric:tabular-nums}
+.sal div.hi{background:color-mix(in srgb,var(--a3) 14%,var(--track))}
+.meta2{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:6px}
+.meta2 b{color:var(--ink);font-weight:700}
+.prio{display:grid;gap:18px}
+.prio label{display:grid;gap:8px;font-weight:600;font-size:14.5px}
+.prio .lr{display:flex;justify-content:space-between;color:var(--soft);font-size:12.5px;font-weight:600}
+.prio input[type=range]{width:100%;accent-color:var(--a3);height:28px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.seg button{border:1.5px solid var(--line);background:var(--card2);border-radius:99px;padding:7px 13px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--soft)}
+.seg button.on{border-color:transparent;background:var(--ink);color:var(--bg)}
+.xp{display:grid;gap:4px}
+.xr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 12px;border-radius:12px;font-size:14px}
+.xr:nth-child(odd){background:var(--track)}
+.xr .n b{display:block;font-weight:700}.xr .n small{color:var(--soft);font-size:12px}
+.xr .bar{display:grid;gap:4px}.xr .bar span{font:700 15px var(--disp);font-variant-numeric:tabular-nums}
+.xr .bar i{display:block;height:6px;border-radius:99px;background:var(--grad)}
+.xr .m{font-weight:700;font-size:13px;color:var(--a3);text-align:right;font-variant-numeric:tabular-nums}
+.xh{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;background:none!important;padding-top:0;padding-bottom:4px}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.routes div{padding:14px;border-radius:14px;background:var(--track);font-size:13.5px;line-height:1.45;color:var(--soft)}
+.routes b{display:block;color:var(--ink);font:700 15.5px/1.25 var(--disp);margin-bottom:4px}
+.routes div.hi{background:color-mix(in srgb,var(--a3) 14%,var(--track))}
+@media(max-width:700px){.sal{grid-template-columns:repeat(2,minmax(0,1fr))}.routes{grid-template-columns:1fr}.xr{grid-template-columns:minmax(0,1fr) auto}.xr .bar{grid-column:1/-1;grid-row:2}.xh .hs{display:none}}
+
 @media(max-width:700px){.modes,.feats{grid-template-columns:1fr}.mc{grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}.mc .ic{grid-row:1/3;margin:0}.grid2{grid-template-columns:1fr}.feats{grid-template-columns:repeat(3,minmax(0,1fr))}.feat{padding:14px}.feat b{font-size:21px}.feat span{font-size:12.5px}}
 @media(max-width:560px){.rhero{grid-template-columns:1fr}.rhero svg.cmp{width:110px;height:110px;order:-1}.ring{width:50px;height:50px}.qnav .kbd{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
@@ -228,6 +257,7 @@ footer{max-width:880px;margin:0 auto;padding:10px max(4vw,16px) 40px;color:var(-
 <script src="questions.js"></script>
 <script src="metiers.js"></script>
 <script src="metiers_master.js"></script>
+<script src="grandes_ecoles.js"></script>
 <script>
 {
 /* ---------- icônes ---------- */
@@ -237,6 +267,7 @@ const I={
   pin:ic('<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>'),
   bag:ic('<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7M3 13h18"/>'),
   cap:ic('<path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5M22 9.5V15"/>'),
+  chart:ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
   book:ic('<path d="M4 4.5h5.5A2.5 2.5 0 0 1 12 7v13a2 2 0 0 0-2-2H4z"/><path d="M20 4.5h-5.5A2.5 2.5 0 0 0 12 7v13a2 2 0 0 1 2-2h6z"/>'),
   check:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),down:ic('<path d="M6 9l6 6 6-6"/>'),
   share:ic('<path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'),
@@ -256,8 +287,8 @@ const nrm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().rep
 function load(){ready=fetch('communes.txt').then(r=>r.text()).then(c=>{CM=c.split('\n').filter(Boolean).map(x=>{const p=x.split('|');return{n:p[0],d:p[1],k:nrm(p[0]),cps:p[2].split(' '),la:+p[3],lo:+p[4],pop:+p[5]||0}}).sort((a,b)=>b.pop-a.pop)}).catch(()=>{})}
 function loadF(){return fReady||(fReady=fetch('formations.json').then(r=>r.json()).then(f=>{F=f;LR=f.L.map(()=>[]);for(const t of f.R.split(' ')){const p=t.split('.');LR[+p[0]].push([+p[1],+p[2]])}}).catch(()=>{fReady=null}))}
 function loadPS(){return pReady||(pReady=fetch('parcoursup.json').then(r=>r.json()).then(p=>{PR=p.R.split(' ').map(t=>t.split('.').map(Number));for(const k in p.P){let s=0;p.P[k]=p.P[k].map(d=>s+=d)}PS=p}).catch(()=>{pReady=null}))}
-const dataFor=m=>m==='pb'?loadPS():loadF();
-const hasData=()=>MODE==='pb'?!!PS:!!F;
+const dataFor=m=>m==='pb'||m==='ge'?loadPS():loadF();
+const hasData=()=>MODE==='pb'||MODE==='ge'?!!PS:!!F;
 function geo(q){if(!CM)return null;q=String(q||'').trim();if(!q)return null;const dm=q.match(/\((\w{2,3})\)\s*$/),dep=dm&&dm[1];q=q.replace(/\([^)]*\)\s*$/,'').trim();const d=q.replace(/\s/g,'');if(/^\d{5}$/.test(d))return CM.find(c=>c.cps.includes(d))||null;const k=nrm(q).replace(/^(paris|lyon|marseille) \d+.*$/,'$1');const ok=c=>!dep||c.d===dep;return CM.find(c=>c.k===k&&ok(c))||(k.length>2&&CM.find(c=>c.k.startsWith(k)&&ok(c)))||null}
 function sugg(q){if(!CM)return[];const k=nrm(q),t=q.trim();if(k.length<2)return[];const out=[];for(const c of CM){if(c.k.startsWith(k)||(/^\d{2,5}$/.test(t)&&c.cps.some(p=>p.startsWith(t)))){out.push(c);if(out.length>=7)break}}return out}
 const nice=t=>t===t.toUpperCase()?t.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu,(m,p,c)=>p+c.toUpperCase()).replace(/\b(D|De|Des|Du|La|Le|Les|Et|En|Au|Aux)\b/g,w=>w.toLowerCase()).replace(/^./,c=>c.toUpperCase()):t;
@@ -270,7 +301,7 @@ function near(name,la,lo){const out={A:[],S:[],P:[]},seen=new Set();
 const T=[["M","Manuel"],["A","Analytique"],["O","Organisateur"],["R","Relationnel"],["C","Créatif"]];
 const IA={f:["Résiste bien à l'IA","ia-f"],m:["Moyennement exposé à l'IA","ia-m"],e:["Très exposé à l'IA","ia-e"]};
 const LV={1:"Formation courte",2:"Bac+2/3",3:"Bac+5"};
-const MODES={st:["Stage","Collège ou lycée : trouver où faire mon stage ou une journée découverte.",I.bag],pb:["Après le bac","BTS, BUT, licence, école : je cherche ma voie.",I.cap],m:["Master","Je finis ma licence et je choisis mon master.",I.book]};
+const MODES={st:["Stage","Collège ou lycée : trouver où faire mon stage ou une journée découverte.",I.bag],pb:["Après le bac","BTS, BUT, licence, école : je cherche ma voie.",I.cap],m:["Master","Je finis ma licence et je choisis mon master.",I.book],ge:["Grandes écoles","Commerce, finance, conseil : métiers, salaires et écoles.",I.chart]};
 const LIST=()=>MODE==='m'?JM:MODE==='st'?J:J.filter(j=>PS.P[j[0]]);
 
 /* ---------- état (sauvegardé sur l'appareil uniquement) ---------- */
@@ -390,6 +421,7 @@ let JOBS=[],GP=null,ALTP=0,PREPAP=0;
 function result(){
   screen='result';
   if(!hasData()||!CM){render(`<div class="loading"><div class="spin"></div>Chargement des formations de toute la France…</div>`);Promise.all([dataFor(MODE),ready]).then(()=>hasData()?result():render('<p class="note">Impossible de charger les formations. Vérifie ta connexion et recharge la page.</p>'));return}
+  if(MODE==='ge')return resultGE();
   const {tn,sec,ALT}=compute(),best=sec[0],pct=s=>Math.round(40+s*59);
   const g=geo(zone);GP=g||{n:"Paris",d:"75",la:48.857,lo:2.352};ALTP=ALT;JOBS=[];
   const where=`${esc(GP.n)}`;
@@ -427,6 +459,92 @@ function toggle(b){
   const paint=(t,all)=>{fz.innerHTML=`<div class="tabs" role="tablist">${order.map(k=>`<button class="tab${k===t?' on':''}" role="tab" aria-selected="${k===t}" data-t="${k}">${LBL[k]} <em>${n[k].length}</em></button>`).join('')}</div><p class="mini" style="margin:4px 2px 8px">${SUB[t]}</p>${list(t,all)}`;
     fz.querySelectorAll('.tab').forEach(x=>x.onclick=()=>paint(x.dataset.t,false));const a=fz.querySelector('[data-all]');if(a)a.onclick=()=>paint(t,true)};
   paint(order.find(t=>n[t].length)||order[0],false);
+}
+
+/* ---------- parcours grandes écoles (commerce, finance, conseil) ---------- */
+let GEP=null,XP={tab:'Pour toi',step:'jr',sort:'m'};
+const keur=v=>v?`${v} k€`:'Variable',meur=v=>v?`${v.toLocaleString('fr-FR')} €`:'—';
+const STEPS={st:'Stage (par mois)',jr:'1er emploi',x5:'Après 5 ans',sr:'Senior'};
+function computeGE(){
+  const pts={};Q.forEach((q,k)=>{const s=ans[k]||[];const f=1/Math.sqrt(Math.max(1,s.length));for(const a of s){const o=q.o[a][1];for(const x in o)pts[x]=(pts[x]||0)+o[x]*f}});
+  const tv=T.map(t=>Math.max(0,pts[t[0]]||0)),tmax=Math.max(1,...tv),tn=tv.map(v=>v/tmax);
+  const raw={};for(const k in GEF){const mx=Math.max(4,Q.reduce((s,q)=>s+Math.max(0,...q.o.map(o=>o[1][k]||0)),0));raw[k]=Math.max(0,pts[k]||0)/mx}
+  const top=Math.max(.01,...Object.values(raw)),fam={};for(const k in raw)fam[k]=raw[k]/top;
+  const cl=v=>Math.round(Math.min(100,Math.max(0,v)));
+  return{pts,tn,fam,sal:cl((pts.SAL||0)/4*100),vie:cl(((pts.VIE||0)+1)/5*100)};
+}
+function scoreGE(j){
+  const {fam,tn,sal,vie,pts}=GEP,x=j[4];let d=0,a=0,b=0;j[2].forEach((v,k)=>{d+=v*tn[k];a+=v*v;b+=tn[k]*tn[k]});const cos=a&&b?d/Math.sqrt(a*b):0;
+  const salN=x.x5?Math.min(1,x.x5/120):.5,vieN=(x.v-1)/2,ws=sal/100,wv=vie/100;
+  let s=.6*(fam[j[1]]||0)+.2*cos+.2*(ws+wv?(ws*salN+wv*vieN)/(ws+wv):.5);
+  if(/quant/i.test(j[0])&&(pts.MATH||0)<3)s*=.75;
+  return Math.max(0,Math.min(1,s));
+}
+function geNear(la,lo){
+  const out={P:[],E:[],U:[],A:[]},seen=new Set();if(!PS)return out;
+  for(const [ei,li,app,ti,gta] of PR){const ty=PS.T[ti],lab=PS.L[li];let g=null;
+    if(ty==='Prépa'){if(/ECG|ECT|B\/L/.test(lab))g='P'}
+    else if(ty==='École de commerce')g='E';
+    else if(ty==='I.A.E'||ty==='DCG'||(ty==='Licence'&&/\b(economie|gestion|administration economique|miashs)\b/.test(nrm(lab)))||(ty==='BUT'&&/gestion des entreprises|techniques de commercialisation/.test(nrm(lab))))g='U';
+    if(!g)continue;if(app&&g!=='P')g='A';
+    const e=PS.E[ei];if(far(e,la,lo))continue;const dist=km(la,lo,e[2],e[3]);if(dist>50)continue;
+    const id=ei+'|'+li+'|'+app;if(seen.has(id))continue;seen.add(id);out[g].push({e,lab,ty,gta,dist})}
+  for(const k in out)out[k].sort((a,b)=>a.dist-b.dist);return out}
+function resultGE(){
+  screen='result';GEP=computeGE();const {tn,fam,pts}=GEP;
+  const fams=Object.keys(fam).sort((a,b)=>fam[b]-fam[a]),best=fams[0];
+  const g=geo(zone);GP=g||{n:"Paris",d:"75",la:48.857,lo:2.352};
+  const ang=tn.indexOf(1)*72;
+  const route=(pts.PREPA||0)>=Math.max(pts.PB||0,pts.UNI||0)?'P':(pts.PB||0)>=(pts.UNI||0)?'E':'U';
+  render(`<section class="rhero"><div><p class="eyebrow">Grandes écoles · ta famille de métiers</p><h2>${esc(GEF[best][0])}</h2><p>${esc(GEF[best][1])}</p></div>
+    <svg class="cmp" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="78" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="2"/>${[0,1,2,3,4,5,6,7].map(k=>`<line x1="85" y1="12" x2="85" y2="${k%2?18:26}" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round" transform="rotate(${k*45} 85 85)"/>`).join('')}<g class="needle" style="--a:${ang}deg"><path d="M85 24 L95 85 L85 146 L75 85Z" fill="#fff"/><path d="M85 85 L95 85 L85 146 L75 85Z" fill="#0b0f1e" opacity=".55"/></g><circle cx="85" cy="85" r="6" fill="#fff"/></svg></section>
+  ${g?'':`<p class="note">Ville non reconnue : les écoles sont affichées autour de Paris. Reviens à l'accueil pour indiquer ta ville.</p>`}
+  <div class="grid2"><section class="card pad"><h3>Tes familles de métiers</h3><div class="rows">${fams.slice(0,6).map((k,n)=>`<div class="row${n?' dim':''}"><span>${esc(GEF[k][0])}</span><span>${Math.round(fam[k]*100)}</span><div class="t"><i style="width:${Math.round(fam[k]*100)}%"></i></div></div>`).join('')}</div></section>
+  <section class="card pad"><h3>Ce qui compte pour toi</h3><div class="prio">
+    <label>Gagner beaucoup d'argent<input type="range" id="rs" min="0" max="100" value="${GEP.sal}"><span class="lr"><span>Peu important</span><span>Priorité</span></span></label>
+    <label>Avoir du temps pour moi<input type="range" id="rv" min="0" max="100" value="${GEP.vie}"><span class="lr"><span>Prêt à beaucoup bosser</span><span>Essentiel</span></span></label>
+    <p class="mini" style="margin:0">Calculé d'après tes réponses. Bouge les curseurs : tes métiers et le classement des salaires se mettent à jour.</p></div></section></div>
+  <div class="sect-t"><h3>Tes métiers</h3><span>salaires bruts annuels, ordres de grandeur</span></div>
+  <div class="jobs" id="gej"></div>
+  <div class="sect-t"><h3>Explorer les salaires</h3><span>${GEJ.length} métiers de grandes écoles</span></div>
+  <section class="card pad"><div class="seg" id="xt">${['Pour toi',...Object.keys(GEFAM)].map(t=>`<button data-t="${t}">${t}</button>`).join('')}</div>
+    <div class="seg" id="xs">${Object.entries(STEPS).map(([k,v])=>`<button data-s="${k}">${v}</button>`).join('')}<button data-o="s" style="margin-left:auto">Trier par salaire</button></div>
+    <div class="xp" id="xp"></div></section>
+  <div class="sect-t"><h3>Comment y arriver</h3></div>
+  <div class="routes"><div class="${route==='P'?'hi':''}"><b>Prépa ECG ou ECT (2 ans)</b>Publique et gratuite. Concours BCE et Ecricome pour HEC, ESSEC, ESCP, emlyon, EDHEC… La voie la plus sûre vers le top.</div>
+  <div class="${route==='E'?'hi':''}"><b>École post-bac (3 à 5 ans)</b>Bachelor ou programme grande école sur Parcoursup, souvent via les concours Accès, Sésame ou Atout+3. Payant, alternance possible.</div>
+  <div class="${route==='U'?'hi':''}"><b>Université puis admission parallèle</b>Licence éco-gestion, BUT GEA ou TC, puis entrée en grande école en 1re ou 2e année de master (concours Passerelle, Tremplin, Ambitions+), ou master IAE.</div></div>
+  <div class="sect-t"><h3>Où étudier près de ${esc(GP.n)}</h3></div>
+  <section class="card pad"><div class="fz" id="gef"></div></section>
+  <p class="note">Salaires : ordres de grandeur à Paris, en brut, hors bonus sauf mention, issus d'études de rémunération publiques. Ce ne sont pas des chiffres officiels et ils varient beaucoup selon l'école, l'entreprise et la ville. Formations : open data Parcoursup 2026.</p>
+  <div class="actions"><button class="cta" id="share">${I.share} Partager le test</button><button class="btn" id="review">${I.left} Revoir mes réponses</button><button class="btn" id="again">${I.redo} Recommencer</button></div>`,()=>{
+    const paintJobs=()=>{const list=GEJ.map(j=>({j,s:scoreGE(j)})).sort((a,b)=>b.s-a.s).slice(0,6);document.getElementById('gej').innerHTML=list.map(({j,s},k)=>{const x=j[4],p=Math.round(40+s*59);return `<article class="card job" style="--k:${k}"><div class="jh"><div><h4>${esc(j[0])}</h4><p class="d">${esc(j[3])}</p></div><div class="ring" style="--p:${p}" title="Correspondance avec ton profil"><span>${p}%</span></div></div>
+      <div class="tags"><span class="tag">${esc(GEF[j[1]][0])}</span></div>
+      <div class="sal"><div><small>Stage /mois</small><b>${meur(x.st)}</b></div><div class="hi"><small>1er emploi</small><b>${keur(x.jr)}</b></div><div><small>Après 5 ans</small><b>${keur(x.x5)}</b></div><div><small>Senior</small><b>${keur(x.sr)}</b></div></div>
+      <div class="meta2">${x.b?`<span>${esc(x.b)}</span>`:''}<span><b>~${x.h} h</b> /semaine au début</span><span>Équilibre de vie : <b>${['faible','correct','bon'][x.v-1]}</b></span></div>
+      <div class="dips"><p class="mini">Pour y arriver</p><div class="dip"><span>${esc(j[5])}</span></div></div></article>`}).join('')};
+    const paintXP=()=>{const fs=XP.tab==='Pour toi'?null:GEFAM[XP.tab];let rows=GEJ.filter(j=>!fs||fs.includes(j[1])).map(j=>({j,s:scoreGE(j),v:j[4][XP.step]}));
+      rows.sort(XP.sort==='s'?(a,b)=>b.v-a.v:(a,b)=>b.s-a.s);if(XP.tab==='Pour toi')rows=rows.slice(0,10);const mx=Math.max(1,...rows.map(r=>r.v));
+      document.getElementById('xp').innerHTML=`<div class="xr xh"><span>Métier</span><span class="hs">${STEPS[XP.step]}</span><span>Match</span></div>`+rows.map(r=>`<div class="xr"><span class="n"><b>${esc(r.j[0])}</b><small>${esc(GEF[r.j[1]][0])} · ~${r.j[4].h} h/sem.</small></span><span class="bar"><span>${XP.step==='st'?meur(r.v):keur(r.v)}</span><i style="width:${Math.max(3,r.v/mx*100)}%"></i></span><span class="m">${Math.round(40+r.s*59)} %</span></div>`).join('');
+      document.querySelectorAll('#xt button').forEach(b=>b.classList.toggle('on',b.dataset.t===XP.tab));document.querySelectorAll('#xs [data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===XP.step));document.querySelector('#xs [data-o]').classList.toggle('on',XP.sort==='s')};
+    document.querySelectorAll('#xt button').forEach(b=>b.onclick=()=>{XP.tab=b.dataset.t;paintXP()});
+    document.querySelectorAll('#xs [data-s]').forEach(b=>b.onclick=()=>{XP.step=b.dataset.s;paintXP()});
+    document.querySelector('#xs [data-o]').onclick=()=>{XP.sort=XP.sort==='s'?'m':'s';paintXP()};
+    const rs=document.getElementById('rs'),rv=document.getElementById('rv');
+    rs.oninput=()=>{GEP.sal=+rs.value;paintJobs();paintXP()};rv.oninput=()=>{GEP.vie=+rv.value;paintJobs();paintXP()};
+    paintJobs();paintXP();
+    // formations
+    const n=geNear(GP.la,GP.lo),fz=document.getElementById('gef');
+    let order=['P','E','U','A'];order=[route,...order.filter(x=>x!==route)];if((pts.ALT||0)>=3)order=['A',...order.filter(x=>x!=='A')];
+    const LBL={P:'Prépas ECG/ECT',E:'Écoles de commerce',U:'Fac & IAE',A:'Alternance'},SUB={P:'Classes préparatoires aux concours des grandes écoles de commerce (gratuites)',E:'Bachelors et programmes grande école accessibles après le bac',U:'Licences éco-gestion, BUT GEA et TC, DCG, IAE (frais universitaires)',A:'Écoles de commerce et formations de gestion en alternance : tu es payé'};
+    const li=r=>`<li><b>${esc(nice(r.e[0]))}</b><span class="km">${r.dist<1?'< 1':Math.round(r.dist)} km</span><small><span class="ty">${esc(r.ty)}</span>${esc(r.lab)} · ${esc(r.e[1])} · <a href="https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=${+r.gta}" target="_blank" rel="noopener">Fiche Parcoursup ↗</a></small></li>`;
+    const paint=(t,all)=>{const rows=n[t],show=all?rows:rows.slice(0,8);fz.innerHTML=`<div class="tabs" role="tablist">${order.map(k=>`<button class="tab${k===t?' on':''}" role="tab" aria-selected="${k===t}" data-t="${k}">${LBL[k]} <em>${n[k].length}</em></button>`).join('')}</div><p class="mini" style="margin:4px 2px 8px">${SUB[t]}</p>${rows.length?`<ul class="fl">${show.map(li).join('')}</ul>${!all&&rows.length>8?`<button class="btn open" data-all="1" style="justify-content:center">Voir les ${rows.length} formations</button>`:''}`:`<p class="empty">Aucune formation de ce type à moins de 50 km de ${esc(GP.n)}.</p>`}`;
+      fz.querySelectorAll('.tab').forEach(x=>x.onclick=()=>paint(x.dataset.t,false));const a=fz.querySelector('[data-all]');if(a)a.onclick=()=>paint(t,true)};
+    paint(order.find(t=>n[t].length)||order[0],false);
+    document.getElementById('again').onclick=()=>{ans=blank();i=0;save();intro()};
+    document.getElementById('review').onclick=()=>{i=0;ask()};
+    document.getElementById('share').onclick=async()=>{const url=location.origin+location.pathname,text=`J'ai fait le test Boussole Métiers : ma famille de métiers, c'est « ${GEF[best][0]} ». Gratuit :`;try{if(navigator.share){await navigator.share({title:'Boussole Métiers',text,url});return}await navigator.clipboard.writeText(text+' '+url);toast('Lien copié, colle-le à tes amis !')}catch(e){}};
+  });
 }
 
 /* ---------- maintenance ---------- */
