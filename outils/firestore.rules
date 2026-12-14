@@ -1,0 +1,17 @@
+rules_version = '2';
+// Règles de sécurité Firestore : chacun ne peut lire, écrire et supprimer que SON document de favoris.
+// À coller dans la console Firebase : Firestore Database > Règles > Publier.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['fav', 't'])
+        && request.resource.data.fav is list
+        && request.resource.data.fav.size() <= 500;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

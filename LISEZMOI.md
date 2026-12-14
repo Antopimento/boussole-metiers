@@ -31,6 +31,8 @@ Tu peux aussi changer le texte affiché aux visiteurs dans `"message"`.
 | `index.html` | L'apparence et la logique de la page |
 | `erasmus.json` | Onglet Erasmus : les écoles à l'étranger où sont partis les élèves de chaque établissement français (données Erasmus+ 2022-2024), générée par `outils/build_erasmus.py` |
 | `carte.json` | Fond de carte du monde de l'onglet Erasmus (Natural Earth, domaine public), généré par `outils/build_carte.py` |
+| `compte.js`, `firebase-config.js` | Comptes et favoris synchronisés (Firebase, gratuit). Désactivés tant que `firebase-config.js` contient `null` |
+| `outils/firestore.rules` | Règles de sécurité à coller dans Firebase : chacun ne voit que ses propres favoris |
 | `parcoursup.json` | Toute l'offre Parcoursup 2026 (25 793 formations, prépas incluses), générée par `outils/build_parcoursup.js` |
 | `formations.json`, `communes.txt` | CAP, bac pro, masters et communes (ne pas modifier à la main) |
 | `googlee3aff7b70b5c1571.html` | Vérification Google Search Console : **ne jamais supprimer** |
@@ -66,3 +68,22 @@ ajoute l'adresse de ton site, et demande l'indexation. Google met en général q
 4. Lance `python outils/build_erasmus.py fr_learners.csv eche.xlsx erasmus.json cities5000.txt` et remplace `erasmus.json` sur le site.
    (La carte `carte.json` n'a pas besoin d'être refaite.)
    Pense à changer les années citées dans `index.html` (cherche « 2022 et 2024 »).
+
+## Activer les comptes (une seule fois, 10 minutes, gratuit)
+
+Sans ça, le site marche quand même : les favoris restent sur l'appareil de chaque visiteur.
+
+1. Va sur console.firebase.google.com et connecte-toi avec ton compte Google (tu tapes ton mot de passe toi-même).
+2. « Créer un projet », nom : boussole-metiers. Tu peux refuser Google Analytics. Reste sur l'offre **Spark (gratuite)** :
+   ne clique jamais sur « Passer à Blaze » (offre payante).
+3. Menu **Authentication** > Commencer > onglet « Mode de connexion » > active **Adresse e-mail/Mot de passe**.
+   Puis onglet « Paramètres » > « Domaines autorisés » > ajoute `antopimento.github.io`.
+4. Menu **Firestore Database** > Créer une base de données > emplacement `eur3 (europe-west)` > « Démarrer en mode production ».
+   Onglet « Règles » : remplace tout par le contenu de `outils/firestore.rules`, puis « Publier ».
+5. Roue crantée > Paramètres du projet > « Vos applications » > icône `</>` (Web) > nom : site > Enregistrer.
+   Firebase affiche un bloc `const firebaseConfig = { apiKey: ..., ... }`.
+6. Copie les valeurs entre accolades dans `firebase-config.js` à la place de `null` :
+   `window.BM_FIREBASE={apiKey:"...",authDomain:"...",projectId:"...",storageBucket:"...",messagingSenderId:"...",appId:"..."};`
+   Ces valeurs ne sont pas secrètes (elles sont visibles par tous les visiteurs, c'est normal) : la sécurité vient des règles de l'étape 4.
+
+Pour voir les comptes créés ou en supprimer un : Authentication > Utilisateurs.

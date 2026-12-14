@@ -353,6 +353,56 @@ footer{max-width:880px;margin:0 auto;padding:10px max(4vw,16px) 40px;color:var(-
 .src{font-size:12.5px;color:var(--faint);margin:16px 0 0}
 @media(max-width:700px){.ertiles{grid-template-columns:1fr}.ertl{grid-template-columns:1fr 1fr}.erdoms{grid-template-columns:repeat(2,minmax(0,1fr))}.ermap{border-radius:24px}.ermap-ctl{top:auto;bottom:10px}.erstats div{padding:14px 12px}}
 @media(max-width:420px){.ertl{grid-template-columns:1fr}}
+/* compte, favoris, fiches */
+.tops{display:flex;gap:8px}
+.acct{position:relative}.acct em{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--a2);color:#fff;font:800 11px/19px var(--disp);font-style:normal;text-align:center}.acct em:empty{display:none}
+.acct.in{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box}
+dialog.sheet{width:min(560px,calc(100% - 24px));max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:28px;padding:28px clamp(20px,4vw,30px) 26px;background:var(--card2);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog.sheet[open]{animation:rise .3s}
+dialog.sheet::backdrop{background:rgba(5,8,18,.55);backdrop-filter:blur(6px)}
+dialog.sheet h2{font:800 clamp(24px,5vw,32px)/1.08 var(--disp);letter-spacing:-.025em;margin:4px 0 8px;text-wrap:balance}
+.sheet-x{position:absolute;right:16px;top:14px;width:36px;height:36px;border-radius:12px;border:0;background:var(--track);font-size:22px;cursor:pointer;color:var(--ink)}
+.fs{color:var(--soft);font-size:15px;margin:0 0 16px}
+.fh{display:flex;align-items:flex-start;gap:12px;padding-right:34px}.fh h2{flex:1}
+.fh3{font:700 16px var(--disp);margin:22px 0 10px}.fh3 small{color:var(--faint);font-weight:600}
+.fk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fk div{display:grid;gap:2px;align-content:start;padding:14px;border-radius:18px;background:var(--track)}
+.fk b{font:800 26px/1 var(--disp);letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fk span{font-weight:700;font-size:13.5px;margin-top:4px}.fk small{color:var(--soft);font-size:12px}.fk .na b{background:none;color:var(--faint)}
+.fr{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fr li{display:grid;grid-template-columns:52px 1fr;gap:0 10px;padding:10px 14px;border-radius:14px;background:var(--track);font-size:14.5px}
+.fr b{font:800 17px var(--disp);grid-row:1/3;grid-column:1;align-self:center}.fr span,.fr small{grid-column:2}.fr small{color:var(--soft);font-size:12px}
+.flv{display:flex;gap:4px;border-radius:12px;overflow:hidden;font-size:12px}
+.flv span{min-width:0;padding:9px 10px;background:color-mix(in srgb,var(--a3) 22%,var(--track));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flv span:nth-child(2){background:color-mix(in srgb,var(--a2) 22%,var(--track))}.flv span:nth-child(3){background:color-mix(in srgb,var(--a1) 22%,var(--track))}
+.fsnd{margin:0;padding-left:22px;display:grid;gap:6px;font-size:14px}.fsnd li span{display:inline}.fsnd li{padding-left:4px}.fsnd b{float:right;font-weight:800}.fsnd small{color:var(--soft)}
+.fl2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fl2 .btn,.fl2 .cta{text-decoration:none}
+.fv{flex:none;border:0;background:var(--track);width:34px;height:34px;border-radius:11px;font-size:17px;cursor:pointer;color:var(--soft);transition:transform .15s,background .2s}
+.fv:hover{transform:scale(1.1)}.fv.on{background:color-mix(in srgb,var(--a2) 18%,transparent);color:var(--a2)}
+.fv.big{width:44px;height:44px;font-size:22px;border-radius:14px}
+.eco-fv{float:right;margin-left:8px}
+.ers-name{all:unset;cursor:pointer;font:inherit}.ers-name:hover{text-decoration:underline;text-decoration-color:var(--a2);text-underline-offset:3px}
+.ers-name:focus-visible{outline:2px solid var(--a3);border-radius:4px}
+.eco-n{font-size:15.5px;font-weight:700}
+.btn.danger{color:#e5484d;border-color:color-mix(in srgb,#e5484d 35%,transparent)}
+.aseg{margin:6px 0 14px}
+.aform{display:grid;gap:12px}
+.aform label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.aform input[type=email],.aform input[type=password],.aform input[type=text]{width:100%;min-height:50px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.aform input:focus{outline:none;border-color:var(--a3)}
+.aform .pw{position:relative;display:block}.aform .eye{position:absolute;right:6px;top:7px;width:38px;height:36px;border:0;background:none;cursor:pointer;font-size:17px;opacity:.6}
+.aform .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13px;color:var(--soft)}.aform .chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--a3)}
+.err{color:#e5484d;font-size:13.5px;font-weight:600;margin:0;min-height:1px}.err:empty{display:none}
+.lnk{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;justify-self:center}
+.who{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--track)}
+.who>div{min-width:0}.who b{display:block;overflow:hidden;text-overflow:ellipsis}.who small{color:var(--soft);font-size:12.5px}
+.av{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--grad);color:#fff;font:800 18px var(--disp)}
+.favl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.favl li{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;border-radius:16px;background:var(--track)}
+.favi{flex:1;min-width:0;display:grid;text-align:left;border:0;background:none;padding:8px 10px;border-radius:12px;cursor:pointer;color:var(--ink)}
+.favi:hover{background:var(--card2)}.favi em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--a3)}
+.favi b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.favi small{color:var(--soft);font-size:12.5px}
+@media(max-width:600px){dialog.sheet{margin:auto 0 0;width:100%;max-width:100%;max-height:90vh;border-radius:26px 26px 0 0;border-bottom:0}.fk{grid-template-columns:1fr 1fr}.fk div:last-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 @media print{.bgfx,.top,.actions,.open,footer{display:none}.card{box-shadow:none;backdrop-filter:none}}
@@ -362,7 +412,8 @@ footer{max-width:880px;margin:0 auto;padding:10px max(4vw,16px) 40px;color:var(-
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top">
   <button class="brand" id="home" aria-label="Boussole Métiers, accueil"><img src="favicon.svg" alt="">Boussole Métiers</button>
-  <button class="iconbtn" id="theme" aria-label="Changer de thème clair ou sombre"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button>
+  <div class="tops"><button class="iconbtn acct" id="acct" aria-label="Mon espace et mes écoles favorites"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><em></em></button>
+  <button class="iconbtn" id="theme" aria-label="Changer de thème clair ou sombre"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button></div>
 </header>
 <main class="wrap" id="app">
   <!-- Contenu de secours, lu par Google et affiché le temps du chargement -->
@@ -371,7 +422,7 @@ footer{max-width:880px;margin:0 auto;padding:10px max(4vw,16px) 40px;color:var(-
     <p class="lead">Test d'orientation gratuit et sans inscription : 50 questions sur tes matières, tes loisirs et ta personnalité pour découvrir ton secteur, tes métiers, les diplômes pour y arriver et toutes les écoles et formations, en alternance ou à temps plein, à moins de 50 km de la ville de ton choix. Pour un stage de collège ou de lycée, après le bac ou pour choisir son master.</p>
   </section>
 </main>
-<footer>Boussole Métiers · gratuit, sans inscription, aucune donnée enregistrée en ligne.<br>Site indépendant, non affilié à Parcoursup, à l'Onisep ni au ministère. Données publiques sous Licence Ouverte Etalab 2.0 : offre de formation Parcoursup 2026 (ministère de l'Enseignement supérieur), Onisep, InserJeunes, geo.api.gouv.fr. Les questions et correspondances sont indicatives : vérifie toujours sur la fiche Parcoursup.</footer>
+<footer>Boussole Métiers · gratuit, sans inscription. Compte facultatif : seuls ton e-mail et tes écoles favorites sont enregistrés (Google Firebase), et tu peux supprimer ton compte à tout moment.<br>Site indépendant, non affilié à Parcoursup, à l'Onisep ni au ministère. Données publiques sous Licence Ouverte Etalab 2.0 : offre de formation Parcoursup 2026 (ministère de l'Enseignement supérieur), Onisep, InserJeunes, geo.api.gouv.fr. Les questions et correspondances sont indicatives : vérifie toujours sur la fiche Parcoursup.</footer>
 
 <script src="questions.js"></script>
 <script src="metiers.js"></script>
@@ -379,6 +430,8 @@ footer{max-width:880px;margin:0 auto;padding:10px max(4vw,16px) 40px;color:var(-
 <script src="grandes_ecoles.js"></script>
 <script src="ecoles.js"></script>
 <script src="questions2.js"></script>
+<script src="firebase-config.js"></script>
+<script src="compte.js"></script>
 <script>
 {
 /* ---------- icônes ---------- */
@@ -578,7 +631,7 @@ function erResult(keep){
     if(!mine.length){mine=erAgg(t=>ids.has(t[0]));relax=mine.length?'autres filières de ton établissement':''}}
   let nat=erAgg(t=>okL(t[3])&&okD(t[2]));if(nat.length<5)nat=erAgg(t=>okN(t[3])&&okD(t[2]));
   const mineM=new Map(mine),natM=new Map(nat);
-  const favL=ERS.fav.map(k=>ER.key.get(k)).filter(r=>r!==undefined).map(r=>[r,mineM.get(r)||natM.get(r)||0]);
+  const favL=FAV.filter(k=>k.startsWith('er:')).map(k=>ER.key.get(k.slice(3))).filter(r=>r!==undefined).map(r=>[r,mineM.get(r)||natM.get(r)||0]);
   if(erTab==='a'&&!mine.length)erTab='b';if(erTab==='f'&&!favL.length)erTab=mine.length?'a':'b';
   const L=erTab==='a'?mine:erTab==='b'?nat:favL;
   const ctry=new Map();for(const [r,n] of L){const c=ER.R[r][2],o=ctry.get(c)||{n:0,s:0,top:ER.R[r][1]};o.n+=n;o.s++;ctry.set(c,o)}
@@ -592,9 +645,9 @@ function erResult(keep){
   const who=ERS.sel?ERS.sel.l:'',lab=erTab==='a'?(n=>`élève${n>1?'s':''} de ton établissement`):erTab==='b'?(n=>`étudiant${n>1?'s':''} français`):(n=>n?`départ${n>1?'s':''} 2022-2024`:'');
   const tabs=[mine.length?['a','Partenaires de ton école',mine.length]:null,['b','Populaires en France',nat.length],favL.length?['f','♥ Ma liste',favL.length]:null].filter(Boolean);
   const head=erTab==='a'?`<h2><span class="grad">${nS} école${nS>1?'s':''}</span> dans ${nC} pays</h2><p>où sont partis des élèves de <b>${esc(who)}</b>${relax?` <em class="erx">(${esc(relax)})</em>`:''}</p>`:erTab==='b'?`<h2>Les <span class="grad">${Math.min(nS,999)} écoles</span> préférées des Français</h2><p>${esc(lvT[1])}${dmName?' · '+esc(dmName):''}${ids.size&&!mine.length?' · aucun départ trouvé pour ton établissement dans la base':''}</p>`:`<h2><span class="grad">Ta sélection</span> · ${nS} école${nS>1?'s':''}</h2><p>Garde-la pour en parler au service des relations internationales.</p>`;
-  const card=([r,n],k)=>{const [nm,city,cc,web]=ER.R[r],key=nm+'|'+cc,fav=ERS.fav.includes(key),url=web||'https://www.google.com/search?q='+encodeURIComponent(nm+' '+city+' Erasmus');
-    return `<article class="ers" style="--h:${hue(cc)};--k:${Math.min(k,12)}" data-r="${r}"><div class="ers-top"><span class="ers-cc">${esc(cc==='EL'?'GR':cc==='UK'?'GB':cc)}</span><span class="ers-city">${esc(city)} · ${esc(pays(cc))}</span><button class="ers-fav${fav?' on':''}" data-key="${esc(key)}" aria-pressed="${fav}" aria-label="${fav?'Retirer de':'Ajouter à'} ma liste">${fav?'♥':'♡'}</button></div>
-    <h4>${esc(nm)}</h4>${erTab!=='a'&&mineM.has(r)?'<span class="ers-tag">Partenaire de ton école</span>':''}
+  const card=([r,n],k)=>{const [nm,city,cc,web]=ER.R[r],key='er:'+nm+'|'+cc,url=web||'https://www.google.com/search?q='+encodeURIComponent(nm+' '+city+' Erasmus');
+    return `<article class="ers" style="--h:${hue(cc)};--k:${Math.min(k,12)}" data-r="${r}"><div class="ers-top"><span class="ers-cc">${esc(cc==='EL'?'GR':cc==='UK'?'GB':cc)}</span><span class="ers-city">${esc(city)} · ${esc(pays(cc))}</span>${heart(key,'ers-fav')}</div>
+    <h4><button class="ers-name" data-fiche="${esc(key)}">${esc(nm)}</button></h4>${erTab!=='a'&&mineM.has(r)?'<span class="ers-tag">Partenaire de ton école</span>':''}
     ${n?`<div class="ers-n"><b>${n}</b> ${lab(n)}</div><div class="ers-bar"><i style="width:${Math.max(4,Math.round(n/vmax*100))}%"></i></div>`:''}
     <div class="ers-ft"><button class="ers-map">${I.pin} Sur la carte</button><a href="${esc(url)}" target="_blank" rel="noopener">${web?'Site officiel':'Rechercher'} ↗</a></div></article>`};
   const html=`<section class="ermap"><div class="ermap-head"><p class="eyebrow">${I.globe} Erasmus · ${esc(lvT[1])}${dmName?' · '+esc(dmName):''}</p>${head}</div>
@@ -620,7 +673,6 @@ function erResult(keep){
     app.querySelectorAll('.ermap-ctl button').forEach(b=>b.onclick=()=>{erV=b.dataset.v;erResult(1)});
     app.querySelectorAll('.ertabs button').forEach(b=>b.onclick=()=>{erTab=b.dataset.t;erC='';erN=12;erResult(1)});
     app.querySelectorAll('.erc').forEach(b=>b.onclick=()=>{erC=b.dataset.c;erN=12;erResult(1)});
-    app.querySelectorAll('.ers-fav').forEach(b=>b.onclick=()=>{const k=b.dataset.key,i=ERS.fav.indexOf(k);if(i<0){ERS.fav.push(k);toast('Ajoutée à ta liste ♥')}else ERS.fav.splice(i,1);erSave();erResult(1)});
     app.querySelectorAll('.ers-map').forEach(b=>b.onclick=()=>{const r=+b.closest('.ers').dataset.r,k=M.cs.findIndex(c=>c.rs.some(x=>x[0]===r));const el=app.querySelector(`.erb[data-k="${k}"]`);if(!el){toast('Pas de position connue pour cette école');return}
       const R=ER.R[r];if(erV==='eu'&&!inEU(R[5],R[4])){erV='w';erResult(1);const e2=app.querySelector(`.erb[data-k="${k}"]`);app.querySelector('.ermap-wrap').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>e2&&e2.dispatchEvent(new MouseEvent('click',{bubbles:true})),400);return}
       app.querySelector('.ermap-wrap').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>showTip(k,el),400)});
@@ -630,6 +682,100 @@ function erResult(keep){
   };
   if(keep){const y=scrollY;app.innerHTML=html;bind();scrollTo({top:y,behavior:'instant'})}else render(html,bind);
 }
+
+/* ---------- Favoris, compte et fiches écoles ---------- */
+/* Clés : « er:<nom>|<pays> » pour une école Erasmus, « ge:<nom> » pour une grande école (ecoles.js). */
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem('bm-fav')||'[]');if(!Array.isArray(FAV))FAV=[]}catch(e){}
+if(ERS.fav&&ERS.fav.length){for(const k of ERS.fav)if(!FAV.includes('er:'+k))FAV.push('er:'+k);ERS.fav=[];erSave();try{localStorage.setItem('bm-fav',JSON.stringify(FAV))}catch(e){}}
+const isFav=k=>FAV.includes(k);
+function favBadge(){const b=document.getElementById('acct');if(b)b.querySelector('em').textContent=FAV.length||''}
+function favSave(){try{localStorage.setItem('bm-fav',JSON.stringify(FAV))}catch(e){}favBadge();if(window.BMAuth&&BMAuth.user())BMAuth.save(FAV).catch(e=>toast(BMAuth.msg(e)))}
+function toggleFav(k){const i=FAV.indexOf(k);if(i<0){FAV.unshift(k);toast(BMAuth.user()?'Ajoutée à tes favoris ♥':'Ajoutée à tes favoris ♥ · crée un compte pour les garder partout')}else{FAV.splice(i,1);toast('Retirée de tes favoris')}favSave();return i<0}
+const heart=(k,cls='fv')=>`<button class="${cls}${isFav(k)?' on':''}" data-fav="${esc(k)}" aria-pressed="${isFav(k)}" aria-label="${isFav(k)?'Retirer des':'Ajouter aux'} favoris">${isFav(k)?'♥':'♡'}</button>`;
+/* un clic sur un cœur ou sur un nom d'école, n'importe où dans la page */
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-fav]');if(f){e.preventDefault();e.stopPropagation();const on=toggleFav(f.dataset.fav);
+    document.querySelectorAll(`[data-fav="${CSS.escape(f.dataset.fav)}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'♥':'♡'});
+    if(dlg.open&&dlg.dataset.v==='acct')acctOpen();if(screen==='er'&&ER&&document.querySelector('.ermap')){const t=document.querySelector('.ertabs button[data-t=f] small'),n=FAV.filter(x=>x.startsWith('er:')).length;if(erTab==='f'||!t||!n)erResult(1);else t.textContent=n}return}
+  const o=e.target.closest('[data-fiche]');if(o){e.preventDefault();fiche(o.dataset.fiche)}
+},true);
+
+/* fenêtre (feuille sur mobile) */
+const dlg=document.createElement('dialog');dlg.className='sheet';document.body.append(dlg);
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+function sheet(v,html,bind){dlg.dataset.v=v;dlg.innerHTML=`<button class="sheet-x" aria-label="Fermer">×</button>${html}`;dlg.querySelector('.sheet-x').onclick=()=>dlg.close();if(!dlg.open)dlg.showModal();dlg.scrollTop=0;bind&&bind(dlg)}
+
+/* fiches écoles */
+function geRow(nm){return ECO.find(e=>e[0]===nm)}
+function favLabel(k){if(k.startsWith('ge:')){const e=geRow(k.slice(3));return e?{n:e[0],d:[e[1]?'SIGEM '+ord(e[1]):'',e[5].map(c=>c[0]).join(', ')].filter(Boolean).join(' · '),t:'Grande école'}:null}
+  const [n,cc]=k.slice(3).split('|');return {n,d:ER?pays(cc):cc,t:'Erasmus'}}
+function erRanks(r){
+  if(!ER.rt){ER.rt=new Map();ER.dt=ER.D.map(()=>new Map());for(const [s,x,d,l,n] of ERM){ER.rt.set(x,(ER.rt.get(x)||0)+n);if(d>=0)ER.dt[d].set(x,(ER.dt[d].get(x)||0)+n)}}
+  const n=ER.rt.get(r)||0,rk=m=>{const v=m.get(r)||0;let k=1;for(const w of m.values())if(w>v)k++;return [k,m.size,v]};
+  const cc=ER.R[r][2],inC=new Map([...ER.rt].filter(([x])=>ER.R[x][2]===cc));
+  const doms=ER.dt.map((m,d)=>[d,...rk(m)]).filter(x=>x[3]>0).sort((a,b)=>a[1]-b[1]).slice(0,4);
+  const snd=new Map(),lv=new Map();for(const [s,x,d,l,m] of ERM)if(x===r){snd.set(s,(snd.get(s)||0)+m);lv.set(l,(lv.get(l)||0)+m)}
+  return {n,all:rk(ER.rt),ctry:rk(inC),doms,snd:[...snd].sort((a,b)=>b[1]-a[1]).filter(([s])=>ER.S[s][0]).slice(0,6),lv:[...lv].sort((a,b)=>b[1]-a[1])}}
+function fiche(k){
+  if(k.startsWith('er:')&&!ER){loadER().then(()=>ER&&fiche(k));return}
+  const g=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+  if(k.startsWith('ge:')){const e=geRow(k.slice(3));if(!e)return;
+    sheet('fiche',`<p class="eyebrow">Grande école · commerce et management</p><div class="fh"><h2>${esc(e[0])}</h2>${heart(k,'fv big')}</div><p class="fs">${e[5].map(c=>esc(c[0])).join(' · ')}</p>
+    <div class="fk">${[[e[1],'SIGEM 2026','en France, d\'après les choix des élèves de prépa'],[e[2],'Financial Times Finance 2026','dans le monde, masters en finance'],[e[3],'Financial Times Management 2026','dans le monde, programmes grande école']].map(([v,t,s])=>`<div class="${v?'':'na'}"><b>${v?ord(v):'—'}</b><span>${t}</span><small>${v?s:'non classée'}</small></div>`).join('')}</div>
+    <h3 class="fh3">Comment y entrer</h3><p class="fs">${esc(e[4])}</p>
+    <div class="fl2"><a class="btn" href="${g(e[0]+' programme grande école site officiel')}" target="_blank" rel="noopener">Site de l'école ↗</a><a class="btn" href="${g(e[0]+' admission parallèle concours')}" target="_blank" rel="noopener">Concours et admissions ↗</a></div>
+    <p class="src">Sources : ${esc(ECO_SRC.sigem)}, ${esc(ECO_SRC.mif)}, ${esc(ECO_SRC.mim)}.</p>`);return}
+  const r=ER.key.get(k.slice(3));if(r===undefined){toast('École introuvable dans les données');return}
+  const [nm,city,cc,web]=ER.R[r],R=erRanks(r),LVN={3:'Lycée pro, CFA',5:'BTS',6:'Licence, BUT, bachelor',7:'Master, grande école',8:'Doctorat',0:'Autre'};
+  sheet('fiche',`<p class="eyebrow">Erasmus · ${esc(pays(cc))}</p><div class="fh"><h2>${esc(nm)}</h2>${heart(k,'fv big')}</div><p class="fs">${esc(city)} · ${esc(pays(cc))}</p>
+    <div class="fk"><div><b>${ord(R.all[0])}</b><span>destination des Français</span><small>sur ${R.all[1].toLocaleString('fr-FR')} écoles dans le monde</small></div><div><b>${ord(R.ctry[0])}</b><span>en ${esc(pays(cc))}</span><small>sur ${R.ctry[1]} écoles du pays</small></div><div><b>${R.n.toLocaleString('fr-FR')}</b><span>étudiants français</span><small>partis en 2022-2024</small></div></div>
+    ${R.doms.length?`<h3 class="fh3">Son classement par domaine</h3><ul class="fr">${R.doms.map(([d,k2,t,v])=>`<li><span>${ERDI[d]} ${esc(ER.D[d])}</span><b>${ord(k2)}</b><small>sur ${t} · ${v} étudiant${v>1?'s':''}</small></li>`).join('')}</ul>`:''}
+    ${R.lv.length?`<h3 class="fh3">Qui y part</h3><div class="flv">${R.lv.filter(([l,v])=>v/R.n>=.03).map(([l,v])=>`<span style="flex:${v}" title="${esc(LVN[l]||'')}">${esc(LVN[l]||'')} <b>${Math.round(v/R.n*100)} %</b></span>`).join('')}</div>`:''}
+    ${R.snd.length?`<h3 class="fh3">Les établissements français qui y envoient le plus</h3><ol class="fsnd">${R.snd.map(([s,v])=>`<li><span>${esc(ER.S[s][0])}<small> · ${esc(ER.S[s][1])}</small></span><b>${v}</b></li>`).join('')}</ol>`:''}
+    <h3 class="fh3">Les classements mondiaux</h3><div class="fl2"><a class="btn" href="${g(nm+' QS World University Rankings')}" target="_blank" rel="noopener">QS ↗</a><a class="btn" href="${g(nm+' Times Higher Education World University Rankings')}" target="_blank" rel="noopener">Times Higher Education ↗</a><a class="btn" href="${g(nm+' ShanghaiRanking ARWU')}" target="_blank" rel="noopener">Shanghai ↗</a></div>
+    <div class="fl2">${web?`<a class="cta" href="${esc(web)}" target="_blank" rel="noopener">Site officiel ↗</a>`:`<a class="cta" href="${g(nm+' '+city)}" target="_blank" rel="noopener">Trouver le site ↗</a>`}</div>
+    <p class="src">Classement Erasmus calculé à partir des données officielles Erasmus+ 2022-2024 (Commission européenne, CC BY 4.0) : nombre d'étudiants partis de France pour leurs études. Les classements mondiaux s'ouvrent sur leurs sites.</p>`)}
+
+/* compte */
+let acctMode='in';
+function acctOpen(){
+  if(!ER&&FAV.some(k=>k.startsWith('er:')))loadER().then(()=>{if(ER&&dlg.open&&dlg.dataset.v==='acct')acctOpen()});
+  const u=BMAuth.user(),on=BMAuth.enabled();
+  const favs=FAV.map(k=>[k,favLabel(k)]).filter(x=>x[1]);
+  const list=favs.length?`<ul class="favl">${favs.map(([k,l])=>`<li><button class="favi" data-fiche="${esc(k)}"><em>${l.t}</em><b>${esc(l.n)}</b><small>${esc(l.d)}</small></button>${heart(k)}</li>`).join('')}</ul>`:`<p class="empty">Aucune école pour l'instant. Touche le ♡ sur une école (onglet Erasmus ou Programme Grande École) pour la garder ici.</p>`;
+  const form=!on?`<div class="note" style="margin-top:0">Les comptes arrivent bientôt. En attendant, tes favoris sont gardés sur cet appareil.</div>`:u?`<div class="who"><span class="av">${esc((u.email||'?')[0].toUpperCase())}</span><div><b>${esc(u.email||'')}</b><small>${u.emailVerified?'Adresse vérifiée':'Pense à valider ton adresse (lien reçu par e-mail)'} · favoris synchronisés</small></div></div>
+    <div class="fl2"><button class="btn" id="aout">Se déconnecter</button><button class="btn danger" id="adel">Supprimer mon compte</button></div>`
+    :`<div class="seg aseg"><button data-m="in" class="${acctMode==='in'?'on':''}">Se connecter</button><button data-m="up" class="${acctMode==='up'?'on':''}">Créer un compte</button></div>
+    <form id="aform" class="aform" novalidate>
+      <label>E-mail<input name="em" type="email" autocomplete="email" required></label>
+      <label>Mot de passe<span class="pw"><input name="pw" type="password" autocomplete="${acctMode==='up'?'new-password':'current-password'}" minlength="8" required><button type="button" class="eye" aria-label="Afficher le mot de passe">👁</button></span></label>
+      ${acctMode==='up'?`<label>Confirme le mot de passe<input name="pw2" type="password" autocomplete="new-password" required></label><label class="chk"><input name="ok" type="checkbox" required> J'accepte que mon e-mail et mes écoles favorites soient enregistrés pour faire marcher mon compte (rien d'autre, jamais revendu). Si j'ai moins de 15 ans, un parent est d'accord.</label>`:''}
+      <p class="err" id="aerr" role="alert"></p>
+      <button class="cta" type="submit">${acctMode==='up'?'Créer mon compte':'Me connecter'}</button>
+      ${acctMode==='in'?'<button type="button" class="lnk" id="aforgot">Mot de passe oublié ?</button>':''}
+    </form>`;
+  sheet('acct',`<p class="eyebrow">Mon espace</p><h2>${u?'Tes écoles favorites':'Garde tes écoles partout'}</h2><p class="fs">${u?'Retrouve-les sur ton téléphone comme sur ton ordinateur.':'Un compte gratuit pour retrouver tes favoris sur tous tes appareils. Ton mot de passe est géré par Google Firebase : nous ne le voyons jamais.'}</p>
+    ${form}<h3 class="fh3">Mes favoris <small>${favs.length}</small></h3>${list}`,d=>{
+    d.querySelectorAll('.aseg button').forEach(b=>b.onclick=()=>{acctMode=b.dataset.m;acctOpen()});
+    const f=d.querySelector('#aform'),err=d.querySelector('#aerr');
+    if(f){d.querySelector('.eye').onclick=()=>{const i=f.pw;i.type=i.type==='password'?'text':'password'};
+      f.onsubmit=async e=>{e.preventDefault();err.textContent='';const em=f.em.value.trim(),pw=f.pw.value;
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Entre une adresse e-mail valide.';return}
+        if(acctMode==='up'){if(pw.length<8){err.textContent='Mot de passe trop court : 8 caractères minimum.';return}if(pw!==f.pw2.value){err.textContent='Les deux mots de passe ne sont pas identiques.';return}if(!f.ok.checked){err.textContent='Coche la case pour créer ton compte.';return}}
+        const btn=f.querySelector('.cta');btn.disabled=true;btn.textContent='Un instant…';
+        try{if(acctMode==='up'){await BMAuth.signUp(em,pw);toast('Compte créé ✓ Un e-mail de vérification t\'a été envoyé')}else{await BMAuth.signIn(em,pw);toast('Connecté ✓')}}
+        catch(x){err.textContent=BMAuth.msg(x);btn.disabled=false;btn.textContent=acctMode==='up'?'Créer mon compte':'Me connecter'}};
+      const fg=d.querySelector('#aforgot');if(fg)fg.onclick=async()=>{const em=f.em.value.trim();if(!em){err.textContent='Écris d\'abord ton e-mail ci-dessus.';return}try{await BMAuth.reset(em);err.textContent='';toast('E-mail de réinitialisation envoyé (regarde aussi les spams)')}catch(x){err.textContent=BMAuth.msg(x)}}}
+    const out=d.querySelector('#aout');if(out)out.onclick=async()=>{await BMAuth.signOut();FAV=[];favSave();toast('Déconnecté');acctOpen()};
+    const del=d.querySelector('#adel');if(del)del.onclick=()=>{sheet('acct',`<p class="eyebrow">Supprimer mon compte</p><h2>Tu es sûr ?</h2><p class="fs">Ton compte et tes favoris en ligne seront effacés définitivement. Cette action est irréversible.</p>
+      <form id="dform" class="aform"><label>Ton mot de passe, pour confirmer<input name="pw" type="password" autocomplete="current-password" required></label><p class="err" id="derr" role="alert"></p><div class="fl2"><button type="button" class="btn" id="dno">Annuler</button><button class="btn danger" type="submit">Supprimer définitivement</button></div></form>`,d2=>{
+        d2.querySelector('#dno').onclick=acctOpen;const df=d2.querySelector('#dform');df.onsubmit=async e=>{e.preventDefault();try{await BMAuth.remove(df.pw.value);FAV=[];favSave();toast('Compte supprimé');acctOpen()}catch(x){d2.querySelector('#derr').textContent=BMAuth.msg(x)}}})};
+  });
+}
+document.getElementById('acct').onclick=()=>{BMAuth.warm();acctOpen()};
+BMAuth.onChange(async u=>{if(u){try{const d=await BMAuth.load(),r=d&&Array.isArray(d.fav)?d.fav:[];const m=[...new Set([...FAV,...r])];const changed=m.length!==r.length;FAV=m;try{localStorage.setItem('bm-fav',JSON.stringify(FAV))}catch(e){}favBadge();if(changed)BMAuth.save(FAV).catch(()=>{})}catch(e){toast(BMAuth.msg(e))}}
+  document.getElementById('acct').classList.toggle('in',!!u);if(dlg.open&&dlg.dataset.v==='acct')acctOpen()});
+BMAuth.start();favBadge();
 
 /* ---------- questions ---------- */
 function ask(){
@@ -780,7 +926,7 @@ function ecoHTML(job,famK){
   const SUBS={toi:`Les écoles à moins de 50 km de ${esc(GP.n)} d'abord, puis les meilleures de France, selon le classement ${kind==='mif'?'finance du Financial Times':'SIGEM'}, le plus utile pour « ${esc(job)} ».`,
     mif:`${ECO_SRC.mif} : rang mondial. Les écoles françaises y sont parmi les meilleures du monde.`,sigem:`${ECO_SRC.sigem} : les écoles préférées des élèves de prépa (classement de référence en France).`,mim:`${ECO_SRC.mim} : rang mondial des programmes grande école.`};
   const list=t=>{let r=rows;if(t==='toi')r=[...r].sort((a,b)=>(b.near-a.near)||ecoKey(a.e,kind)-ecoKey(b.e,kind));else r=r.filter(x=>x.e[{mif:2,sigem:1,mim:3}[t]]).sort((a,b)=>ecoKey(a.e,t)-ecoKey(b.e,t));return r};
-  const li=(x,k)=>{const e=x.e;return `<li class="eco${x.near?' nr':''}"><span class="pos">${k+1}</span><div><b>${esc(e[0])}</b>${x.near?'<span class="here">Près de toi</span>':''}
+  const li=(x,k)=>{const e=x.e;return `<li class="eco${x.near?' nr':''}"><span class="pos">${k+1}</span><div>${heart('ge:'+e[0],'fv eco-fv')}<button class="ers-name eco-n" data-fiche="ge:${esc(e[0])}">${esc(e[0])}</button>${x.near?'<span class="here">Près de toi</span>':''}
     <small>${x.c.map(c=>c.d<=50?`<strong>${esc(c.v)} · ${c.d<1?'< 1':Math.round(c.d)} km</strong>`:esc(c.v)).join(' · ')}</small>
     <span class="rk">${e[1]?`<i class="${kind==='sigem'?'on':''}">SIGEM ${ord(e[1])}</i>`:''}${e[2]?`<i class="${kind==='mif'?'on':''}">FT Finance ${ord(e[2])} mondial</i>`:''}${e[3]?`<i>FT Management ${ord(e[3])} mondial</i>`:''}</span>
     <small class="adm">${esc(e[4])}</small></div></li>`};
