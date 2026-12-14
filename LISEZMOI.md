@@ -31,6 +31,8 @@ Tu peux aussi changer le texte affiché aux visiteurs dans `"message"`.
 | `index.html` | L'apparence et la logique de la page |
 | `erasmus.json` | Onglet Erasmus : les écoles à l'étranger où sont partis les élèves de chaque établissement français (données Erasmus+ 2022-2024), générée par `outils/build_erasmus.py` |
 | `carte.json` | Fond de carte du monde de l'onglet Erasmus (Natural Earth, domaine public), généré par `outils/build_carte.py` |
+| `app.js` | Tout le code de la page (accueil, questionnaire, résultats, Erasmus, comptes). Séparé de `index.html` pour la politique de sécurité (CSP) |
+| `theme.js` | Applique le thème clair ou sombre avant l'affichage |
 | `compte.js`, `firebase-config.js` | Comptes et favoris synchronisés (Firebase, gratuit). Désactivés tant que `firebase-config.js` contient `null` |
 | `outils/firestore.rules` | Règles de sécurité à coller dans Firebase : chacun ne voit que ses propres favoris |
 | `parcoursup.json` | Toute l'offre Parcoursup 2026 (25 793 formations, prépas incluses), générée par `outils/build_parcoursup.js` |
@@ -82,8 +84,42 @@ Sans ça, le site marche quand même : les favoris restent sur l'appareil de cha
    Onglet « Règles » : remplace tout par le contenu de `outils/firestore.rules`, puis « Publier ».
 5. Roue crantée > Paramètres du projet > « Vos applications » > icône `</>` (Web) > nom : site > Enregistrer.
    Firebase affiche un bloc `const firebaseConfig = { apiKey: ..., ... }`.
-6. Copie les valeurs entre accolades dans `firebase-config.js` à la place de `null` :
+6. Copie les valeurs entre accolades dans `firebase-config.js` à la place de `null`, puis fais la checklist sécurité ci-dessous :
    `window.BM_FIREBASE={apiKey:"...",authDomain:"...",projectId:"...",storageBucket:"...",messagingSenderId:"...",appId:"..."};`
    Ces valeurs ne sont pas secrètes (elles sont visibles par tous les visiteurs, c'est normal) : la sécurité vient des règles de l'étape 4.
 
 Pour voir les comptes créés ou en supprimer un : Authentication > Utilisateurs.
+
+## Sécurité maximale : la checklist (à faire une fois)
+
+Ce qui est déjà en place dans le code :
+- Les mots de passe ne passent jamais par le site : Firebase les stocke chiffrés (scrypt). Ni toi ni personne ne peut les lire.
+- La base est fermée par défaut. Un compte ne peut lire, écrire et supprimer que son propre document,
+  et il doit avoir validé son e-mail pour écrire : ça empêche les faux comptes de remplir la base.
+- Chaque document est limité à 2 champs et 40 000 caractères, et la date d'écriture est fixée par le serveur.
+- Mot de passe d'au moins 10 caractères avec lettres et chiffres, qui ne contient pas l'e-mail.
+- Les messages d'erreur ne disent jamais si une adresse a un compte (on ne peut pas « deviner » les inscrits).
+- Suppression du compte : il faut retaper son mot de passe. Déconnexion : les favoris sont effacés de l'appareil.
+- Politique de sécurité du navigateur (CSP) dans `index.html` : la page refuse tout script qui ne vient pas
+  du site ou de Google (Firebase, reCAPTCHA). Si on ajoute un jour un service externe, il faudra l'y ajouter.
+
+Ce que toi seul peux faire (le plus important en premier) :
+1. **Double authentification sur ton compte Google et sur ton compte GitHub.** C'est la vraie clé du coffre :
+   avec ton compte Google, on accède à Firebase ; avec GitHub, on modifie le site.
+   Google : myaccount.google.com > Sécurité > Validation en deux étapes (ou une clé d'accès).
+   GitHub : Settings > Password and authentication > Two-factor authentication.
+2. **Protection contre l'énumération des e-mails** : Authentication > Paramètres > « Protection contre l'énumération
+   des adresses e-mail » : vérifie qu'elle est activée.
+3. **App Check (anti-robots, gratuit)** : sur google.com/recaptcha/admin, crée une clé **reCAPTCHA v3** pour le domaine
+   `antopimento.github.io`. Dans Firebase : App Check > Applications > ton app Web > reCAPTCHA v3 > colle la clé **secrète**
+   (elle reste chez Google, ne la mets jamais dans le site). Puis ajoute la clé **de site** dans `firebase-config.js` :
+   `appCheckSiteKey:"…"` dans l'objet. Après une journée sans erreur, clique « Appliquer » pour Firestore et Authentication.
+4. **Restreindre la clé API** : console.cloud.google.com > ton projet > API et services > Identifiants > « Browser key » >
+   Restrictions relatives aux applications : Sites web > ajoute `https://antopimento.github.io/*`
+   (et `http://localhost:8765/*` si tu testes sur ton ordinateur).
+5. **Rester sur l'offre Spark** : sans carte bancaire, aucune facture possible, même en cas d'attaque (Firebase coupe juste
+   le service jusqu'au lendemain si les quotas gratuits sont dépassés).
+6. Une fois par an : Authentication > Utilisateurs, pour repérer des comptes suspects (des centaines créés d'un coup).
+
+Rien n'est inviolable à 100 %, mais avec tout ça, il n'y a presque rien à voler (des e-mails et des listes d'écoles)
+et voler ces données est très difficile.

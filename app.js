@@ -1,0 +1,610 @@
+// Boussole Métiers : code de la page (accueil, questionnaire, résultats, Erasmus, comptes).
+{
+/* ---------- icônes ---------- */
+const ic=(d,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const I={
+  right:ic('<path d="M5 12h14M13 6l6 6-6 6"/>'),left:ic('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
+  pin:ic('<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>'),
+  bag:ic('<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7M3 13h18"/>'),
+  cap:ic('<path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5M22 9.5V15"/>'),
+  search:ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+  chart:ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+  book:ic('<path d="M4 4.5h5.5A2.5 2.5 0 0 1 12 7v13a2 2 0 0 0-2-2H4z"/><path d="M20 4.5h-5.5A2.5 2.5 0 0 0 12 7v13a2 2 0 0 1 2-2h6z"/>'),
+  check:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),down:ic('<path d="M6 9l6 6 6-6"/>'),
+  share:ic('<path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'),
+  redo:ic('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),
+  lock:ic('<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'),
+  free:ic('<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'),
+  globe:ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>'),
+  clock:ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  gear:ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
+  sun:ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  moon:ic('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>')
+};
+
+/* ---------- données ---------- */
+/* formations.json : CAP, bac pro, masters (Onisep, InserJeunes) — parcoursup.json : toute l'offre Parcoursup 2026 */
+let F=null,PS=null,CM=null,LR=null,PR=null,ready=null,fReady=null,pReady=null;
+const nrm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function load(){ready=fetch('communes.txt').then(r=>r.text()).then(c=>{CM=c.split('\n').filter(Boolean).map(x=>{const p=x.split('|');return{n:p[0],d:p[1],k:nrm(p[0]),cps:p[2].split(' '),la:+p[3],lo:+p[4],pop:+p[5]||0}}).sort((a,b)=>b.pop-a.pop)}).catch(()=>{})}
+function loadF(){return fReady||(fReady=fetch('formations.json').then(r=>r.json()).then(f=>{F=f;LR=f.L.map(()=>[]);for(const t of f.R.split(' ')){const p=t.split('.');LR[+p[0]].push([+p[1],+p[2]])}}).catch(()=>{fReady=null}))}
+function loadPS(){return pReady||(pReady=fetch('parcoursup.json').then(r=>r.json()).then(p=>{PR=p.R.split(' ').map(t=>t.split('.').map(Number));for(const k in p.P){let s=0;p.P[k]=p.P[k].map(d=>s+=d)}PS=p}).catch(()=>{pReady=null}))}
+const dataFor=m=>m==='pb'||m==='ge'?loadPS():loadF();
+const hasData=()=>MODE==='pb'||MODE==='ge'?!!PS:!!F;
+function geo(q){if(!CM)return null;q=String(q||'').trim();if(!q)return null;const dm=q.match(/\((\w{2,3})\)\s*$/),dep=dm&&dm[1];q=q.replace(/\([^)]*\)\s*$/,'').trim();const d=q.replace(/\s/g,'');if(/^\d{5}$/.test(d))return CM.find(c=>c.cps.includes(d))||null;const k=nrm(q).replace(/^(paris|lyon|marseille) \d+.*$/,'$1');const ok=c=>!dep||c.d===dep;return CM.find(c=>c.k===k&&ok(c))||(k.length>2&&CM.find(c=>c.k.startsWith(k)&&ok(c)))||null}
+function sugg(q){if(!CM)return[];const k=nrm(q),t=q.trim();if(k.length<2)return[];const out=[];for(const c of CM){if(c.k.startsWith(k)||(/^\d{2,5}$/.test(t)&&c.cps.some(p=>p.startsWith(t)))){out.push(c);if(out.length>=7)break}}return out}
+const nice=t=>t===t.toUpperCase()?t.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu,(m,p,c)=>p+c.toUpperCase()).replace(/\b(D|De|Des|Du|La|Le|Les|Et|En|Au|Aux)\b/g,w=>w.toLowerCase()).replace(/^./,c=>c.toUpperCase()):t;
+const km=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const far=(e,la,lo)=>Math.abs(e[2]-la)>.5||Math.abs(e[3]-lo)>.8;
+function near(name,la,lo){const out={A:[],S:[],P:[]},seen=new Set();
+  if(MODE==='pb'){if(!PS)return out;for(const ri of (PS.P[name]||[])){const [ei,li,app,ti,gta]=PR[ri],e=PS.E[ei];if(far(e,la,lo))continue;const dist=km(la,lo,e[2],e[3]);if(dist>50)continue;const id=ei+'|'+li+'|'+app;if(seen.has(id))continue;seen.add(id);const ty=PS.T[ti];out[app?'A':ty==='Prépa'?'P':'S'].push({e,lab:PS.L[li],ty,gta,dist})}}
+  else{if(!F)return out;for(const li of ((MODE==='m'?F.Mm:F.P)[name]||[])){const lab=F.L[li];for(const [ei,m] of LR[li]){const e=F.E[ei];if(far(e,la,lo))continue;const dist=km(la,lo,e[2],e[3]);if(dist>50)continue;const id=ei+'|'+m;if(seen.has(id))continue;seen.add(id);out[m?'A':'S'].push({e,lab,dist})}}}
+  for(const k in out)out[k].sort((a,b)=>a.dist-b.dist);return out}
+const T=[["M","Manuel"],["A","Analytique"],["O","Organisateur"],["R","Relationnel"],["C","Créatif"]];
+const IA={f:["Résiste bien à l'IA","ia-f"],m:["Moyennement exposé à l'IA","ia-m"],e:["Très exposé à l'IA","ia-e"]};
+const LV={1:"Formation courte",2:"Bac+2/3",3:"Bac+5"};
+const MODES={st:["Stage","Collège ou lycée : trouver où faire mon stage ou une journée découverte.",I.bag,"Collège · lycée"],pb:["Cursus classique","BTS, BUT, licence, prépa, santé, écoles d'ingénieurs : trouve ta voie après le bac.",I.cap,"Post-bac"],ge:["Programme Grande École","Écoles de commerce, finance, conseil : métiers, salaires et écoles pour y arriver.",I.chart,"Post-bac"],m:["Master","Je finis ma licence et je choisis mon master.",I.book,"Bac+3"],er:["Erasmus","Tu es en BTS, licence, master ou en CFA : trouve une école à l'étranger liée à ton diplôme et à ton établissement.",I.globe,"Partir étudier à l'étranger"]};
+const LIST=()=>MODE==='m'?JM:MODE==='st'?J:J.filter(j=>PS.P[j[0]]);
+
+/* ---------- état (sauvegardé sur l'appareil uniquement) ---------- */
+/* Tirage des questions : pour chaque partie, autant de questions que dans la 1re série, prises au hasard
+   parmi les deux séries (questions.js + questions2.js), dans un ordre mélangé. Les questions FIXES sont toujours posées. */
+const FIXES=[/^Les matières que tu aimes vraiment/,/^Ta filière ou tes spécialités/,/^Pour te former/,/^Une classe prépa/,/^Te former en alternance/,/^Ta licence ou ton domaine/,/^Juste après le master/,/^Faire ton master en alternance/,/^Les matières que tu préfères/,/^Tu es en/,/^Deux ans de prépa ECG/,/^Le salaire, pour toi/,/^Étudier en alternance/];
+const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a};
+function drawQ(m){const all=byMode(m),parts=[...new Set(all.map(q=>q.s))],out=[];
+  for(const p of parts){const pool=all.filter(q=>q.s===p),n=pool.filter(q=>!q.b).length,fix=pool.filter(q=>FIXES.some(r=>r.test(q.q)));
+    out.push(...mix([...fix,...mix(pool.filter(q=>!fix.includes(q))).slice(0,Math.max(0,n-fix.length))]))}
+  return out}
+let MODE='pb',Q=drawQ('pb'),i=0,ans=Array(Q.length).fill(null),zone='',screen='intro';
+const blank=()=>Array(Q.length).fill(null);
+const save=()=>{if(MODE==='er')return;try{localStorage.setItem('bm-state3',JSON.stringify({MODE,zone,ans,i,ids:Q.map(q=>QB.indexOf(q))}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('bm-state3')||'null');if(s&&MODES[s.MODE]&&s.MODE!=='er'){MODE=s.MODE;const back=Array.isArray(s.ids)?s.ids.map(k=>QB[k]):[];
+  if(back.length&&back.every(q=>q&&(q.modes||'st pb m').split(' ').includes(MODE))){Q=back;ans=Array.isArray(s.ans)&&s.ans.length===Q.length?s.ans:blank()}else{Q=drawQ(MODE);ans=blank()}
+  zone=s.zone||'';i=Math.min(s.i|0,Q.length-1)}}catch(e){}
+
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let first=true;
+function render(html,after){const instant=first;first=false;const run=()=>{app.innerHTML=html;after&&after();scrollTo({top:0,behavior:'instant'})};if(!instant&&document.startViewTransition&&!calm.matches){const t=document.startViewTransition(run);for(const p of [t.ready,t.finished,t.updateCallbackDone])p.catch(()=>{})}else run()}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2400)}
+
+/* ---------- thème ---------- */
+const tb=document.getElementById('theme');
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const paintTheme=()=>{tb.innerHTML=isDark()?I.sun:I.moon};
+tb.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('bm-theme',n)}catch(e){}paintTheme()};
+paintTheme();
+document.getElementById('home').onclick=()=>intro();
+
+/* ---------- accueil ---------- */
+function intro(){
+  screen='intro';
+  const started=ans.some(a=>a!==null),done=ans.every(a=>a!==null);
+  render(`<section class="hero">
+    <span class="pill"><i class="dot"></i>Gratuit · Sans inscription · 10 minutes</span>
+    <h1>Trouve le métier<br><span class="grad">qui te ressemble.</span></h1>
+    <p class="lead">50 questions sur tes matières, tes loisirs et ta personnalité. La boussole t'indique ton secteur, tes métiers et toutes les formations, prépas comprises, à moins de 50 km de la ville de ton choix.</p>
+  </section>
+  <section class="card setup${MODE==='er'?' er':''}">
+    <div class="step"><span class="n">1</span><h2>Où en es-tu ?</h2></div>
+    <div class="modes" role="radiogroup" aria-label="Ton parcours">${Object.entries(MODES).map(([k,m])=>`<button class="mc${MODE===k?' sel':''}" role="radio" aria-checked="${MODE===k}" data-m="${k}"><span class="ic">${m[2]}</span><em class="kick">${m[3]}</em><strong>${m[0]}</strong><span>${m[1]}</span><span class="ck">${I.check}</span></button>`).join('')}</div>
+    <div class="step loc"><span class="n">2</span><h2>Dans quelle ville veux-tu étudier ?</h2></div>
+    <div class="city"><label class="field">${I.pin}<input id="zone" type="text" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" autocomplete="off" placeholder="Ville ou code postal, ex. Lyon ou 19100" value="${esc(zone)}"></label><ul class="sug" id="sug" role="listbox"></ul></div>
+    <p class="hint" id="zh">Pas forcément la tienne : on cherche les formations dans un rayon de 50 km.</p>
+    <div class="ctarow">${done?`<button class="btn" id="seeres">Revoir mon résultat</button>`:started?`<button class="btn" id="resume">Reprendre à la question ${i+1}</button>`:''}<button class="cta" id="go">${MODE==='er'?'Chercher mon Erasmus':started?'Recommencer le test':'Commencer le test'} ${I.right}</button></div>
+  </section>
+  <section class="feats">
+    <div class="card feat"><b>50</b><span>questions, plusieurs réponses possibles</span></div>
+    <div class="card feat"><b>${J.length+JM.length}</b><span>métiers, du CAP au master</span></div>
+    <div class="card feat"><b>25 000+</b><span>formations Parcoursup 2026, prépas incluses</span></div>
+  </section>
+  <div class="trust"><span>${I.lock}Tes réponses restent sur ton appareil</span><span>${I.free}100 % gratuit</span><span>${I.clock}Résultat immédiat</span></div>`,()=>{
+    const goLabel=()=>{const g=document.getElementById('go');g.innerHTML=(MODE==='er'?'Chercher mon Erasmus':started?'Recommencer le test':'Commencer le test')+' '+I.right;app.querySelector('.setup').classList.toggle('er',MODE==='er')};
+    app.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{if(MODE!=='er'&&b.dataset.m==='er')prevMode=MODE;MODE=b.dataset.m;if(MODE!=='er')save();app.querySelectorAll('.mc').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)});goLabel()});
+    const z=document.getElementById('zone'),sg=document.getElementById('sug'),zh=document.getElementById('zh');let list=[],act=-1;
+    const status=()=>{const v=z.value;if(!CM){zh.className='hint';zh.textContent='Chargement des communes…';ready.then(status);return}const c=geo(v);zh.className='hint'+(v.trim()?(c?' ok':' bad'):'');zh.innerHTML=v.trim()?(c?`${I.check}${esc(c.n)} (${esc(c.d)}) : formations dans un rayon de 50 km.`:'Commune introuvable : vérifie l\'orthographe ou tape le code postal.'):'Pas forcément la tienne : on cherche les formations dans un rayon de 50 km.'};
+    const draw=()=>{sg.innerHTML=list.map((c,k)=>`<li role="option" id="s${k}" aria-selected="${k===act}" data-k="${k}"><span>${esc(c.n)}</span><small>${esc(c.d)} · ${esc(c.cps[0])}</small></li>`).join('');z.setAttribute('aria-expanded',list.length>0);z.setAttribute('aria-activedescendant',act>=0?'s'+act:'')};
+    const pick=c=>{z.value=`${c.n} (${c.d})`;zone=z.value;list=[];act=-1;draw();status();save()};
+    z.oninput=()=>{zone=z.value;list=CM?sugg(z.value):[];act=-1;draw();status();save()};
+    z.onkeydown=e=>{if(e.key==='ArrowDown'&&list.length){e.preventDefault();act=(act+1)%list.length;draw()}else if(e.key==='ArrowUp'&&list.length){e.preventDefault();act=(act-1+list.length)%list.length;draw()}else if(e.key==='Enter'){if(act>=0&&list[act]){e.preventDefault();pick(list[act])}else document.getElementById('go').click()}else if(e.key==='Escape'){list=[];draw()}};
+    sg.onpointerdown=e=>{const li=e.target.closest('li');if(li){e.preventDefault();pick(list[+li.dataset.k])}};
+    z.onblur=()=>setTimeout(()=>{list=[];draw()},120);
+    if(z.value)status();
+    document.getElementById('go').onclick=()=>{if(MODE==='er'){erasmus();return}Q=drawQ(MODE);ans=blank();zone=z.value.trim();i=0;save();dataFor(MODE);ask()};
+    const r=document.getElementById('resume');if(r)r.onclick=()=>{zone=z.value.trim();dataFor(MODE);ask()};
+    const s=document.getElementById('seeres');if(s)s.onclick=()=>{zone=z.value.trim();save();result()};
+  });
+}
+
+/* ---------- Erasmus : écoles à l'étranger où partent les élèves de ton établissement ---------- */
+let prevMode='pb',ER=null,ERM=null,CARTE=null,erP=null;
+function loadER(){return erP||(erP=Promise.all([fetch('erasmus.json').then(r=>r.json()),fetch('carte.json').then(r=>r.json()).catch(()=>null)]).then(([d,c])=>{ER=d;CARTE=c;ERM=d.M.split(' ').map(t=>t.split('.').map(Number));ER.tot=new Map();for(const t of ERM)ER.tot.set(t[0],(ER.tot.get(t[0])||0)+t[4]);ER.key=new Map(d.R.map((x,k)=>[x[0]+'|'+x[2],k]))}).catch(()=>{erP=null}))}
+const ERLV=[[3,"Lycée pro ou CFA","CAP, bac pro, apprentissage","CAP"],[5,"BTS","Deux ans après le bac","Bac+2"],[6,"Licence, BUT, bachelor","Trois ans après le bac","Bac+3"],[7,"Master ou grande école","Écoles d'ingé, de commerce, masters","Bac+5"],[8,"Doctorat","Thèse et recherche","Bac+8"]];
+const ERDI=['💼','⚖️','📊','🎙️','🗣️','📚','🎨','✏️','🧬','🌿','⚗️','📐','💻','⚙️','🏭','🏗️','🌾','🩺','🤝','🏨'];
+let ERS={lv:0,dm:-1,sel:null,fav:[]},erC='',erN=12,erTab='a',erV='eu';
+try{Object.assign(ERS,JSON.parse(localStorage.getItem('bm-er')||'{}'));if(!Array.isArray(ERS.fav))ERS.fav=[]}catch(e){}
+const erSave=()=>{try{localStorage.setItem('bm-er',JSON.stringify(ERS))}catch(e){}};
+const nz=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const RN=(()=>{try{return new Intl.DisplayNames(['fr'],{type:'region'})}catch(e){return null}})();
+const pays=cc=>{try{const r=RN&&RN.of({EL:'GR',UK:'GB'}[cc]||cc);if(r&&r!==cc)return r}catch(e){}return ER.P[cc]||cc};
+const hue=cc=>[...cc].reduce((a,c)=>a*31+c.charCodeAt(0),7)%360;
+const erIds=sel=>{const o=new Set();if(!sel)return o;if(sel.k==='s')o.add(sel.i);else ER.S.forEach((x,k)=>{if(nz(x[1])===sel.c)o.add(k)});return o};
+function erSugg(q){const t=nz(q).split(' ').filter(Boolean);if(!t.length)return [];const out=[],cities=new Map();
+  ER.S.forEach((x,k)=>{const n=ER.tot.get(k)||0;if(!n)return;const c=nz(x[1]);if(c&&c.startsWith(nz(q)))cities.set(c,[x[1],(cities.get(c)||[0,0])[1]+n]);if(!x[0])return;const h=nz(x[0]+' '+x[1]);if(t.every(w=>h.includes(w)))out.push({k:'s',i:k,n,l:x[0],d:x[1]})});
+  const cs=[...cities].map(([c,[l,n]])=>({k:'c',c,n,l:'Tous les établissements de '+l,d:'lycées, CFA, universités et écoles de la ville'})).sort((a,b)=>b.n-a.n).slice(0,2);
+  return [...cs,...out.sort((a,b)=>b.n-a.n).slice(0,8)]}
+function erasmus(){screen='er';if(!ER){render(`<div class="loading"><div class="spin"></div><p>Chargement des échanges Erasmus…</p></div>`);loadER().then(()=>ER?erStep(0):(toast('Chargement impossible, réessaie.'),intro()));return}erStep(0)}
+
+/* Parcours en 3 écrans : diplôme, domaine, établissement */
+function erStep(n){
+  screen='er';const lvT=ERLV.find(x=>x[0]===ERS.lv);
+  const chips=[lvT&&n>0?`<button class="erchip" data-s="0">${esc(lvT[1])}</button>`:'',n>1&&ERS.lv!==3?`<button class="erchip" data-s="1">${ERS.dm<0?'Tous les domaines':ERDI[ERS.dm]+' '+esc(ER.D[ERS.dm])}</button>`:''].join('');
+  const Qs=["Tu es en quoi en ce moment ?","Tu étudies quoi ?","Tu es dans quel établissement ?"];
+  const Hs=["On va chercher les écoles à l'étranger qui accueillent des élèves comme toi.","Pour te montrer des écoles qui enseignent la même chose que toi.","On regarde où sont déjà partis les élèves de ton école : ce sont tes meilleures chances."];
+  let body='';
+  if(n===0)body=`<div class="ertiles">${ERLV.map(([v,a,b,c])=>`<button class="ert${ERS.lv===v?' sel':''}" data-v="${v}"><span class="ert-b">${c}</span><strong>${a}</strong><small>${b}</small><span class="ert-go">${I.right}</span></button>`).join('')}</div>`;
+  if(n===1)body=`<div class="erdoms"><button class="erd all${ERS.dm<0?' sel':''}" data-v="-1"><span class="erd-e">🌍</span><b>Je ne sais pas encore, montre-moi tout</b></button>${ER.D.map((d,k)=>`<button class="erd${ERS.dm===k?' sel':''}" data-v="${k}"><span class="erd-e">${ERDI[k]}</span><b>${esc(d)}</b></button>`).join('')}</div>`;
+  if(n===2){const p=ERS.sel;body=`<div class="ersearch">
+    ${p?`<div class="erpick"><span class="erpick-i">${I.check}</span><div><b>${esc(p.l)}</b><small>${esc(p.d)}</small></div><button class="btn" id="erch">Changer</button></div>`:`<div class="city"><label class="field erfield">${I.search}<input id="erq" type="text" role="combobox" aria-expanded="false" aria-controls="ersug" aria-autocomplete="list" autocomplete="off" placeholder="Ex. Université de Lille, IUT de Lyon, lycée…"></label><ul class="sug" id="ersug" role="listbox"></ul></div>
+    <p class="hint">Tape le nom de ton lycée, CFA, IUT, université ou école, ou simplement ta ville.</p>`}
+    <div class="ctarow"><button class="cta" id="ergo">${p?'Voir mes destinations':'Voir les destinations les plus populaires'} ${I.right}</button></div></div>`}
+  render(`<section class="erw">
+    <div class="erw-top"><button class="iconbtn" id="erback" aria-label="Retour">${I.left}</button><div class="erdots" aria-label="Étape ${n+1} sur 3">${[0,1,2].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</div><span class="erw-k">${I.globe} Erasmus</span></div>
+    <h2 class="erw-q">${Qs[n]}</h2><p class="erw-h">${Hs[n]}</p>${chips?`<div class="erchips">${chips}</div>`:''}
+    ${body}</section>`,()=>{
+    document.getElementById('erback').onclick=()=>n===0?(MODE=prevMode,intro()):erStep(n===2&&ERS.lv===3?0:n-1);
+    app.querySelectorAll('.erchip').forEach(b=>b.onclick=()=>erStep(+b.dataset.s));
+    app.querySelectorAll('.ert').forEach(b=>b.onclick=()=>{ERS.lv=+b.dataset.v;if(ERS.lv===3)ERS.dm=-1;erSave();erStep(ERS.lv===3?2:1)});
+    app.querySelectorAll('.erd').forEach(b=>b.onclick=()=>{ERS.dm=+b.dataset.v;erSave();erStep(2)});
+    const go=document.getElementById('ergo');if(go)go.onclick=()=>{erC='';erN=12;erTab=ERS.sel?'a':'b';erV='eu';erResult()};
+    const ch=document.getElementById('erch');if(ch)ch.onclick=()=>{ERS.sel=null;erSave();erStep(2);setTimeout(()=>{const q=document.getElementById('erq');q&&q.focus()},60)};
+    const z=document.getElementById('erq');if(!z)return;const sg=document.getElementById('ersug');let list=[],act=-1;
+    const draw=()=>{sg.innerHTML=list.map((c,k)=>`<li role="option" id="e${k}" aria-selected="${k===act}" data-k="${k}"><span>${esc(c.l)}</span><small>${esc(c.d)} · ${c.n} départ${c.n>1?'s':''}</small></li>`).join('');z.setAttribute('aria-expanded',list.length>0);z.setAttribute('aria-activedescendant',act>=0?'e'+act:'')};
+    const choose=c=>{ERS.sel=c.k==='s'?{k:'s',i:c.i,l:c.l,d:c.d}:{k:'c',c:c.c,l:c.l,d:c.d};erSave();erStep(2)};
+    z.oninput=()=>{list=erSugg(z.value);act=-1;draw()};
+    z.onkeydown=e=>{if(e.key==='ArrowDown'&&list.length){e.preventDefault();act=(act+1)%list.length;draw()}else if(e.key==='ArrowUp'&&list.length){e.preventDefault();act=(act-1+list.length)%list.length;draw()}else if(e.key==='Enter'&&list.length){e.preventDefault();choose(list[Math.max(act,0)])}else if(e.key==='Escape'){list=[];draw()}};
+    sg.onpointerdown=e=>{const li=e.target.closest('li');if(li){e.preventDefault();choose(list[+li.dataset.k])}};
+    z.onblur=()=>setTimeout(()=>{list=[];draw()},120);
+  });
+}
+
+/* Carte : projection de Mercator, identique à outils/build_carte.py */
+const PRJ=(lon,lat)=>{lat=Math.max(-60,Math.min(80,lat));return [lon*10,-Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*1800/Math.PI]};
+const EUBOX=[PRJ(-11,0)[0],PRJ(0,68)[1],PRJ(36,0)[0],PRJ(0,34.5)[1]],WBOX=[PRJ(-125,0)[0],PRJ(0,66)[1],PRJ(150,0)[0],PRJ(0,-42)[1]];
+const inEU=(lon,lat)=>lon>-25&&lon<45&&lat>34&&lat<72;
+function erMap(L,pin,view,W,H){
+  let [x0,y0,x1,y1]=view==='w'?WBOX:EUBOX;const bw=x1-x0,bh=y1-y0,asp=W/H;
+  if(bw/bh<asp){const nw=bh*asp;x0-=(nw-bw)/2;x1=x0+nw}else{const nh=bw/asp;y0-=(nh-bh)/2;y1=y0+nh}
+  const u=(x1-x0)/W;
+  const cnt=new Map(),cities=new Map();let max=1;
+  for(const [r,n] of L){const R=ER.R[r];cnt.set(R[2],(cnt.get(R[2])||0)+n);if(R.length<6)continue;const k=R[4]+','+R[5];const c=cities.get(k)||{lat:R[4],lon:R[5],n:0,rs:[],cc:R[2],city:R[1]};c.n+=n;c.rs.push([r,n]);cities.set(k,c)}
+  for(const v of cnt.values())max=Math.max(max,v);
+  const cs=[...cities.values()].sort((a,b)=>b.n-a.n),cmax=cs.length?cs[0].n:1;
+  const land=CARTE?CARTE.C.map(([cc,d])=>{const v=cnt.get(cc);return `<path d="${d}" class="${v?'on':''}${cc==='FR'?' fr':''}${erC===cc?' sel':''}"${v?` data-cc="${cc}" style="--t:${Math.round(22+58*Math.sqrt(v/max))}%"`:''}><title>${esc(pays(cc))}</title></path>`}).join(''):'';
+  const [px,py]=PRJ(pin[1],pin[0]);
+  const arcs=cs.slice(0,12).map((c,k)=>{const [x,y]=PRJ(c.lon,c.lat),dx=x-px,dy=y-py,d=Math.hypot(dx,dy)||1;let nx=-dy/d,ny=dx/d;if(ny>0){nx=-nx;ny=-ny}const mx=(px+x)/2+nx*d*.2,my=(py+y)/2+ny*d*.2;return `<path class="erarc" pathLength="1" style="--k:${k}" d="M${px.toFixed(1)},${py.toFixed(1)}Q${mx.toFixed(1)},${my.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}"/>`}).join('');
+  const dots=cs.map((c,k)=>{const [x,y]=PRJ(c.lon,c.lat),r=u*(3.2+11*Math.sqrt(c.n/cmax));return `${k<3?`<circle class="erpulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" style="--k:${k}"/>`:''}<circle class="erb${erC&&c.cc!==erC?' dim':''}" data-k="${k}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" style="--k:${Math.min(k,30)}"><title>${esc(c.city)} · ${c.n}</title></circle>`}).reverse().join('');
+  const out=cs.filter(c=>!inEU(c.lon,c.lat)).length;
+  return {cs,out,svg:`<svg class="ermap-svg" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1-x0).toFixed(0)} ${(y1-y0).toFixed(0)}" role="img" aria-label="Carte des destinations"><g class="land">${land}</g><g class="arcs">${arcs}</g><g>${dots}</g><g class="pin"><circle class="pin-h" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(u*14).toFixed(1)}"/><circle class="pin-c" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(u*5.5).toFixed(1)}"/><text x="${(px+u*10).toFixed(1)}" y="${(py-u*10).toFixed(1)}" font-size="${(u*13).toFixed(1)}">${pin[2]}</text></g></svg>`}
+}
+function erAgg(f){const m=new Map();for(const t of ERM)if(f(t))m.set(t[1],(m.get(t[1])||0)+t[4]);return [...m].sort((a,b)=>b[1]-a[1])}
+function erResult(keep){
+  screen='er';const lv=ERS.lv||6,dm=lv===3?-1:ERS.dm,ids=erIds(ERS.sel),lvT=ERLV.find(x=>x[0]===lv),dmName=dm>=0?ER.D[dm]:'';
+  const okL=l=>l===lv||(lv===7&&l===8),okD=d=>dm<0||d===dm,NB={3:[3],5:[5,6],6:[5,6,7],7:[6,7,8],8:[7,8]}[lv],okN=l=>NB.includes(l);
+  let mine=[],relax='';
+  if(ids.size){for(const [fL,b,lab] of [[okL,1,''],[okL,0,'tous domaines confondus'],[okN,1,'diplômes proches inclus'],[okN,0,'diplômes proches, tous domaines']]){mine=erAgg(t=>ids.has(t[0])&&fL(t[3])&&(!b||okD(t[2])));relax=lab;if(mine.length>=3)break}
+    if(!mine.length){mine=erAgg(t=>ids.has(t[0]));relax=mine.length?'autres filières de ton établissement':''}}
+  let nat=erAgg(t=>okL(t[3])&&okD(t[2]));if(nat.length<5)nat=erAgg(t=>okN(t[3])&&okD(t[2]));
+  const mineM=new Map(mine),natM=new Map(nat);
+  const favL=FAV.filter(k=>k.startsWith('er:')).map(k=>ER.key.get(k.slice(3))).filter(r=>r!==undefined).map(r=>[r,mineM.get(r)||natM.get(r)||0]);
+  if(erTab==='a'&&!mine.length)erTab='b';if(erTab==='f'&&!favL.length)erTab=mine.length?'a':'b';
+  const L=erTab==='a'?mine:erTab==='b'?nat:favL;
+  const ctry=new Map();for(const [r,n] of L){const c=ER.R[r][2],o=ctry.get(c)||{n:0,s:0,top:ER.R[r][1]};o.n+=n;o.s++;ctry.set(c,o)}
+  if(erC&&!ctry.has(erC))erC='';
+  const C=[...ctry].sort((a,b)=>b[1].n-a[1].n),cmax=C.length?C[0][1].n:1;
+  const V=erC?L.filter(([r])=>ER.R[r][2]===erC):L,vmax=V.length?Math.max(1,...V.map(x=>x[1])):1;
+  let pin=[46.6,2.4,'France'];const S0=ERS.sel&&[...ids].map(k=>ER.S[k]).find(x=>x.length>4);if(S0)pin=[S0[3],S0[4],'Ton école'];
+  const W=Math.min(app.clientWidth||880,1100),H=W<600?Math.round(W*.95):Math.round(W*.56);
+  let M=erMap(L,pin,erV,W,H);if(erV==='w'&&!M.out){erV='eu';M=erMap(L,pin,erV,W,H)}
+  const nS=L.length,nC=ctry.size,nE=L.reduce((a,x)=>a+x[1],0);
+  const who=ERS.sel?ERS.sel.l:'',lab=erTab==='a'?(n=>`élève${n>1?'s':''} de ton établissement`):erTab==='b'?(n=>`étudiant${n>1?'s':''} français`):(n=>n?`départ${n>1?'s':''} 2022-2024`:'');
+  const tabs=[mine.length?['a','Partenaires de ton école',mine.length]:null,['b','Populaires en France',nat.length],favL.length?['f','♥ Ma liste',favL.length]:null].filter(Boolean);
+  const head=erTab==='a'?`<h2><span class="grad">${nS} école${nS>1?'s':''}</span> dans ${nC} pays</h2><p>où sont partis des élèves de <b>${esc(who)}</b>${relax?` <em class="erx">(${esc(relax)})</em>`:''}</p>`:erTab==='b'?`<h2>Les <span class="grad">${Math.min(nS,999)} écoles</span> préférées des Français</h2><p>${esc(lvT[1])}${dmName?' · '+esc(dmName):''}${ids.size&&!mine.length?' · aucun départ trouvé pour ton établissement dans la base':''}</p>`:`<h2><span class="grad">Ta sélection</span> · ${nS} école${nS>1?'s':''}</h2><p>Garde-la pour en parler au service des relations internationales.</p>`;
+  const card=([r,n],k)=>{const [nm,city,cc,web]=ER.R[r],key='er:'+nm+'|'+cc,url=web||'https://www.google.com/search?q='+encodeURIComponent(nm+' '+city+' Erasmus');
+    return `<article class="ers" style="--h:${hue(cc)};--k:${Math.min(k,12)}" data-r="${r}"><div class="ers-top"><span class="ers-cc">${esc(cc==='EL'?'GR':cc==='UK'?'GB':cc)}</span><span class="ers-city">${esc(city)} · ${esc(pays(cc))}</span>${heart(key,'ers-fav')}</div>
+    <h4><button class="ers-name" data-fiche="${esc(key)}">${esc(nm)}</button></h4>${erTab!=='a'&&mineM.has(r)?'<span class="ers-tag">Partenaire de ton école</span>':''}
+    ${n?`<div class="ers-n"><b>${n}</b> ${lab(n)}</div><div class="ers-bar"><i style="width:${Math.max(4,Math.round(n/vmax*100))}%"></i></div>`:''}
+    <div class="ers-ft"><button class="ers-map">${I.pin} Sur la carte</button><a href="${esc(url)}" target="_blank" rel="noopener">${web?'Site officiel':'Rechercher'} ↗</a></div></article>`};
+  const html=`<section class="ermap"><div class="ermap-head"><p class="eyebrow">${I.globe} Erasmus · ${esc(lvT[1])}${dmName?' · '+esc(dmName):''}</p>${head}</div>
+    <div class="ermap-wrap" style="height:${H}px">${M.svg}${M.out||erV==='w'?`<div class="ermap-ctl seg"><button data-v="eu" class="${erV==='eu'?'on':''}">Europe</button><button data-v="w" class="${erV==='w'?'on':''}">Monde <small>+${M.out}</small></button></div>`:''}<div class="ertip" id="ertip" hidden></div></div>
+    <div class="erstats"><div><b>${nS}</b><span>école${nS>1?'s':''}</span></div><div><b>${nC}</b><span>pays</span></div><div><b>${nE.toLocaleString('fr-FR')}</b><span>${erTab==='a'?'départs de ton école':'départs'}</span></div></div></section>
+  ${tabs.length>1?`<div class="ertabs seg" role="tablist">${tabs.map(([k,t,c])=>`<button role="tab" data-t="${k}" class="${erTab===k?'on':''}" aria-selected="${erTab===k}">${t} <small>${c}</small></button>`).join('')}</div>`:''}
+  ${erTab==='a'&&relax?`<p class="hint">Peu de départs pour ton diplôme exact dans ton établissement : on élargit (${esc(relax)}).${/autres filières/.test(relax)?' Ces écoles accueillent les élèves d\'autres formations de ton établissement : demande si l\'accord peut s\'étendre à la tienne.':''}</p>`:''}
+  ${C.length>1?`<div class="ercs" role="list"><button class="erc${erC?'':' on'}" data-c=""><b>Tous les pays</b><small>${nC} pays</small></button>${C.slice(0,24).map(([c,o])=>`<button class="erc${erC===c?' on':''}" data-c="${c}" style="--h:${hue(c)}"><b>${esc(pays(c))}</b><small>${o.s} école${o.s>1?'s':''} · ${esc(o.top)}</small><i style="width:${Math.max(6,Math.round(o.n/cmax*100))}%"></i></button>`).join('')}</div>`:''}
+  <div class="ergrid">${V.slice(0,erN).map(card).join('')}</div>
+  ${V.length>erN?`<div class="ctarow" style="justify-content:center"><button class="btn" id="ermore">Voir ${Math.min(24,V.length-erN)} écoles de plus</button></div>`:''}
+  <div class="sect-t"><h3>Comment partir</h3><span>les étapes, dans l'ordre</span></div>
+  <ol class="ertl"><li><b>Va voir le service des relations internationales</b><span>Au lycée ou en CFA : le ou la référente Erasmus. Ils ont la liste à jour des accords.</span></li><li><b>Candidate tôt</b><span>Souvent un an avant le départ : dossier, notes, parfois un test de langue.</span></li><li><b>Choisis une école partenaire</b><span>Tu pars seulement dans une école liée à la tienne. Les « Partenaires de ton école » sont les plus sûres.</span></li><li><b>Signe ton contrat d'études</b><span>Les cours suivis là-bas comptent dans ton diplôme.</span></li></ol>
+  <p class="src">Sources : Commission européenne, données de mobilité Erasmus+ 2022, 2023 et 2024 (action clé 1, CC BY 4.0) ; liste des établissements de la charte Erasmus (novembre 2026) ; coordonnées GeoNames (CC BY 4.0) ; fond de carte Natural Earth. Ce sont les échanges réellement réalisés, pas la liste officielle des accords : vérifie toujours auprès de ton établissement.</p>
+  <div class="actions"><button class="cta" id="eredit">${I.left} Modifier ma recherche</button><button class="btn" id="erhome">Accueil</button></div>`;
+  const bind=()=>{
+    const tip=document.getElementById('ertip'),wrap=app.querySelector('.ermap-wrap');
+    const showTip=(k,el)=>{const c=M.cs[k];if(!c)return;const a=el.getBoundingClientRect(),b=wrap.getBoundingClientRect();
+      tip.innerHTML=`<button class="ertip-x" aria-label="Fermer">×</button><b>${esc(c.city)}</b><small>${esc(pays(c.cc))} · ${c.n} ${lab(c.n)||'départs'}</small><ul>${c.rs.slice(0,4).map(([r,n])=>`<li>${esc(ER.R[r][0])}${n?` <em>${n}</em>`:''}</li>`).join('')}</ul>`;
+      tip.hidden=false;const x=Math.min(Math.max(8,a.left-b.left+a.width/2-120),b.width-248),y=a.top-b.top+a.height+8;tip.style.left=x+'px';tip.style.top=(y+150>b.height?Math.max(8,a.top-b.top-tip.offsetHeight-8):y)+'px';
+      app.querySelectorAll('.erb.hl').forEach(e=>e.classList.remove('hl'));el.classList.add('hl');tip.querySelector('.ertip-x').onclick=()=>{tip.hidden=true;el.classList.remove('hl')}};
+    app.querySelectorAll('.erb').forEach(el=>el.onclick=e=>{e.stopPropagation();showTip(+el.dataset.k,el)});
+    app.querySelectorAll('.land path[data-cc]').forEach(p=>p.onclick=()=>{erC=erC===p.dataset.cc?'':p.dataset.cc;erN=12;erResult(1)});
+    app.querySelectorAll('.ermap-ctl button').forEach(b=>b.onclick=()=>{erV=b.dataset.v;erResult(1)});
+    app.querySelectorAll('.ertabs button').forEach(b=>b.onclick=()=>{erTab=b.dataset.t;erC='';erN=12;erResult(1)});
+    app.querySelectorAll('.erc').forEach(b=>b.onclick=()=>{erC=b.dataset.c;erN=12;erResult(1)});
+    app.querySelectorAll('.ers-map').forEach(b=>b.onclick=()=>{const r=+b.closest('.ers').dataset.r,k=M.cs.findIndex(c=>c.rs.some(x=>x[0]===r));const el=app.querySelector(`.erb[data-k="${k}"]`);if(!el){toast('Pas de position connue pour cette école');return}
+      const R=ER.R[r];if(erV==='eu'&&!inEU(R[5],R[4])){erV='w';erResult(1);const e2=app.querySelector(`.erb[data-k="${k}"]`);app.querySelector('.ermap-wrap').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>e2&&e2.dispatchEvent(new MouseEvent('click',{bubbles:true})),400);return}
+      app.querySelector('.ermap-wrap').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>showTip(k,el),400)});
+    const more=document.getElementById('ermore');if(more)more.onclick=()=>{erN+=24;erResult(1)};
+    document.getElementById('eredit').onclick=()=>erStep(0);
+    document.getElementById('erhome').onclick=()=>{MODE=prevMode;intro()};
+  };
+  if(keep){const y=scrollY;app.innerHTML=html;bind();scrollTo({top:y,behavior:'instant'})}else render(html,bind);
+}
+
+/* ---------- Favoris, compte et fiches écoles ---------- */
+/* Clés : « er:<nom>|<pays> » pour une école Erasmus, « ge:<nom> » pour une grande école (ecoles.js). */
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem('bm-fav')||'[]');if(!Array.isArray(FAV))FAV=[]}catch(e){}
+if(ERS.fav&&ERS.fav.length){for(const k of ERS.fav)if(!FAV.includes('er:'+k))FAV.push('er:'+k);ERS.fav=[];erSave();try{localStorage.setItem('bm-fav',JSON.stringify(FAV))}catch(e){}}
+const isFav=k=>FAV.includes(k);
+function favBadge(){const b=document.getElementById('acct');if(b)b.querySelector('em').textContent=FAV.length||''}
+function favSave(){try{localStorage.setItem('bm-fav',JSON.stringify(FAV))}catch(e){}favBadge();if(window.BMAuth&&BMAuth.user())BMAuth.save(FAV).catch(e=>toast(BMAuth.msg(e)))}
+function toggleFav(k){const i=FAV.indexOf(k);if(i<0){FAV.unshift(k);toast(BMAuth.user()?'Ajoutée à tes favoris ♥':'Ajoutée à tes favoris ♥ · crée un compte pour les garder partout')}else{FAV.splice(i,1);toast('Retirée de tes favoris')}favSave();return i<0}
+const heart=(k,cls='fv')=>`<button class="${cls}${isFav(k)?' on':''}" data-fav="${esc(k)}" aria-pressed="${isFav(k)}" aria-label="${isFav(k)?'Retirer des':'Ajouter aux'} favoris">${isFav(k)?'♥':'♡'}</button>`;
+/* un clic sur un cœur ou sur un nom d'école, n'importe où dans la page */
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-fav]');if(f){e.preventDefault();e.stopPropagation();const on=toggleFav(f.dataset.fav);
+    document.querySelectorAll(`[data-fav="${CSS.escape(f.dataset.fav)}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'♥':'♡'});
+    if(dlg.open&&dlg.dataset.v==='acct')acctOpen();if(screen==='er'&&ER&&document.querySelector('.ermap')){const t=document.querySelector('.ertabs button[data-t=f] small'),n=FAV.filter(x=>x.startsWith('er:')).length;if(erTab==='f'||!t||!n)erResult(1);else t.textContent=n}return}
+  const o=e.target.closest('[data-fiche]');if(o){e.preventDefault();fiche(o.dataset.fiche)}
+},true);
+
+/* fenêtre (feuille sur mobile) */
+const dlg=document.createElement('dialog');dlg.className='sheet';document.body.append(dlg);
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+function sheet(v,html,bind){dlg.dataset.v=v;dlg.innerHTML=`<button class="sheet-x" aria-label="Fermer">×</button>${html}`;dlg.querySelector('.sheet-x').onclick=()=>dlg.close();if(!dlg.open)dlg.showModal();dlg.scrollTop=0;bind&&bind(dlg)}
+
+/* fiches écoles */
+function geRow(nm){return ECO.find(e=>e[0]===nm)}
+function favLabel(k){if(k.startsWith('ge:')){const e=geRow(k.slice(3));return e?{n:e[0],d:[e[1]?'SIGEM '+ord(e[1]):'',e[5].map(c=>c[0]).join(', ')].filter(Boolean).join(' · '),t:'Grande école'}:null}
+  const [n,cc]=k.slice(3).split('|');return {n,d:ER?pays(cc):cc,t:'Erasmus'}}
+function erRanks(r){
+  if(!ER.rt){ER.rt=new Map();ER.dt=ER.D.map(()=>new Map());for(const [s,x,d,l,n] of ERM){ER.rt.set(x,(ER.rt.get(x)||0)+n);if(d>=0)ER.dt[d].set(x,(ER.dt[d].get(x)||0)+n)}}
+  const n=ER.rt.get(r)||0,rk=m=>{const v=m.get(r)||0;let k=1;for(const w of m.values())if(w>v)k++;return [k,m.size,v]};
+  const cc=ER.R[r][2],inC=new Map([...ER.rt].filter(([x])=>ER.R[x][2]===cc));
+  const doms=ER.dt.map((m,d)=>[d,...rk(m)]).filter(x=>x[3]>0).sort((a,b)=>a[1]-b[1]).slice(0,4);
+  const snd=new Map(),lv=new Map();for(const [s,x,d,l,m] of ERM)if(x===r){snd.set(s,(snd.get(s)||0)+m);lv.set(l,(lv.get(l)||0)+m)}
+  return {n,all:rk(ER.rt),ctry:rk(inC),doms,snd:[...snd].sort((a,b)=>b[1]-a[1]).filter(([s])=>ER.S[s][0]).slice(0,6),lv:[...lv].sort((a,b)=>b[1]-a[1])}}
+function fiche(k){
+  if(k.startsWith('er:')&&!ER){loadER().then(()=>ER&&fiche(k));return}
+  const g=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+  if(k.startsWith('ge:')){const e=geRow(k.slice(3));if(!e)return;
+    sheet('fiche',`<p class="eyebrow">Grande école · commerce et management</p><div class="fh"><h2>${esc(e[0])}</h2>${heart(k,'fv big')}</div><p class="fs">${e[5].map(c=>esc(c[0])).join(' · ')}</p>
+    <div class="fk">${[[e[1],'SIGEM 2026','en France, d\'après les choix des élèves de prépa'],[e[2],'Financial Times Finance 2026','dans le monde, masters en finance'],[e[3],'Financial Times Management 2026','dans le monde, programmes grande école']].map(([v,t,s])=>`<div class="${v?'':'na'}"><b>${v?ord(v):'—'}</b><span>${t}</span><small>${v?s:'non classée'}</small></div>`).join('')}</div>
+    <h3 class="fh3">Comment y entrer</h3><p class="fs">${esc(e[4])}</p>
+    <div class="fl2"><a class="btn" href="${g(e[0]+' programme grande école site officiel')}" target="_blank" rel="noopener">Site de l'école ↗</a><a class="btn" href="${g(e[0]+' admission parallèle concours')}" target="_blank" rel="noopener">Concours et admissions ↗</a></div>
+    <p class="src">Sources : ${esc(ECO_SRC.sigem)}, ${esc(ECO_SRC.mif)}, ${esc(ECO_SRC.mim)}.</p>`);return}
+  const r=ER.key.get(k.slice(3));if(r===undefined){toast('École introuvable dans les données');return}
+  const [nm,city,cc,web]=ER.R[r],R=erRanks(r),LVN={3:'Lycée pro, CFA',5:'BTS',6:'Licence, BUT, bachelor',7:'Master, grande école',8:'Doctorat',0:'Autre'};
+  sheet('fiche',`<p class="eyebrow">Erasmus · ${esc(pays(cc))}</p><div class="fh"><h2>${esc(nm)}</h2>${heart(k,'fv big')}</div><p class="fs">${esc(city)} · ${esc(pays(cc))}</p>
+    <div class="fk"><div><b>${ord(R.all[0])}</b><span>destination des Français</span><small>sur ${R.all[1].toLocaleString('fr-FR')} écoles dans le monde</small></div><div><b>${ord(R.ctry[0])}</b><span>en ${esc(pays(cc))}</span><small>sur ${R.ctry[1]} écoles du pays</small></div><div><b>${R.n.toLocaleString('fr-FR')}</b><span>étudiants français</span><small>partis en 2022-2024</small></div></div>
+    ${R.doms.length?`<h3 class="fh3">Son classement par domaine</h3><ul class="fr">${R.doms.map(([d,k2,t,v])=>`<li><span>${ERDI[d]} ${esc(ER.D[d])}</span><b>${ord(k2)}</b><small>sur ${t} · ${v} étudiant${v>1?'s':''}</small></li>`).join('')}</ul>`:''}
+    ${R.lv.length?`<h3 class="fh3">Qui y part</h3><div class="flv">${R.lv.filter(([l,v])=>v/R.n>=.03).map(([l,v])=>`<span style="flex:${v}" title="${esc(LVN[l]||'')}">${esc(LVN[l]||'')} <b>${Math.round(v/R.n*100)} %</b></span>`).join('')}</div>`:''}
+    ${R.snd.length?`<h3 class="fh3">Les établissements français qui y envoient le plus</h3><ol class="fsnd">${R.snd.map(([s,v])=>`<li><span>${esc(ER.S[s][0])}<small> · ${esc(ER.S[s][1])}</small></span><b>${v}</b></li>`).join('')}</ol>`:''}
+    <h3 class="fh3">Les classements mondiaux</h3><div class="fl2"><a class="btn" href="${g(nm+' QS World University Rankings')}" target="_blank" rel="noopener">QS ↗</a><a class="btn" href="${g(nm+' Times Higher Education World University Rankings')}" target="_blank" rel="noopener">Times Higher Education ↗</a><a class="btn" href="${g(nm+' ShanghaiRanking ARWU')}" target="_blank" rel="noopener">Shanghai ↗</a></div>
+    <div class="fl2">${web?`<a class="cta" href="${esc(web)}" target="_blank" rel="noopener">Site officiel ↗</a>`:`<a class="cta" href="${g(nm+' '+city)}" target="_blank" rel="noopener">Trouver le site ↗</a>`}</div>
+    <p class="src">Classement Erasmus calculé à partir des données officielles Erasmus+ 2022-2024 (Commission européenne, CC BY 4.0) : nombre d'étudiants partis de France pour leurs études. Les classements mondiaux s'ouvrent sur leurs sites.</p>`)}
+
+/* compte */
+let acctMode='in';
+function acctOpen(){
+  if(!ER&&FAV.some(k=>k.startsWith('er:')))loadER().then(()=>{if(ER&&dlg.open&&dlg.dataset.v==='acct')acctOpen()});
+  const u=BMAuth.user(),on=BMAuth.enabled();
+  const favs=FAV.map(k=>[k,favLabel(k)]).filter(x=>x[1]);
+  const list=favs.length?`<ul class="favl">${favs.map(([k,l])=>`<li><button class="favi" data-fiche="${esc(k)}"><em>${l.t}</em><b>${esc(l.n)}</b><small>${esc(l.d)}</small></button>${heart(k)}</li>`).join('')}</ul>`:`<p class="empty">Aucune école pour l'instant. Touche le ♡ sur une école (onglet Erasmus ou Programme Grande École) pour la garder ici.</p>`;
+  const form=!on?`<div class="note" style="margin-top:0">Les comptes arrivent bientôt. En attendant, tes favoris sont gardés sur cet appareil.</div>`:u?`<div class="who"><span class="av">${esc((u.email||'?')[0].toUpperCase())}</span><div><b>${esc(u.email||'')}</b><small>${u.emailVerified?'Adresse vérifiée · favoris synchronisés':'Adresse pas encore vérifiée'}</small></div></div>
+    ${u.emailVerified?'':`<div class="note">Clique sur le lien reçu par e-mail (regarde aussi les spams). C'est obligatoire pour enregistrer tes favoris en ligne : ça empêche les faux comptes.<div class="fl2"><button class="cta" id="aok">J'ai validé mon adresse</button><button class="btn" id="arsd">Renvoyer l'e-mail</button></div></div>`}
+    <div class="fl2"><button class="btn" id="aout">Se déconnecter</button><button class="btn danger" id="adel">Supprimer mon compte</button></div>`
+    :`<div class="seg aseg"><button data-m="in" class="${acctMode==='in'?'on':''}">Se connecter</button><button data-m="up" class="${acctMode==='up'?'on':''}">Créer un compte</button></div>
+    <form id="aform" class="aform" novalidate>
+      <label>E-mail<input name="em" type="email" autocomplete="email" required></label>
+      <label>Mot de passe<span class="pw"><input name="pw" type="password" autocomplete="${acctMode==='up'?'new-password':'current-password'}" minlength="${acctMode==='up'?10:1}" maxlength="128" required><button type="button" class="eye" aria-label="Afficher le mot de passe">👁</button></span></label>
+      ${acctMode==='up'?`<label>Confirme le mot de passe<input name="pw2" type="password" autocomplete="new-password" required></label><label class="chk"><input name="ok" type="checkbox" required> J'accepte que mon e-mail et mes écoles favorites soient enregistrés pour faire marcher mon compte (rien d'autre, jamais revendu). Si j'ai moins de 15 ans, un parent est d'accord.</label>`:''}
+      <p class="err" id="aerr" role="alert"></p>
+      <button class="cta" type="submit">${acctMode==='up'?'Créer mon compte':'Me connecter'}</button>
+      ${acctMode==='in'?'<button type="button" class="lnk" id="aforgot">Mot de passe oublié ?</button>':''}
+    </form>`;
+  sheet('acct',`<p class="eyebrow">Mon espace</p><h2>${u?'Tes écoles favorites':'Garde tes écoles partout'}</h2><p class="fs">${u?'Retrouve-les sur ton téléphone comme sur ton ordinateur.':'Un compte gratuit pour retrouver tes favoris sur tous tes appareils. Ton mot de passe est géré par Google Firebase : nous ne le voyons jamais.'}</p>
+    ${form}<h3 class="fh3">Mes favoris <small>${favs.length}</small></h3>${list}`,d=>{
+    d.querySelectorAll('.aseg button').forEach(b=>b.onclick=()=>{acctMode=b.dataset.m;acctOpen()});
+    const f=d.querySelector('#aform'),err=d.querySelector('#aerr');
+    if(f){d.querySelector('.eye').onclick=()=>{const i=f.pw;i.type=i.type==='password'?'text':'password'};
+      f.onsubmit=async e=>{e.preventDefault();err.textContent='';const em=f.em.value.trim(),pw=f.pw.value;
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Entre une adresse e-mail valide.';return}
+        if(acctMode==='up'){if(pw.length<10||!/[a-zA-Z]/.test(pw)||!/\d/.test(pw)){err.textContent='Mot de passe trop faible : 10 caractères minimum, avec des lettres et des chiffres.';return}if(pw.toLowerCase().includes(em.split('@')[0].toLowerCase())){err.textContent='Ton mot de passe ne doit pas contenir ton adresse e-mail.';return}if(pw!==f.pw2.value){err.textContent='Les deux mots de passe ne sont pas identiques.';return}if(!f.ok.checked){err.textContent='Coche la case pour créer ton compte.';return}}
+        const btn=f.querySelector('.cta');btn.disabled=true;btn.textContent='Un instant…';
+        try{if(acctMode==='up'){await BMAuth.signUp(em,pw);toast('Compte créé ✓ Valide ton adresse avec le lien reçu par e-mail')}else{await BMAuth.signIn(em,pw);toast('Connecté ✓')}}
+        catch(x){err.textContent=BMAuth.msg(x);btn.disabled=false;btn.textContent=acctMode==='up'?'Créer mon compte':'Me connecter'}};
+      const fg=d.querySelector('#aforgot');if(fg)fg.onclick=async()=>{const em=f.em.value.trim();if(!em){err.textContent='Écris d\'abord ton e-mail ci-dessus.';return}try{await BMAuth.reset(em);err.textContent='';toast('E-mail de réinitialisation envoyé (regarde aussi les spams)')}catch(x){err.textContent=BMAuth.msg(x)}}}
+    const ok=d.querySelector('#aok');if(ok)ok.onclick=async()=>{try{const v=await BMAuth.refresh();toast(v?'Adresse vérifiée ✓ Favoris synchronisés':'Pas encore validée : clique sur le lien de l\'e-mail')}catch(x){toast(BMAuth.msg(x))}};
+    const rs=d.querySelector('#arsd');if(rs)rs.onclick=async()=>{try{await BMAuth.resend();toast('E-mail renvoyé')}catch(x){toast(BMAuth.msg(x))}};
+    const out=d.querySelector('#aout');if(out)out.onclick=async()=>{await BMAuth.signOut();FAV=[];favSave();toast('Déconnecté');acctOpen()};
+    const del=d.querySelector('#adel');if(del)del.onclick=()=>{sheet('acct',`<p class="eyebrow">Supprimer mon compte</p><h2>Tu es sûr ?</h2><p class="fs">Ton compte et tes favoris en ligne seront effacés définitivement. Cette action est irréversible.</p>
+      <form id="dform" class="aform"><label>Ton mot de passe, pour confirmer<input name="pw" type="password" autocomplete="current-password" required></label><p class="err" id="derr" role="alert"></p><div class="fl2"><button type="button" class="btn" id="dno">Annuler</button><button class="btn danger" type="submit">Supprimer définitivement</button></div></form>`,d2=>{
+        d2.querySelector('#dno').onclick=acctOpen;const df=d2.querySelector('#dform');df.onsubmit=async e=>{e.preventDefault();try{await BMAuth.remove(df.pw.value);FAV=[];favSave();toast('Compte supprimé');acctOpen()}catch(x){d2.querySelector('#derr').textContent=BMAuth.msg(x)}}})};
+  });
+}
+document.getElementById('acct').onclick=()=>{BMAuth.warm();acctOpen()};
+BMAuth.onChange(async u=>{if(u&&u.emailVerified){try{const r=await BMAuth.load();const m=[...new Set([...FAV,...r])].filter(k=>typeof k==='string'&&/^(er|ge):.{1,300}$/.test(k)).slice(0,400);const changed=m.length!==r.length;FAV=m;try{localStorage.setItem('bm-fav',JSON.stringify(FAV))}catch(e){}favBadge();if(changed)BMAuth.save(FAV).catch(()=>{})}catch(e){toast(BMAuth.msg(e))}}
+  document.getElementById('acct').classList.toggle('in',!!u);if(dlg.open&&dlg.dataset.v==='acct')acctOpen()});
+BMAuth.start();favBadge();
+
+/* ---------- questions ---------- */
+function ask(){
+  screen='ask';const q=Q[i],p=Math.round(i/Q.length*100),sel=ans[i]||[],mx=q.max||(/trois maximum/.test(q.h||'')?3:0);
+  const sections=[...new Set(Q.map(x=>x.s))],si=sections.indexOf(q.s)+1;
+  render(`<div class="qtop"><button class="iconbtn" id="prev" aria-label="${i?'Question précédente':'Retour à l\'accueil'}">${I.left}</button><div class="prog"><div class="pmeta"><span>Question ${i+1} / ${Q.length}</span><span>${p} %</span></div><div class="pbar"><i style="width:${p}%"></i></div></div></div>
+  <section class="card qcard"><p class="eyebrow">Partie ${si}/${sections.length} · ${esc(q.s)}</p><h2 class="q">${esc(q.q)}</h2>
+  <p class="qh">${q.multi?`<span class="multi">${I.check}${mx?`Jusqu'à ${mx} réponses`:'Plusieurs réponses possibles'}</span> `:''}${esc(q.h&&!/^Choisis-en (autant|trois)/.test(q.h)?q.h:'')}</p>
+  <div class="opts${q.multi?' many':''}" role="${q.multi?'group':'radiogroup'}">${q.o.map((o,k)=>`<button class="opt${sel.includes(k)?' sel':''}" role="${q.multi?'checkbox':'radio'}" aria-checked="${sel.includes(k)}" data-k="${k}" style="--k:${k}"><b>${q.multi&&sel.includes(k)?'✓':"ABCDEFGHIJKLMNOPQRSTU"[k]}</b>${esc(o[0])}</button>`).join('')}</div></section>
+  <div class="qnav"><span class="kbd">Astuce : tape <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd>…${q.multi?' puis <kbd>Entrée</kbd>':''}</span><button class="btn${q.multi?' go':''}" id="next"${sel.length?'':' disabled'}>${i===Q.length-1?'Voir mon résultat':'Suivant'} ${I.right}</button></div>`,()=>{
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+    document.getElementById('prev').onclick=back;
+    document.getElementById('next').onclick=()=>{if((ans[i]||[]).length)fwd()};
+  });
+}
+let lock=false;
+function choose(k){
+  const q=Q[i];if(lock||k>=q.o.length)return;
+  if(q.multi){
+    let s=[...(ans[i]||[])];const mx=q.max||(/trois maximum/.test(q.h||'')?3:0);
+    const none=q.o[k][0].match(/^(Aucun|Rien|Je ne |Je lis peu|Je suis au collège)/);
+    if(s.includes(k))s=s.filter(x=>x!==k);else{if(none)s=[];else s=s.filter(x=>!q.o[x][0].match(/^(Aucun|Rien|Je ne |Je lis peu|Je suis au collège)/));if(mx&&s.length>=mx){toast(`${mx} réponses maximum`);return}s.push(k)}
+    ans[i]=s.length?s:null;save();
+    app.querySelectorAll('.opt').forEach(b=>{const on=s.includes(+b.dataset.k);b.classList.toggle('sel',on);b.setAttribute('aria-checked',on);b.querySelector('b').textContent=on?'✓':"ABCDEFGHIJKLMNOPQRSTU"[+b.dataset.k]});
+    document.getElementById('next').disabled=!s.length;return;
+  }
+  lock=true;ans[i]=[k];save();app.querySelectorAll('.opt').forEach(b=>{const s=+b.dataset.k===k;b.classList.toggle('sel',s);b.setAttribute('aria-checked',s)});setTimeout(()=>{lock=false;fwd()},220)}
+function fwd(){if(i<Q.length-1){i++;save();ask()}else result()}
+function back(){if(i){i--;save();ask()}else intro()}
+addEventListener('keydown',e=>{if(screen!=='ask'||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='INPUT')return;const k='abcdefghijklmnopqrstu'.indexOf(e.key.toLowerCase());if(e.key.length===1&&k>=0&&k<Q[i].o.length){e.preventDefault();choose(k)}else if(e.key==='Backspace'||e.key==='ArrowLeft'){e.preventDefault();back()}else if((e.key==='Enter'||e.key==='ArrowRight')&&(ans[i]||[]).length){e.preventDefault();fwd()}});
+
+/* ---------- calcul ---------- */
+function compute(){
+  // Plusieurs réponses : chaque réponse compte, divisée par √(nombre de réponses) pour ne pas avantager ceux qui cochent tout.
+  const pts={};Q.forEach((q,k)=>{const s=ans[k]||[];const f=1/Math.sqrt(Math.max(1,s.length));for(const a of s){const o=q.o[a][1];for(const x in o)pts[x]=(pts[x]||0)+o[x]*f}});
+  const tv=T.map(t=>Math.max(0,pts[t[0]]||0)),tmax=Math.max(1,...tv),tn=tv.map(v=>v/tmax);
+  const L=MODE==='m'?3:Math.min(3,Math.max(1,Math.round(pts.L||2))),ALT=pts.ALT||0;PREPAP=pts.PREPA||0;const maxSec={};for(const k in S){maxSec[k]=Math.max(6,Q.reduce((s,q)=>s+Math.max(0,...q.o.map(o=>o[1][k]||0)),0))}
+  const cos=m=>{let d=0,a=0,b=0;m.forEach((v,k)=>{d+=v*tn[k];a+=v*v;b+=tn[k]*tn[k]});return a&&b?d/Math.sqrt(a*b):0};
+  const jobs=LIST().map(j=>({j,s:Math.max(0,Math.min(1,cos(j[2])-Math.abs(L-j[3])*.12))}));
+  const sec=Object.keys(S).filter(k=>jobs.some(x=>x.j[1]===k)).map(k=>{const l=jobs.filter(x=>x.j[1]===k).sort((a,b)=>b.s-a.s);return{k,score:Math.max(0,pts[k]||0)/maxSec[k]*.7+(l[0]?l[0].s:0)*.3,list:l}}).sort((a,b)=>b.score-a.score);
+  return{tn,sec,ALT};
+}
+function radar(tn){
+  const c=130,R=88,pt=(k,r)=>{const a=(-90+k*72)*Math.PI/180;return[c+r*Math.cos(a),c+r*Math.sin(a)]};
+  const poly=r=>T.map((_,k)=>pt(k,r).map(v=>v.toFixed(1)).join(',')).join(' ');
+  const me=T.map((_,k)=>pt(k,R*Math.max(.06,tn[k])).map(v=>v.toFixed(1)).join(',')).join(' ');
+  return `<svg class="radar" viewBox="0 0 260 260" role="img" aria-label="Ton profil : ${T.map((t,k)=>t[1]+' '+Math.round(tn[k]*100)).join(', ')}"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a2f"/><stop offset=".5" stop-color="#ff3d7f"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+  ${[1,.66,.33].map(f=>`<polygon points="${poly(R*f)}" fill="none" stroke="currentColor" stroke-opacity=".12"/>`).join('')}
+  ${T.map((_,k)=>{const [x,y]=pt(k,R);return `<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="currentColor" stroke-opacity=".12"/>`}).join('')}
+  <polygon points="${me}" fill="url(#rg)" fill-opacity=".28" stroke="url(#rg)" stroke-width="2.5" stroke-linejoin="round"/>
+  ${T.map((t,k)=>{const [x,y]=pt(k,R+22);return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${t[1]}</text>`}).join('')}</svg>`;
+}
+
+/* ---------- résultats ---------- */
+let JOBS=[],GP=null,ALTP=0,PREPAP=0;
+function result(){
+  screen='result';
+  if(!hasData()||!CM){render(`<div class="loading"><div class="spin"></div>Chargement des formations de toute la France…</div>`);Promise.all([dataFor(MODE),ready]).then(()=>hasData()?result():render('<p class="note">Impossible de charger les formations. Vérifie ta connexion et recharge la page.</p>'));return}
+  if(MODE==='ge')return resultGE();
+  const {tn,sec,ALT}=compute(),best=sec[0],pct=s=>Math.round(40+s*59);
+  const g=geo(zone);GP=g||{n:"Paris",d:"75",la:48.857,lo:2.352};ALTP=ALT;JOBS=[];
+  const where=`${esc(GP.n)}`;
+  const card=(x,k)=>{const id=JOBS.push(x.j)-1;return `<article class="card job" style="--k:${k}"><div class="jh"><div><h4>${esc(x.j[0])}</h4><p class="d">${esc(x.j[5])}</p></div><div class="ring" style="--p:${pct(x.s)}" title="Correspondance avec ton profil"><span>${pct(x.s)}%</span></div></div>
+    <div class="tags"><span class="tag">${LV[x.j[3]]}</span><span class="tag ${IA[x.j[4]][1]}"><i></i>${IA[x.j[4]][0]}</span></div>
+    <div class="dips"><p class="mini">Diplômes pour y arriver</p>${x.j[6].map(d=>`<div class="dip"><span>${esc(d[0])}</span><span>${esc(d[1])}</span></div>`).join('')}</div>
+    <button class="btn open" data-j="${id}" aria-expanded="false">${MODE==='m'?'Masters':'Écoles et formations'} près de ${where} ${I.down}</button><div class="fz" hidden></div></article>`};
+  const ang=tn.indexOf(1)*72,top=sec[0].score||1;
+  render(`<section class="rhero"><div><p class="eyebrow">${MODES[MODE][0]} · ton secteur le plus proche</p><h2>${esc(S[best.k])}</h2><p>${esc(SD[best.k])}</p></div>
+    <svg class="cmp" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="78" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="2"/>${[0,1,2,3,4,5,6,7].map(k=>`<line x1="85" y1="12" x2="85" y2="${k%2?18:26}" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round" transform="rotate(${k*45} 85 85)"/>`).join('')}<g class="needle" style="--a:${ang}deg"><path d="M85 24 L95 85 L85 146 L75 85Z" fill="#fff"/><path d="M85 85 L95 85 L85 146 L75 85Z" fill="#0b0f1e" opacity=".55"/></g><circle cx="85" cy="85" r="6" fill="#fff"/></svg></section>
+  ${g?'':`<p class="note">Ville non reconnue : les formations sont affichées autour de Paris. Reviens à l'accueil pour indiquer ta ville.</p>`}
+  <div class="grid2"><section class="card pad"><h3>Ton profil</h3>${radar(tn)}</section>
+  <section class="card pad"><h3>Tes secteurs</h3><div class="rows">${sec.slice(0,5).map((s,k)=>`<div class="row${k?' dim':''}"><span>${esc(S[s.k])}</span><span>${Math.round(s.score/top*100)}</span><div class="t"><i style="width:${Math.round(s.score/top*100)}%"></i></div></div>`).join('')}</div></section></div>
+  <div class="sect-t"><h3>${MODE==='m'?'Tes métiers et masters':'Tes métiers'}</h3><span>en ${esc(S[best.k])}</span></div>
+  <div class="jobs">${best.list.slice(0,6).map(card).join('')}</div>
+  ${MODE==='st'?`<div class="note"><strong>Ton stage de seconde (juin)</strong> : choisis un des métiers ci-dessus et cherche une entreprise sur la plateforme officielle <a href="https://1eleve1stage.education.gouv.fr" target="_blank" rel="noopener">1eleve1stage.education.gouv.fr</a>. Une convention signée par ton lycée est obligatoire.</div>`:''}
+  <div class="sect-t"><h3>Tes autres pistes</h3></div>
+  ${sec.slice(1,4).map(s=>`<details class="card alt"><summary><span>${esc(S[s.k])}</span><span style="display:flex;gap:10px;align-items:center"><small>${Math.min(4,s.list.length)} métiers</small>${I.down}</span></summary><div class="jobs">${s.list.slice(0,4).map(card).join('')}</div></details>`).join('')}
+  ${offersHTML()}
+  <div class="actions"><button class="cta" id="share">${I.share} Partager le test</button><button class="btn" id="review">${I.left} Revoir mes réponses</button><button class="btn" id="again">${I.redo} Recommencer</button></div>`,()=>{
+    app.querySelectorAll('.open').forEach(b=>b.onclick=()=>toggle(b));
+    offersInit(best.list.slice(0,6).map(x=>x.j[0]),ALT>=2);
+    document.getElementById('again').onclick=()=>{ans=blank();i=0;save();intro()};
+    document.getElementById('review').onclick=()=>{i=0;ask()};
+    document.getElementById('share').onclick=async()=>{const url=location.origin+location.pathname,text=`J'ai fait le test Boussole Métiers : mon secteur, c'est « ${S[best.k]} ». Gratuit, 10 minutes :`;try{if(navigator.share){await navigator.share({title:'Boussole Métiers',text,url});return}await navigator.clipboard.writeText(text+' '+url);toast('Lien copié, colle-le à tes amis !')}catch(e){}};
+  });
+}
+function toggle(b){
+  const fz=b.nextElementSibling,open=b.getAttribute('aria-expanded')==='true';
+  b.setAttribute('aria-expanded',!open);fz.hidden=open;if(open||fz.dataset.done)return;fz.dataset.done=1;
+  const j=JOBS[+b.dataset.j],n=near(j[0],GP.la,GP.lo);
+  let order=ALTP?['A','S','P']:['S','A','P'];if(PREPAP>0)order=['P',...order.filter(x=>x!=='P')];
+  order=order.filter(t=>t!=='P'||n.P.length);
+  const LBL={A:'Alternance',S:'Temps plein',P:'Prépas'},SUB={A:'École + entreprise : tu es payé pendant ta formation',S:'Cours en présentiel, à temps plein',P:'Classes préparatoires aux grandes écoles (2 ans)'};
+  const li=r=>`<li><b>${esc(nice(r.e[0]))}</b><span class="km">${r.dist<1?'< 1':Math.round(r.dist)} km</span><small>${r.ty?`<span class="ty">${esc(r.ty)}</span>`:''}${esc(r.lab)} · ${esc(r.e[1])}${r.gta?` · <a href="https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=${+r.gta}" target="_blank" rel="noopener">Fiche Parcoursup ↗</a>`:''}</small></li>`;
+  const list=(t,all)=>{const rows=n[t];if(!rows.length)return `<p class="empty">Aucune formation ${({A:'en alternance',S:'à temps plein',P:'prépa'})[t]} trouvée à moins de 50 km de ${esc(GP.n)}.</p>`;const show=all?rows:rows.slice(0,8);return `<ul class="fl">${show.map(li).join('')}</ul>${!all&&rows.length>8?`<button class="btn open" data-all="${t}" style="justify-content:center">Voir les ${rows.length} formations</button>`:''}`};
+  const paint=(t,all)=>{fz.innerHTML=`<div class="tabs" role="tablist">${order.map(k=>`<button class="tab${k===t?' on':''}" role="tab" aria-selected="${k===t}" data-t="${k}">${LBL[k]} <em>${n[k].length}</em></button>`).join('')}</div><p class="mini" style="margin:4px 2px 8px">${SUB[t]}</p>${list(t,all)}`;
+    fz.querySelectorAll('.tab').forEach(x=>x.onclick=()=>paint(x.dataset.t,false));const a=fz.querySelector('[data-all]');if(a)a.onclick=()=>paint(t,true)};
+  paint(order.find(t=>n[t].length)||order[0],false);
+}
+
+/* ---------- stages, alternances, premiers emplois ---------- */
+// Liens de recherche pré-remplis : les offres s'affichent en direct sur chaque site (toujours à jour).
+const kwOf=n=>(typeof GEKW!=='undefined'&&GEKW[n.trim()])||n.split(/[,(]/)[0].replace(/\s+/g,' ').trim();
+const OFS={S:'Stage',A:'Alternance',E:'1er emploi'};
+const PLAT=[
+ {n:"LinkedIn",c:"#0a66c2",t:"SAE",d:"Le réseau des grandes entreprises",u:(k,t,g)=>`https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent((t==='S'?'stage ':t==='A'?'alternance ':'')+k)}&location=${encodeURIComponent(g.n+', France')}${t==='S'?'&f_JT=I':t==='E'?'&f_E=2':''}`},
+ {n:"Indeed",c:"#2557a7",t:"SAE",d:"Le plus grand nombre d'offres",u:(k,t,g)=>`https://fr.indeed.com/jobs?q=${encodeURIComponent((t==='S'?'stage ':t==='A'?'alternance ':'')+k)}&l=${encodeURIComponent(g.n)}&radius=50`},
+ {n:"La bonne alternance",c:"#000091",t:"A",o:1,d:"Offres et entreprises qui recrutent en alternance",u:()=>`https://labonnealternance.apprentissage.beta.gouv.fr/`},
+ {n:"1jeune1solution",c:"#000091",t:"SAE",o:1,d:"Stages, alternances et emplois des moins de 30 ans",u:(k,t,g)=>t==='S'?`https://www.1jeune1solution.gouv.fr/stages?motCle=${encodeURIComponent(k)}&libelleCommune=${encodeURIComponent(g.n)}`:t==='A'?`https://www.1jeune1solution.gouv.fr/apprentissage`:`https://www.1jeune1solution.gouv.fr/emplois?motCle=${encodeURIComponent(k)}`},
+ {n:"France Travail",c:"#1d3d8f",t:"SAE",o:1,d:"Toutes les offres publiques de ton département",u:(k,t,g)=>`https://candidat.francetravail.fr/offres/recherche?motsCles=${encodeURIComponent((t==='S'?'stage ':t==='A'?'alternance ':'')+k)}&lieux=${encodeURIComponent(g.d)}D&offresPartenaires=true`},
+ {n:"HelloWork",c:"#ff5a3c",t:"SAE",d:"Beaucoup d'offres en région",u:(k,t,g)=>`https://www.hellowork.com/fr-fr/emploi/recherche.html?k=${encodeURIComponent(k)}&l=${encodeURIComponent(g.n)}&c=${t==='S'?'Stage':t==='A'?'Alternance':'CDI'}`},
+ {n:"Welcome to the Jungle",c:"#00a36c",t:"SAE",d:"Start-ups et entreprises qui recrutent des jeunes",u:k=>`https://www.welcometothejungle.com/fr/jobs?query=${encodeURIComponent(k)}`},
+ {n:"JobTeaser",c:"#16233c",t:"SE",d:"Offres réservées aux étudiants, via ton école",u:()=>`https://www.jobteaser.com/fr/job-offers`}
+];
+const PLAT_ST=[
+ {n:"1 élève 1 stage",c:"#000091",o:1,d:"Stage de seconde : la plateforme officielle",u:()=>`https://1eleve1stage.education.gouv.fr/`},
+ {n:"Mon stage de 3e",c:"#000091",o:1,d:"Stage d'observation de 3e : offres près de chez toi",u:()=>`https://www.monstagedetroisieme.fr/`},
+ {n:"Indeed",c:"#2557a7",d:"Entreprises qui proposent des stages découverte",u:(k,t,g)=>`https://fr.indeed.com/jobs?q=${encodeURIComponent('stage découverte '+k)}&l=${encodeURIComponent(g.n)}&radius=30`}
+];
+function offersHTML(){return `<div class="sect-t" id="offres"><h3>${MODE==='st'?'Trouve ton stage':'Trouve ton stage ou ton alternance'}</h3><span>autour de ${esc(GP.n)}</span></div><section class="card pad of" id="of"></section>`}
+function offersInit(names,ALTfirst){
+  const box=document.getElementById('of');if(!box)return;
+  const st={k:kwOf(names[0]||''),t:MODE==='st'?'S':ALTfirst?'A':'S'};
+  const paint=()=>{const plats=MODE==='st'?PLAT_ST:PLAT.filter(p=>p.t.includes(st.t));
+    box.innerHTML=`<p class="ofn">Choisis un métier, le type de contrat, puis ouvre les offres. Elles s'affichent en direct sur chaque site, donc toujours à jour.</p>
+    <div class="seg" id="ofj">${names.map(n=>`<button data-k="${esc(kwOf(n))}" class="${kwOf(n)===st.k?'on':''}">${esc(kwOf(n).replace(/^./,c=>c.toUpperCase()))}</button>`).join('')}</div>
+    <div class="ofrow"><label class="field">${I.search||''}<input id="ofk" type="text" value="${esc(st.k)}" placeholder="Métier ou mot-clé, ex. analyste financier" aria-label="Métier recherché"></label>
+    ${MODE==='st'?'':`<div class="tabs ofc" role="tablist">${Object.entries(OFS).map(([k,v])=>`<button class="tab${k===st.t?' on':''}" role="tab" aria-selected="${k===st.t}" data-t="${k}">${v}</button>`).join('')}</div>`}</div>
+    <div class="plats">${plats.map(p=>`<a class="plat" href="${esc(p.u(st.k,st.t,GP))}" target="_blank" rel="noopener"><span class="lg" style="--c:${p.c}">${esc(p.n[0])}</span><span class="pt"><b>${esc(p.n)}${p.o?' <em>Officiel</em>':''}</b><small>${esc(p.d)}</small></span>${I.right}</a>`).join('')}</div>
+    <p class="ofn" style="margin:12px 2px 0">${st.t==='A'?'Alternance : il faut à la fois une école et une entreprise. Commence à chercher l\'entreprise dès février.':st.t==='S'?'Stage de plus de 2 mois : il doit être payé (au moins 4,35 € de l\'heure). Une convention de stage signée par ton école est obligatoire.':'Pense aussi aux forums emploi et au réseau des anciens de ton école.'} Boussole Métiers n'enregistre aucune de tes recherches.</p>`;
+    box.querySelectorAll('#ofj button').forEach(b=>b.onclick=()=>{st.k=b.dataset.k;paint()});
+    box.querySelectorAll('.ofc .tab').forEach(b=>b.onclick=()=>{st.t=b.dataset.t;paint()});
+    const inp=document.getElementById('ofk');inp.onchange=()=>{st.k=inp.value.trim()||st.k;paint()};inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()};};
+  paint();
+  // bouton « Offres » sur chaque carte métier
+  document.querySelectorAll('.job').forEach(c=>{if(c.querySelector('.offbtn'))return;const h=c.querySelector('h4');if(!h)return;const b=document.createElement('button');b.className='btn offbtn';b.innerHTML=`${MODE==='st'?'Trouver un stage':'Stages et alternances'} ${I.right}`;b.onclick=()=>{st.k=kwOf(h.textContent);paint();document.getElementById('offres').scrollIntoView({behavior:calm.matches?'auto':'smooth'})};c.append(b)});
+}
+
+/* ---------- écoles classées (Programme Grande École) ---------- */
+const FINF=['CF','MKTS','AUD','IMP'],ord=n=>n===1?'1re':n+'e';
+// place une école hors SIGEM parmi les écoles du SIGEM, d'après son rang FT management
+const ecoSig=e=>e[1]||(e[3]?ECO.filter(x=>x[1]&&x[3]&&x[3]<=e[3]).length+.5:99);
+const ecoKey=(e,k)=>k==='mif'?(e[2]||100+ecoSig(e)):k==='mim'?(e[3]||999):ecoSig(e);
+function ecoHTML(job,famK){
+  const kind=FINF.includes(famK)?'mif':'sigem';
+  const rows=ECO.map(e=>{const c=e[5].map(([v,la,lo])=>({v,d:km(GP.la,GP.lo,la,lo)})).sort((a,b)=>a.d-b.d);return{e,c,near:c[0].d<=50}});
+  const TABS={toi:'Pour toi',mif:'Finance',sigem:'Général',mim:'International'};
+  const SUBS={toi:`Les écoles à moins de 50 km de ${esc(GP.n)} d'abord, puis les meilleures de France, selon le classement ${kind==='mif'?'finance du Financial Times':'SIGEM'}, le plus utile pour « ${esc(job)} ».`,
+    mif:`${ECO_SRC.mif} : rang mondial. Les écoles françaises y sont parmi les meilleures du monde.`,sigem:`${ECO_SRC.sigem} : les écoles préférées des élèves de prépa (classement de référence en France).`,mim:`${ECO_SRC.mim} : rang mondial des programmes grande école.`};
+  const list=t=>{let r=rows;if(t==='toi')r=[...r].sort((a,b)=>(b.near-a.near)||ecoKey(a.e,kind)-ecoKey(b.e,kind));else r=r.filter(x=>x.e[{mif:2,sigem:1,mim:3}[t]]).sort((a,b)=>ecoKey(a.e,t)-ecoKey(b.e,t));return r};
+  const li=(x,k)=>{const e=x.e;return `<li class="eco${x.near?' nr':''}"><span class="pos">${k+1}</span><div>${heart('ge:'+e[0],'fv eco-fv')}<button class="ers-name eco-n" data-fiche="ge:${esc(e[0])}">${esc(e[0])}</button>${x.near?'<span class="here">Près de toi</span>':''}
+    <small>${x.c.map(c=>c.d<=50?`<strong>${esc(c.v)} · ${c.d<1?'< 1':Math.round(c.d)} km</strong>`:esc(c.v)).join(' · ')}</small>
+    <span class="rk">${e[1]?`<i class="${kind==='sigem'?'on':''}">SIGEM ${ord(e[1])}</i>`:''}${e[2]?`<i class="${kind==='mif'?'on':''}">FT Finance ${ord(e[2])} mondial</i>`:''}${e[3]?`<i>FT Management ${ord(e[3])} mondial</i>`:''}</span>
+    <small class="adm">${esc(e[4])}</small></div></li>`};
+  return {html:`<div class="sect-t"><h3>Les meilleures écoles pour devenir ${esc(job.split(/[,(]/)[0].trim().replace(/^./,c=>c.toLowerCase()))}</h3><span>classements 2026</span></div><section class="card pad" id="eco"></section>`,
+    init(){const box=document.getElementById('eco');const paint=(t,all)=>{const r=list(t),show=all?r:r.slice(0,10);
+      box.innerHTML=`<div class="tabs" role="tablist">${Object.entries(TABS).map(([k,v])=>`<button class="tab${k===t?' on':''}" role="tab" aria-selected="${k===t}" data-t="${k}">${v}</button>`).join('')}</div><p class="ofn">${SUBS[t]}</p><ol class="ecos">${show.map(li).join('')}</ol>${!all&&r.length>10?`<button class="btn open" data-all="1" style="justify-content:center">Voir les ${r.length} écoles</button>`:''}`;
+      box.querySelectorAll('.tab').forEach(b=>b.onclick=()=>paint(b.dataset.t,false));const a=box.querySelector('[data-all]');if(a)a.onclick=()=>paint(t,true)};paint('toi',false)}};
+}
+
+/* ---------- parcours grandes écoles (commerce, finance, conseil) ---------- */
+let GEP=null,XP={tab:'Pour toi',step:'jr',sort:'m'};
+const keur=v=>v?`${v} k€`:'Variable',meur=v=>v?`${v.toLocaleString('fr-FR')} €`:'—';
+const STEPS={st:'Stage (par mois)',jr:'1er emploi',x5:'Après 5 ans',sr:'Senior'};
+function computeGE(){
+  const pts={};Q.forEach((q,k)=>{const s=ans[k]||[];const f=1/Math.sqrt(Math.max(1,s.length));for(const a of s){const o=q.o[a][1];for(const x in o)pts[x]=(pts[x]||0)+o[x]*f}});
+  const tv=T.map(t=>Math.max(0,pts[t[0]]||0)),tmax=Math.max(1,...tv),tn=tv.map(v=>v/tmax);
+  const raw={};for(const k in GEF){const mx=Math.max(4,Q.reduce((s,q)=>s+Math.max(0,...q.o.map(o=>o[1][k]||0)),0));raw[k]=Math.max(0,pts[k]||0)/mx}
+  const top=Math.max(.01,...Object.values(raw)),fam={};for(const k in raw)fam[k]=raw[k]/top;
+  const cl=v=>Math.round(Math.min(100,Math.max(0,v)));
+  return{pts,tn,fam,sal:cl((pts.SAL||0)/4*100),vie:cl(((pts.VIE||0)+1)/5*100)};
+}
+function scoreGE(j){
+  const {fam,tn,sal,vie,pts}=GEP,x=j[4];let d=0,a=0,b=0;j[2].forEach((v,k)=>{d+=v*tn[k];a+=v*v;b+=tn[k]*tn[k]});const cos=a&&b?d/Math.sqrt(a*b):0;
+  const salN=x.x5?Math.min(1,x.x5/120):.5,vieN=(x.v-1)/2,ws=sal/100,wv=vie/100;
+  let s=.6*(fam[j[1]]||0)+.2*cos+.2*(ws+wv?(ws*salN+wv*vieN)/(ws+wv):.5);
+  if(/quant/i.test(j[0])&&(pts.MATH||0)<3)s*=.75;
+  return Math.max(0,Math.min(1,s));
+}
+function geNear(la,lo){
+  const out={P:[],E:[],U:[],A:[]},seen=new Set();if(!PS)return out;
+  for(const [ei,li,app,ti,gta] of PR){const ty=PS.T[ti],lab=PS.L[li];let g=null;
+    if(ty==='Prépa'){if(/ECG|ECT|B\/L/.test(lab))g='P'}
+    else if(ty==='École de commerce')g='E';
+    else if(ty==='I.A.E'||ty==='DCG'||(ty==='Licence'&&/\b(economie|gestion|administration economique|miashs)\b/.test(nrm(lab)))||(ty==='BUT'&&/gestion des entreprises|techniques de commercialisation/.test(nrm(lab))))g='U';
+    if(!g)continue;if(app&&g!=='P')g='A';
+    const e=PS.E[ei];if(far(e,la,lo))continue;const dist=km(la,lo,e[2],e[3]);if(dist>50)continue;
+    const id=ei+'|'+li+'|'+app;if(seen.has(id))continue;seen.add(id);out[g].push({e,lab,ty,gta,dist})}
+  for(const k in out)out[k].sort((a,b)=>a.dist-b.dist);return out}
+function resultGE(){
+  screen='result';GEP=computeGE();const {tn,fam,pts}=GEP;
+  const fams=Object.keys(fam).sort((a,b)=>fam[b]-fam[a]),best=fams[0];
+  const g=geo(zone);GP=g||{n:"Paris",d:"75",la:48.857,lo:2.352};
+  const ang=tn.indexOf(1)*72;
+  const route=(pts.PREPA||0)>=Math.max(pts.PB||0,pts.UNI||0)?'P':(pts.PB||0)>=(pts.UNI||0)?'E':'U';
+  render(`<section class="rhero"><div><p class="eyebrow">Programme Grande École · ta famille de métiers</p><h2>${esc(GEF[best][0])}</h2><p>${esc(GEF[best][1])}</p></div>
+    <svg class="cmp" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="78" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="2"/>${[0,1,2,3,4,5,6,7].map(k=>`<line x1="85" y1="12" x2="85" y2="${k%2?18:26}" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round" transform="rotate(${k*45} 85 85)"/>`).join('')}<g class="needle" style="--a:${ang}deg"><path d="M85 24 L95 85 L85 146 L75 85Z" fill="#fff"/><path d="M85 85 L95 85 L85 146 L75 85Z" fill="#0b0f1e" opacity=".55"/></g><circle cx="85" cy="85" r="6" fill="#fff"/></svg></section>
+  ${g?'':`<p class="note">Ville non reconnue : les écoles sont affichées autour de Paris. Reviens à l'accueil pour indiquer ta ville.</p>`}
+  <div class="grid2"><section class="card pad"><h3>Tes familles de métiers</h3><div class="rows">${fams.slice(0,6).map((k,n)=>`<div class="row${n?' dim':''}"><span>${esc(GEF[k][0])}</span><span>${Math.round(fam[k]*100)}</span><div class="t"><i style="width:${Math.round(fam[k]*100)}%"></i></div></div>`).join('')}</div></section>
+  <section class="card pad"><h3>Ce qui compte pour toi</h3><div class="prio">
+    <label>Gagner beaucoup d'argent<input type="range" id="rs" min="0" max="100" value="${GEP.sal}"><span class="lr"><span>Peu important</span><span>Priorité</span></span></label>
+    <label>Avoir du temps pour moi<input type="range" id="rv" min="0" max="100" value="${GEP.vie}"><span class="lr"><span>Prêt à beaucoup bosser</span><span>Essentiel</span></span></label>
+    <p class="mini" style="margin:0">Calculé d'après tes réponses. Bouge les curseurs : tes métiers et le classement des salaires se mettent à jour.</p></div></section></div>
+  <div class="sect-t"><h3>Tes métiers</h3><span>salaires bruts annuels, ordres de grandeur</span></div>
+  <div class="jobs" id="gej"></div>
+  <div class="sect-t"><h3>Explorer les salaires</h3><span>${GEJ.length} métiers de grandes écoles</span></div>
+  <section class="card pad"><div class="seg" id="xt">${['Pour toi',...Object.keys(GEFAM)].map(t=>`<button data-t="${t}">${t}</button>`).join('')}</div>
+    <div class="seg" id="xs">${Object.entries(STEPS).map(([k,v])=>`<button data-s="${k}">${v}</button>`).join('')}<button data-o="s" style="margin-left:auto">Trier par salaire</button></div>
+    <div class="xp" id="xp"></div></section>
+  <div id="ecowrap"></div>
+  <div class="sect-t"><h3>Comment y arriver</h3></div>
+  <div class="routes"><div class="${route==='P'?'hi':''}"><b>Prépa ECG ou ECT (2 ans)</b>Publique et gratuite. Concours BCE et Ecricome pour HEC, ESSEC, ESCP, emlyon, EDHEC… La voie la plus sûre vers le top.</div>
+  <div class="${route==='E'?'hi':''}"><b>École post-bac (3 à 5 ans)</b>Bachelor ou programme grande école sur Parcoursup, souvent via les concours Accès, Sésame ou Atout+3. Payant, alternance possible.</div>
+  <div class="${route==='U'?'hi':''}"><b>Université puis admission parallèle</b>Licence éco-gestion, BUT GEA ou TC, puis entrée en grande école en 1re ou 2e année de master (concours Passerelle, Tremplin, Ambitions+), ou master IAE.</div></div>
+  <div class="sect-t"><h3>Où étudier près de ${esc(GP.n)}</h3></div>
+  <section class="card pad"><div class="fz" id="gef"></div></section>
+  ${offersHTML()}
+  <p class="note">Salaires : ordres de grandeur à Paris, en brut, hors bonus sauf mention, issus d'études de rémunération publiques. Ce ne sont pas des chiffres officiels et ils varient beaucoup selon l'école, l'entreprise et la ville. Formations : open data Parcoursup 2026. Classements : SIGEM 2026 et Financial Times 2026 (finance, management).</p>
+  <div class="actions"><button class="cta" id="share">${I.share} Partager le test</button><button class="btn" id="review">${I.left} Revoir mes réponses</button><button class="btn" id="again">${I.redo} Recommencer</button></div>`,()=>{
+    const paintJobs=()=>{const list=GEJ.map(j=>({j,s:scoreGE(j)})).sort((a,b)=>b.s-a.s).slice(0,6);document.getElementById('gej').innerHTML=list.map(({j,s},k)=>{const x=j[4],p=Math.round(40+s*59);return `<article class="card job" style="--k:${k}"><div class="jh"><div><h4>${esc(j[0])}</h4><p class="d">${esc(j[3])}</p></div><div class="ring" style="--p:${p}" title="Correspondance avec ton profil"><span>${p}%</span></div></div>
+      <div class="tags"><span class="tag">${esc(GEF[j[1]][0])}</span></div>
+      <div class="sal"><div><small>Stage /mois</small><b>${meur(x.st)}</b></div><div class="hi"><small>1er emploi</small><b>${keur(x.jr)}</b></div><div><small>Après 5 ans</small><b>${keur(x.x5)}</b></div><div><small>Senior</small><b>${keur(x.sr)}</b></div></div>
+      <div class="meta2">${x.b?`<span>${esc(x.b)}</span>`:''}<span><b>~${x.h} h</b> /semaine au début</span><span>Équilibre de vie : <b>${['faible','correct','bon'][x.v-1]}</b></span></div>
+      <div class="dips"><p class="mini">Pour y arriver</p><div class="dip"><span>${esc(j[5])}</span></div></div></article>`}).join('')};
+    const paintXP=()=>{const fs=XP.tab==='Pour toi'?null:GEFAM[XP.tab];let rows=GEJ.filter(j=>!fs||fs.includes(j[1])).map(j=>({j,s:scoreGE(j),v:j[4][XP.step]}));
+      rows.sort(XP.sort==='s'?(a,b)=>b.v-a.v:(a,b)=>b.s-a.s);if(XP.tab==='Pour toi')rows=rows.slice(0,10);const mx=Math.max(1,...rows.map(r=>r.v));
+      document.getElementById('xp').innerHTML=`<div class="xr xh"><span>Métier</span><span class="hs">${STEPS[XP.step]}</span><span>Match</span></div>`+rows.map(r=>`<div class="xr"><span class="n"><b>${esc(r.j[0])}</b><small>${esc(GEF[r.j[1]][0])} · ~${r.j[4].h} h/sem.</small></span><span class="bar"><span>${XP.step==='st'?meur(r.v):keur(r.v)}</span><i style="width:${Math.max(3,r.v/mx*100)}%"></i></span><span class="m">${Math.round(40+r.s*59)} %</span></div>`).join('');
+      document.querySelectorAll('#xt button').forEach(b=>b.classList.toggle('on',b.dataset.t===XP.tab));document.querySelectorAll('#xs [data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===XP.step));document.querySelector('#xs [data-o]').classList.toggle('on',XP.sort==='s')};
+    document.querySelectorAll('#xt button').forEach(b=>b.onclick=()=>{XP.tab=b.dataset.t;paintXP()});
+    document.querySelectorAll('#xs [data-s]').forEach(b=>b.onclick=()=>{XP.step=b.dataset.s;paintXP()});
+    document.querySelector('#xs [data-o]').onclick=()=>{XP.sort=XP.sort==='s'?'m':'s';paintXP()};
+    const rs=document.getElementById('rs'),rv=document.getElementById('rv');
+    rs.oninput=()=>{GEP.sal=+rs.value;paintJobs();paintXP();paintEco();offersInit(geTop(),(pts.ALT||0)>=3)};rv.oninput=()=>{GEP.vie=+rv.value;paintJobs();paintXP();paintEco();offersInit(geTop(),(pts.ALT||0)>=3)};
+    paintJobs();paintXP();
+    const paintEco=()=>{const t=GEJ.map(j=>({j,s:scoreGE(j)})).sort((a,b)=>b.s-a.s)[0].j;const w=document.getElementById('ecowrap');if(w.dataset.j===t[0])return;w.dataset.j=t[0];const E=ecoHTML(t[0],t[1]);w.innerHTML=E.html;E.init()};paintEco();
+    const geTop=()=>GEJ.map(j=>({j,s:scoreGE(j)})).sort((a,b)=>b.s-a.s).slice(0,6).map(x=>x.j[0]).filter(n=>!/Fondateur/.test(n));
+    offersInit(geTop(),(pts.ALT||0)>=3);
+    // formations
+    const n=geNear(GP.la,GP.lo),fz=document.getElementById('gef');
+    let order=['P','E','U','A'];order=[route,...order.filter(x=>x!==route)];if((pts.ALT||0)>=3&&route!=='P'&&(pts.ALT||0)>Math.max(pts.PB||0,pts.UNI||0))order=['A',...order.filter(x=>x!=='A')];
+    const LBL={P:'Prépas ECG/ECT',E:'Écoles de commerce',U:'Fac & IAE',A:'Alternance'},SUB={P:'Classes préparatoires aux concours des grandes écoles de commerce (gratuites)',E:'Bachelors et programmes grande école accessibles après le bac',U:'Licences éco-gestion, BUT GEA et TC, DCG, IAE (frais universitaires)',A:'Écoles de commerce et formations de gestion en alternance : tu es payé'};
+    const li=r=>`<li><b>${esc(nice(r.e[0]))}</b><span class="km">${r.dist<1?'< 1':Math.round(r.dist)} km</span><small><span class="ty">${esc(r.ty)}</span>${esc(r.lab)} · ${esc(r.e[1])} · <a href="https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=${+r.gta}" target="_blank" rel="noopener">Fiche Parcoursup ↗</a></small></li>`;
+    const paint=(t,all)=>{const rows=n[t],show=all?rows:rows.slice(0,8);fz.innerHTML=`<div class="tabs" role="tablist">${order.map(k=>`<button class="tab${k===t?' on':''}" role="tab" aria-selected="${k===t}" data-t="${k}">${LBL[k]} <em>${n[k].length}</em></button>`).join('')}</div><p class="mini" style="margin:4px 2px 8px">${SUB[t]}</p>${rows.length?`<ul class="fl">${show.map(li).join('')}</ul>${!all&&rows.length>8?`<button class="btn open" data-all="1" style="justify-content:center">Voir les ${rows.length} formations</button>`:''}`:`<p class="empty">Aucune formation de ce type à moins de 50 km de ${esc(GP.n)}.</p>`}`;
+      fz.querySelectorAll('.tab').forEach(x=>x.onclick=()=>paint(x.dataset.t,false));const a=fz.querySelector('[data-all]');if(a)a.onclick=()=>paint(t,true)};
+    paint(order.find(t=>n[t].length)||order[0],false);
+    document.getElementById('again').onclick=()=>{ans=blank();i=0;save();intro()};
+    document.getElementById('review').onclick=()=>{i=0;ask()};
+    document.getElementById('share').onclick=async()=>{const url=location.origin+location.pathname,text=`J'ai fait le test Boussole Métiers : ma famille de métiers, c'est « ${GEF[best][0]} ». Gratuit :`;try{if(navigator.share){await navigator.share({title:'Boussole Métiers',text,url});return}await navigator.clipboard.writeText(text+' '+url);toast('Lien copié, colle-le à tes amis !')}catch(e){}};
+  });
+}
+
+/* ---------- maintenance ---------- */
+function maintenance(msg){
+  document.querySelector('.top').style.visibility='hidden';
+  app.innerHTML=`<section class="maint"><div class="card"><div class="gear">${I.gear}</div><h1>Site en cours de <span class="grad">modification</span></h1><p class="lead">${esc(msg||'On améliore le site. Reviens dans quelques minutes !')}</p></div></section>`;
+}
+const preview=/(^|[?#&])apercu\b/.test(location.search.slice(1)+'&'+location.hash.slice(1));
+fetch('config.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).catch(()=>({})).then(c=>{
+  if(c.maintenance&&!preview)return maintenance(c.message);
+  if(c.maintenance){const d=document.createElement('div');d.className='banner';d.textContent='Mode maintenance actif : seul cet aperçu voit le site.';document.body.append(d)}
+  load();intro();
+});
+}
