@@ -22,11 +22,19 @@ Tu peux aussi changer le texte affiché aux visiteurs dans `"message"`.
 | Fichier | Contenu |
 |---|---|
 | `config.json` | Mode maintenance et son message |
-| `questions.js` | Les 20 questions (stage/après bac et master), les secteurs et leurs descriptions |
-| `metiers.js` | 157 métiers (stage et après bac) |
+| `questions.js` | Les 50+ questions (parties, choix multiples, parcours concernés) et les secteurs |
+| `metiers.js` | 168 métiers (stage et après bac) |
 | `metiers_master.js` | 70 métiers niveau master |
 | `index.html` | L'apparence et la logique de la page |
-| `formations.json`, `communes.txt` | Données des écoles et des communes (ne pas modifier à la main) |
+| `parcoursup.json` | Toute l'offre Parcoursup 2026 (25 793 formations, prépas incluses), générée par `outils/build_parcoursup.js` |
+| `formations.json`, `communes.txt` | CAP, bac pro, masters et communes (ne pas modifier à la main) |
+| `googlee3aff7b70b5c1571.html` | Vérification Google Search Console : **ne jamais supprimer** |
+
+## Mettre à jour les formations Parcoursup (chaque année)
+
+Les instructions sont en haut du fichier `outils/build_parcoursup.js` : on télécharge l'open data
+Parcoursup de la nouvelle année, puis on lance `node outils/build_parcoursup.js ps.json`.
+Pour relier un métier à d'autres formations, ajoute des mots-clés dans `PSX` dans ce même fichier.
 
 Chaque modification est gardée dans l'historique de GitHub : tu peux toujours revenir en arrière.
 

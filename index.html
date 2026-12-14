@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Boussole Métiers — Test d'orientation gratuit : ton métier et ta formation</title>
-<meta name="description" content="Test d'orientation gratuit et sans inscription : 20 questions pour découvrir ton secteur, les métiers qui te ressemblent et toutes les écoles et formations (alternance ou temps plein) à moins de 50 km de chez toi. Stage, après le bac, master.">
+<meta name="description" content="Test d'orientation gratuit et sans inscription : 50 questions sur tes matières, tes loisirs et ta personnalité pour découvrir ton secteur, les métiers qui te ressemblent et toutes les formations Parcoursup (BTS, BUT, licences, prépas, écoles d'ingénieurs et de commerce) à moins de 50 km de chez toi.">
 <meta name="keywords" content="orientation, test d'orientation gratuit, métier, formation, alternance, parcoursup, après le bac, master, stage de seconde, école">
 <meta name="theme-color" content="#0b0f1e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Boussole Métiers — trouve le métier qui te ressemble">
-<meta property="og:description" content="20 questions, ton secteur, tes métiers et les écoles près de chez toi. Gratuit, sans inscription.">
+<meta property="og:description" content="50 questions, ton secteur, tes métiers et toutes les formations près de chez toi, prépas comprises. Gratuit, sans inscription.">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://antopimento.github.io/boussole-metiers/">
 <meta property="og:url" content="https://antopimento.github.io/boussole-metiers/">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Boussole Métiers","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"fr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Test d'orientation gratuit : 20 questions pour trouver ton secteur, tes métiers et les formations près de chez toi."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Boussole Métiers","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"fr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Test d'orientation gratuit : 50 questions pour trouver ton secteur, tes métiers et les formations près de chez toi."}</script>
 <script>try{const t=localStorage.getItem('bm-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;
@@ -121,7 +121,7 @@ h1{font:800 clamp(38px,8.5vw,76px)/.98 var(--disp);letter-spacing:-.035em;margin
 .opt.sel{border-color:transparent;background:linear-gradient(var(--card2),var(--card2)) padding-box,var(--grad) border-box}
 .opt.sel b{background:var(--grad);color:#fff}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.qnav{position:sticky;bottom:10px;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:8px 8px 8px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--sh)}
 .kbd{color:var(--faint);font-size:13px}
 .kbd kbd{font:600 12px Inter;padding:2px 7px;border-radius:7px;border:1px solid var(--line);background:var(--card2)}
 @media(hover:none){.kbd{visibility:hidden}}
@@ -175,6 +175,11 @@ h3{font:700 21px/1.2 var(--disp);letter-spacing:-.015em;margin:0 0 14px}
 .fl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card2)}
 .fl b{font-weight:600;font-size:15px}
 .fl small{grid-column:1;color:var(--soft);font-size:13.5px}
+.qh .multi{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--a3);padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--a3) 12%,transparent);margin-right:6px}.qh .multi svg{width:14px;height:14px;stroke-width:3}
+.qh:empty{display:none}
+.btn.go:not(:disabled){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fl .ty{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px;background:color-mix(in srgb,var(--a3) 14%,transparent);color:var(--a3)}
+.fl small a{font-weight:600;white-space:nowrap}
 .fl .km{grid-row:1/3;grid-column:2;align-self:center;font:700 14px var(--disp);padding:5px 10px;border-radius:10px;background:var(--track);white-space:nowrap}
 .empty{color:var(--soft);font-size:14.5px;padding:14px;border-radius:14px;border:1px dashed var(--line);margin:0}
 .note{padding:16px 18px;border-radius:18px;background:color-mix(in srgb,var(--a1) 12%,var(--card2));border:1px solid color-mix(in srgb,var(--a1) 25%,transparent);font-size:14.5px;margin-top:14px}
@@ -215,10 +220,10 @@ footer{max-width:880px;margin:0 auto;padding:10px max(4vw,16px) 40px;color:var(-
   <!-- Contenu de secours, lu par Google et affiché le temps du chargement -->
   <section class="hero">
     <h1>Trouve le métier qui te ressemble.</h1>
-    <p class="lead">Test d'orientation gratuit et sans inscription : 20 questions pour découvrir ton secteur, tes métiers, les diplômes pour y arriver et toutes les écoles et formations, en alternance ou à temps plein, à moins de 50 km de la ville de ton choix. Pour un stage de collège ou de lycée, après le bac ou pour choisir son master.</p>
+    <p class="lead">Test d'orientation gratuit et sans inscription : 50 questions sur tes matières, tes loisirs et ta personnalité pour découvrir ton secteur, tes métiers, les diplômes pour y arriver et toutes les écoles et formations, en alternance ou à temps plein, à moins de 50 km de la ville de ton choix. Pour un stage de collège ou de lycée, après le bac ou pour choisir son master.</p>
   </section>
 </main>
-<footer>Boussole Métiers · gratuit, sans inscription, aucune donnée enregistrée en ligne.<br>Données publiques : Onisep, Parcoursup 2026, InserJeunes (CFA), geo.api.gouv.fr. Les questions et correspondances sont indicatives.</footer>
+<footer>Boussole Métiers · gratuit, sans inscription, aucune donnée enregistrée en ligne.<br>Site indépendant, non affilié à Parcoursup, à l'Onisep ni au ministère. Données publiques sous Licence Ouverte Etalab 2.0 : offre de formation Parcoursup 2026 (ministère de l'Enseignement supérieur), Onisep, InserJeunes, geo.api.gouv.fr. Les questions et correspondances sont indicatives : vérifie toujours sur la fiche Parcoursup.</footer>
 
 <script src="questions.js"></script>
 <script src="metiers.js"></script>
@@ -245,25 +250,34 @@ const I={
 };
 
 /* ---------- données ---------- */
-let F=null,CM=null,LR=null,ready=null;
+/* formations.json : CAP, bac pro, masters (Onisep, InserJeunes) — parcoursup.json : toute l'offre Parcoursup 2026 */
+let F=null,PS=null,CM=null,LR=null,PR=null,ready=null,fReady=null,pReady=null;
 const nrm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-function load(){ready=Promise.all([fetch('formations.json').then(r=>r.json()),fetch('communes.txt').then(r=>r.text())]).then(([f,c])=>{F=f;LR=f.L.map(()=>[]);for(const t of f.R.split(' ')){const p=t.split('.');LR[+p[0]].push([+p[1],+p[2]])}CM=c.split('\n').filter(Boolean).map(x=>{const p=x.split('|');return{n:p[0],d:p[1],k:nrm(p[0]),cps:p[2].split(' '),la:+p[3],lo:+p[4],pop:+p[5]||0}}).sort((a,b)=>b.pop-a.pop)}).catch(()=>{})}
+function load(){ready=fetch('communes.txt').then(r=>r.text()).then(c=>{CM=c.split('\n').filter(Boolean).map(x=>{const p=x.split('|');return{n:p[0],d:p[1],k:nrm(p[0]),cps:p[2].split(' '),la:+p[3],lo:+p[4],pop:+p[5]||0}}).sort((a,b)=>b.pop-a.pop)}).catch(()=>{})}
+function loadF(){return fReady||(fReady=fetch('formations.json').then(r=>r.json()).then(f=>{F=f;LR=f.L.map(()=>[]);for(const t of f.R.split(' ')){const p=t.split('.');LR[+p[0]].push([+p[1],+p[2]])}}).catch(()=>{fReady=null}))}
+function loadPS(){return pReady||(pReady=fetch('parcoursup.json').then(r=>r.json()).then(p=>{PR=p.R.split(' ').map(t=>t.split('.').map(Number));for(const k in p.P){let s=0;p.P[k]=p.P[k].map(d=>s+=d)}PS=p}).catch(()=>{pReady=null}))}
+const dataFor=m=>m==='pb'?loadPS():loadF();
+const hasData=()=>MODE==='pb'?!!PS:!!F;
 function geo(q){if(!CM)return null;q=String(q||'').trim();if(!q)return null;const dm=q.match(/\((\w{2,3})\)\s*$/),dep=dm&&dm[1];q=q.replace(/\([^)]*\)\s*$/,'').trim();const d=q.replace(/\s/g,'');if(/^\d{5}$/.test(d))return CM.find(c=>c.cps.includes(d))||null;const k=nrm(q).replace(/^(paris|lyon|marseille) \d+.*$/,'$1');const ok=c=>!dep||c.d===dep;return CM.find(c=>c.k===k&&ok(c))||(k.length>2&&CM.find(c=>c.k.startsWith(k)&&ok(c)))||null}
 function sugg(q){if(!CM)return[];const k=nrm(q),t=q.trim();if(k.length<2)return[];const out=[];for(const c of CM){if(c.k.startsWith(k)||(/^\d{2,5}$/.test(t)&&c.cps.some(p=>p.startsWith(t)))){out.push(c);if(out.length>=7)break}}return out}
 const nice=t=>t===t.toUpperCase()?t.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu,(m,p,c)=>p+c.toUpperCase()).replace(/\b(D|De|Des|Du|La|Le|Les|Et|En|Au|Aux)\b/g,w=>w.toLowerCase()).replace(/^./,c=>c.toUpperCase()):t;
 const km=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
-function near(name,la,lo){const out={A:[],S:[]},seen=new Set();if(!F)return out;for(const li of (MAP()[name]||[])){const lab=F.L[li];for(const [ei,m] of LR[li]){const e=F.E[ei];if(Math.abs(e[2]-la)>.5||Math.abs(e[3]-lo)>.8)continue;const dist=km(la,lo,e[2],e[3]);if(dist>50)continue;const id=ei+'|'+m;if(seen.has(id))continue;seen.add(id);out[m?'A':'S'].push({e,lab,dist})}}out.A.sort((a,b)=>a.dist-b.dist);out.S.sort((a,b)=>a.dist-b.dist);return out}
+const far=(e,la,lo)=>Math.abs(e[2]-la)>.5||Math.abs(e[3]-lo)>.8;
+function near(name,la,lo){const out={A:[],S:[],P:[]},seen=new Set();
+  if(MODE==='pb'){if(!PS)return out;for(const ri of (PS.P[name]||[])){const [ei,li,app,ti,gta]=PR[ri],e=PS.E[ei];if(far(e,la,lo))continue;const dist=km(la,lo,e[2],e[3]);if(dist>50)continue;const id=ei+'|'+li+'|'+app;if(seen.has(id))continue;seen.add(id);const ty=PS.T[ti];out[app?'A':ty==='Prépa'?'P':'S'].push({e,lab:PS.L[li],ty,gta,dist})}}
+  else{if(!F)return out;for(const li of ((MODE==='m'?F.Mm:F.P)[name]||[])){const lab=F.L[li];for(const [ei,m] of LR[li]){const e=F.E[ei];if(far(e,la,lo))continue;const dist=km(la,lo,e[2],e[3]);if(dist>50)continue;const id=ei+'|'+m;if(seen.has(id))continue;seen.add(id);out[m?'A':'S'].push({e,lab,dist})}}}
+  for(const k in out)out[k].sort((a,b)=>a.dist-b.dist);return out}
 const T=[["M","Manuel"],["A","Analytique"],["O","Organisateur"],["R","Relationnel"],["C","Créatif"]];
 const IA={f:["Résiste bien à l'IA","ia-f"],m:["Moyennement exposé à l'IA","ia-m"],e:["Très exposé à l'IA","ia-e"]};
 const LV={1:"Formation courte",2:"Bac+2/3",3:"Bac+5"};
 const MODES={st:["Stage","Collège ou lycée : trouver où faire mon stage ou une journée découverte.",I.bag],pb:["Après le bac","BTS, BUT, licence, école : je cherche ma voie.",I.cap],m:["Master","Je finis ma licence et je choisis mon master.",I.book]};
-const MAP=()=>MODE==='m'?F.Mm:F.P;
-const LIST=()=>MODE==='m'?JM:MODE==='st'?J:J.filter(j=>F.P[j[0]]);
+const LIST=()=>MODE==='m'?JM:MODE==='st'?J:J.filter(j=>PS.P[j[0]]);
 
 /* ---------- état (sauvegardé sur l'appareil uniquement) ---------- */
-let MODE='pb',Q=QP,i=0,ans=Array(Q.length).fill(null),zone='',screen='intro';
-const save=()=>{try{localStorage.setItem('bm-state',JSON.stringify({MODE,zone,ans,i}))}catch(e){}};
-try{const s=JSON.parse(localStorage.getItem('bm-state')||'null');if(s&&MODES[s.MODE]){MODE=s.MODE;Q=MODE==='m'?QM:QP;zone=s.zone||'';if(Array.isArray(s.ans)&&s.ans.length===Q.length)ans=s.ans;i=Math.min(s.i|0,Q.length-1)}}catch(e){}
+let MODE='pb',Q=byMode('pb'),i=0,ans=Array(Q.length).fill(null),zone='',screen='intro';
+const blank=()=>Array(Q.length).fill(null);
+const save=()=>{try{localStorage.setItem('bm-state2',JSON.stringify({MODE,zone,ans,i}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('bm-state2')||'null');if(s&&MODES[s.MODE]){MODE=s.MODE;Q=byMode(MODE);zone=s.zone||'';ans=Array.isArray(s.ans)&&s.ans.length===Q.length?s.ans:blank();i=Math.min(s.i|0,Q.length-1)}}catch(e){}
 
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -285,9 +299,9 @@ function intro(){
   screen='intro';
   const started=ans.some(a=>a!==null),done=ans.every(a=>a!==null);
   render(`<section class="hero">
-    <span class="pill"><i class="dot"></i>Gratuit · Sans inscription · 5 minutes</span>
+    <span class="pill"><i class="dot"></i>Gratuit · Sans inscription · 10 minutes</span>
     <h1>Trouve le métier<br><span class="grad">qui te ressemble.</span></h1>
-    <p class="lead">20 questions sur toi. La boussole t'indique ton secteur, tes métiers et toutes les écoles à moins de 50 km de la ville de ton choix.</p>
+    <p class="lead">50 questions sur tes matières, tes loisirs et ta personnalité. La boussole t'indique ton secteur, tes métiers et toutes les formations, prépas comprises, à moins de 50 km de la ville de ton choix.</p>
   </section>
   <section class="card setup">
     <div class="step"><span class="n">1</span><h2>Où en es-tu ?</h2></div>
@@ -298,9 +312,9 @@ function intro(){
     <div class="ctarow">${done?`<button class="btn" id="seeres">Revoir mon résultat</button>`:started?`<button class="btn" id="resume">Reprendre à la question ${i+1}</button>`:''}<button class="cta" id="go">${started?'Recommencer le test':'Commencer le test'} ${I.right}</button></div>
   </section>
   <section class="feats">
-    <div class="card feat"><b>20</b><span>questions simples, adaptées à ton parcours</span></div>
-    <div class="card feat"><b>227</b><span>métiers, du CAP au master</span></div>
-    <div class="card feat"><b>7 900+</b><span>écoles et CFA dans toute la France</span></div>
+    <div class="card feat"><b>50</b><span>questions, plusieurs réponses possibles</span></div>
+    <div class="card feat"><b>${J.length+JM.length}</b><span>métiers, du CAP au master</span></div>
+    <div class="card feat"><b>25 000+</b><span>formations Parcoursup 2026, prépas incluses</span></div>
   </section>
   <div class="trust"><span>${I.lock}Tes réponses restent sur ton appareil</span><span>${I.free}100 % gratuit</span><span>${I.clock}Résultat immédiat</span></div>`,()=>{
     app.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{MODE=b.dataset.m;app.querySelectorAll('.mc').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)})});
@@ -313,38 +327,51 @@ function intro(){
     sg.onpointerdown=e=>{const li=e.target.closest('li');if(li){e.preventDefault();pick(list[+li.dataset.k])}};
     z.onblur=()=>setTimeout(()=>{list=[];draw()},120);
     if(z.value)status();
-    document.getElementById('go').onclick=()=>{Q=MODE==='m'?QM:QP;ans=Array(Q.length).fill(null);zone=z.value.trim();i=0;save();ask()};
-    const r=document.getElementById('resume');if(r)r.onclick=()=>{zone=z.value.trim();ask()};
+    document.getElementById('go').onclick=()=>{Q=byMode(MODE);ans=blank();zone=z.value.trim();i=0;save();dataFor(MODE);ask()};
+    const r=document.getElementById('resume');if(r)r.onclick=()=>{zone=z.value.trim();dataFor(MODE);ask()};
     const s=document.getElementById('seeres');if(s)s.onclick=()=>{zone=z.value.trim();save();result()};
   });
 }
 
 /* ---------- questions ---------- */
 function ask(){
-  screen='ask';const q=Q[i],p=Math.round(i/Q.length*100);
+  screen='ask';const q=Q[i],p=Math.round(i/Q.length*100),sel=ans[i]||[],mx=q.max||(/trois maximum/.test(q.h||'')?3:0);
+  const sections=[...new Set(Q.map(x=>x.s))],si=sections.indexOf(q.s)+1;
   render(`<div class="qtop"><button class="iconbtn" id="prev" aria-label="${i?'Question précédente':'Retour à l\'accueil'}">${I.left}</button><div class="prog"><div class="pmeta"><span>Question ${i+1} / ${Q.length}</span><span>${p} %</span></div><div class="pbar"><i style="width:${p}%"></i></div></div></div>
-  <section class="card qcard"><p class="eyebrow">${MODES[MODE][0]}</p><h2 class="q">${esc(q[0])}</h2>${q[1]?`<p class="qh">${esc(q[1])}</p>`:''}
-  <div class="opts" role="radiogroup">${q[2].map((o,k)=>`<button class="opt${ans[i]===k?' sel':''}" role="radio" aria-checked="${ans[i]===k}" data-k="${k}" style="--k:${k}"><b>${"ABCDEFGH"[k]}</b>${esc(o[0])}</button>`).join('')}</div></section>
-  <div class="qnav"><span class="kbd">Astuce : tape <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd>… pour répondre</span>${ans[i]!==null?`<button class="btn" id="next">${i===Q.length-1?'Voir mon résultat':'Suivant'} ${I.right}</button>`:''}</div>`,()=>{
+  <section class="card qcard"><p class="eyebrow">Partie ${si}/${sections.length} · ${esc(q.s)}</p><h2 class="q">${esc(q.q)}</h2>
+  <p class="qh">${q.multi?`<span class="multi">${I.check}${mx?`Jusqu'à ${mx} réponses`:'Plusieurs réponses possibles'}</span> `:''}${esc(q.h&&!/^Choisis-en (autant|trois)/.test(q.h)?q.h:'')}</p>
+  <div class="opts${q.multi?' many':''}" role="${q.multi?'group':'radiogroup'}">${q.o.map((o,k)=>`<button class="opt${sel.includes(k)?' sel':''}" role="${q.multi?'checkbox':'radio'}" aria-checked="${sel.includes(k)}" data-k="${k}" style="--k:${k}"><b>${q.multi&&sel.includes(k)?'✓':"ABCDEFGHIJKLMNOPQRSTU"[k]}</b>${esc(o[0])}</button>`).join('')}</div></section>
+  <div class="qnav"><span class="kbd">Astuce : tape <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd>…${q.multi?' puis <kbd>Entrée</kbd>':''}</span><button class="btn${q.multi?' go':''}" id="next"${sel.length?'':' disabled'}>${i===Q.length-1?'Voir mon résultat':'Suivant'} ${I.right}</button></div>`,()=>{
     app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));
     document.getElementById('prev').onclick=back;
-    const n=document.getElementById('next');if(n)n.onclick=fwd;
+    document.getElementById('next').onclick=()=>{if((ans[i]||[]).length)fwd()};
   });
 }
 let lock=false;
-function choose(k){if(lock)return;lock=true;ans[i]=k;save();app.querySelectorAll('.opt').forEach(b=>{const s=+b.dataset.k===k;b.classList.toggle('sel',s);b.setAttribute('aria-checked',s)});setTimeout(()=>{lock=false;fwd()},220)}
+function choose(k){
+  const q=Q[i];if(lock||k>=q.o.length)return;
+  if(q.multi){
+    let s=[...(ans[i]||[])];const mx=q.max||(/trois maximum/.test(q.h||'')?3:0);
+    const none=q.o[k][0].match(/^(Aucun|Rien|Je ne |Je lis peu|Je suis au collège)/);
+    if(s.includes(k))s=s.filter(x=>x!==k);else{if(none)s=[];else s=s.filter(x=>!q.o[x][0].match(/^(Aucun|Rien|Je ne |Je lis peu|Je suis au collège)/));if(mx&&s.length>=mx){toast(`${mx} réponses maximum`);return}s.push(k)}
+    ans[i]=s.length?s:null;save();
+    app.querySelectorAll('.opt').forEach(b=>{const on=s.includes(+b.dataset.k);b.classList.toggle('sel',on);b.setAttribute('aria-checked',on);b.querySelector('b').textContent=on?'✓':"ABCDEFGHIJKLMNOPQRSTU"[+b.dataset.k]});
+    document.getElementById('next').disabled=!s.length;return;
+  }
+  lock=true;ans[i]=[k];save();app.querySelectorAll('.opt').forEach(b=>{const s=+b.dataset.k===k;b.classList.toggle('sel',s);b.setAttribute('aria-checked',s)});setTimeout(()=>{lock=false;fwd()},220)}
 function fwd(){if(i<Q.length-1){i++;save();ask()}else result()}
 function back(){if(i){i--;save();ask()}else intro()}
-addEventListener('keydown',e=>{if(screen!=='ask'||e.ctrlKey||e.metaKey||e.altKey)return;const k='abcdefgh'.indexOf(e.key.toLowerCase());if(k>=0&&k<Q[i][2].length){e.preventDefault();choose(k)}else if(e.key==='Backspace'||e.key==='ArrowLeft'){e.preventDefault();back()}else if((e.key==='Enter'||e.key==='ArrowRight')&&ans[i]!==null){e.preventDefault();fwd()}});
+addEventListener('keydown',e=>{if(screen!=='ask'||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='INPUT')return;const k='abcdefghijklmnopqrstu'.indexOf(e.key.toLowerCase());if(e.key.length===1&&k>=0&&k<Q[i].o.length){e.preventDefault();choose(k)}else if(e.key==='Backspace'||e.key==='ArrowLeft'){e.preventDefault();back()}else if((e.key==='Enter'||e.key==='ArrowRight')&&(ans[i]||[]).length){e.preventDefault();fwd()}});
 
 /* ---------- calcul ---------- */
 function compute(){
-  const pts={};Q.forEach((q,k)=>{const o=q[2][ans[k]][1];for(const x in o)pts[x]=(pts[x]||0)+o[x]});
-  const tv=T.map(t=>pts[t[0]]||0),tmax=Math.max(1,...tv),tn=tv.map(v=>v/tmax);
-  const L=MODE==='m'?3:(pts.L||2),ALT=pts.ALT||0;const maxSec={};for(const k in S){maxSec[k]=Math.max(6,Q.reduce((s,q)=>s+Math.max(0,...q[2].map(o=>o[1][k]||0)),0))}
+  // Plusieurs réponses : chaque réponse compte, divisée par √(nombre de réponses) pour ne pas avantager ceux qui cochent tout.
+  const pts={};Q.forEach((q,k)=>{const s=ans[k]||[];const f=1/Math.sqrt(Math.max(1,s.length));for(const a of s){const o=q.o[a][1];for(const x in o)pts[x]=(pts[x]||0)+o[x]*f}});
+  const tv=T.map(t=>Math.max(0,pts[t[0]]||0)),tmax=Math.max(1,...tv),tn=tv.map(v=>v/tmax);
+  const L=MODE==='m'?3:Math.min(3,Math.max(1,Math.round(pts.L||2))),ALT=pts.ALT||0;PREPAP=pts.PREPA||0;const maxSec={};for(const k in S){maxSec[k]=Math.max(6,Q.reduce((s,q)=>s+Math.max(0,...q.o.map(o=>o[1][k]||0)),0))}
   const cos=m=>{let d=0,a=0,b=0;m.forEach((v,k)=>{d+=v*tn[k];a+=v*v;b+=tn[k]*tn[k]});return a&&b?d/Math.sqrt(a*b):0};
   const jobs=LIST().map(j=>({j,s:Math.max(0,Math.min(1,cos(j[2])-Math.abs(L-j[3])*.12))}));
-  const sec=Object.keys(S).filter(k=>jobs.some(x=>x.j[1]===k)).map(k=>{const l=jobs.filter(x=>x.j[1]===k).sort((a,b)=>b.s-a.s);return{k,score:(pts[k]||0)/maxSec[k]*.7+(l[0]?l[0].s:0)*.3,list:l}}).sort((a,b)=>b.score-a.score);
+  const sec=Object.keys(S).filter(k=>jobs.some(x=>x.j[1]===k)).map(k=>{const l=jobs.filter(x=>x.j[1]===k).sort((a,b)=>b.s-a.s);return{k,score:Math.max(0,pts[k]||0)/maxSec[k]*.7+(l[0]?l[0].s:0)*.3,list:l}}).sort((a,b)=>b.score-a.score);
   return{tn,sec,ALT};
 }
 function radar(tn){
@@ -359,10 +386,10 @@ function radar(tn){
 }
 
 /* ---------- résultats ---------- */
-let JOBS=[],GP=null,ALTP=0;
+let JOBS=[],GP=null,ALTP=0,PREPAP=0;
 function result(){
   screen='result';
-  if(!F){render(`<div class="loading"><div class="spin"></div>Chargement des formations de toute la France…</div>`);ready.then(()=>F?result():render('<p class="note">Impossible de charger les formations. Recharge la page.</p>'));return}
+  if(!hasData()||!CM){render(`<div class="loading"><div class="spin"></div>Chargement des formations de toute la France…</div>`);Promise.all([dataFor(MODE),ready]).then(()=>hasData()?result():render('<p class="note">Impossible de charger les formations. Vérifie ta connexion et recharge la page.</p>'));return}
   const {tn,sec,ALT}=compute(),best=sec[0],pct=s=>Math.round(40+s*59);
   const g=geo(zone);GP=g||{n:"Paris",d:"75",la:48.857,lo:2.352};ALTP=ALT;JOBS=[];
   const where=`${esc(GP.n)}`;
@@ -383,22 +410,23 @@ function result(){
   ${sec.slice(1,4).map(s=>`<details class="card alt"><summary><span>${esc(S[s.k])}</span><span style="display:flex;gap:10px;align-items:center"><small>${Math.min(4,s.list.length)} métiers</small>${I.down}</span></summary><div class="jobs">${s.list.slice(0,4).map(card).join('')}</div></details>`).join('')}
   <div class="actions"><button class="cta" id="share">${I.share} Partager le test</button><button class="btn" id="review">${I.left} Revoir mes réponses</button><button class="btn" id="again">${I.redo} Recommencer</button></div>`,()=>{
     app.querySelectorAll('.open').forEach(b=>b.onclick=()=>toggle(b));
-    document.getElementById('again').onclick=()=>{ans=Array(Q.length).fill(null);i=0;save();intro()};
+    document.getElementById('again').onclick=()=>{ans=blank();i=0;save();intro()};
     document.getElementById('review').onclick=()=>{i=0;ask()};
-    document.getElementById('share').onclick=async()=>{const url=location.origin+location.pathname,text=`J'ai fait le test Boussole Métiers : mon secteur, c'est « ${S[best.k]} ». Gratuit, 5 minutes :`;try{if(navigator.share){await navigator.share({title:'Boussole Métiers',text,url});return}await navigator.clipboard.writeText(text+' '+url);toast('Lien copié, colle-le à tes amis !')}catch(e){}};
+    document.getElementById('share').onclick=async()=>{const url=location.origin+location.pathname,text=`J'ai fait le test Boussole Métiers : mon secteur, c'est « ${S[best.k]} ». Gratuit, 10 minutes :`;try{if(navigator.share){await navigator.share({title:'Boussole Métiers',text,url});return}await navigator.clipboard.writeText(text+' '+url);toast('Lien copié, colle-le à tes amis !')}catch(e){}};
   });
 }
 function toggle(b){
   const fz=b.nextElementSibling,open=b.getAttribute('aria-expanded')==='true';
   b.setAttribute('aria-expanded',!open);fz.hidden=open;if(open||fz.dataset.done)return;fz.dataset.done=1;
-  const j=JOBS[+b.dataset.j],n=near(j[0],GP.la,GP.lo),order=ALTP?['A','S']:['S','A'];
-  const LBL={A:'En alternance',S:'École à temps plein'};
-  const li=r=>`<li><b>${esc(nice(r.e[0]))}</b><span class="km">${r.dist<1?'< 1':Math.round(r.dist)} km</span><small>${esc(r.lab)} · ${esc(r.e[1])}</small></li>`;
-  const list=(t,all)=>{const rows=n[t];if(!rows.length)return `<p class="empty">Aucune formation ${t==='A'?'en alternance':'à temps plein'} trouvée à moins de 50 km de ${esc(GP.n)}.</p>`;const show=all?rows:rows.slice(0,8);return `<ul class="fl">${show.map(li).join('')}</ul>${!all&&rows.length>8?`<button class="btn open" data-all="${t}" style="justify-content:center">Voir les ${rows.length} formations</button>`:''}`};
-  const paint=(t,all)=>{fz.innerHTML=`<div class="tabs" role="tablist">${order.map(k=>`<button class="tab${k===t?' on':''}" role="tab" aria-selected="${k===t}" data-t="${k}">${LBL[k]} <em>${n[k].length}</em></button>`).join('')}</div><p class="mini" style="margin:4px 2px 8px">${k_alt(t)}</p>${list(t,all)}`;
+  const j=JOBS[+b.dataset.j],n=near(j[0],GP.la,GP.lo);
+  let order=ALTP?['A','S','P']:['S','A','P'];if(PREPAP>0)order=['P',...order.filter(x=>x!=='P')];
+  order=order.filter(t=>t!=='P'||n.P.length);
+  const LBL={A:'Alternance',S:'Temps plein',P:'Prépas'},SUB={A:'École + entreprise : tu es payé pendant ta formation',S:'Cours en présentiel, à temps plein',P:'Classes préparatoires aux grandes écoles (2 ans)'};
+  const li=r=>`<li><b>${esc(nice(r.e[0]))}</b><span class="km">${r.dist<1?'< 1':Math.round(r.dist)} km</span><small>${r.ty?`<span class="ty">${esc(r.ty)}</span>`:''}${esc(r.lab)} · ${esc(r.e[1])}${r.gta?` · <a href="https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=${+r.gta}" target="_blank" rel="noopener">Fiche Parcoursup ↗</a>`:''}</small></li>`;
+  const list=(t,all)=>{const rows=n[t];if(!rows.length)return `<p class="empty">Aucune formation ${({A:'en alternance',S:'à temps plein',P:'prépa'})[t]} trouvée à moins de 50 km de ${esc(GP.n)}.</p>`;const show=all?rows:rows.slice(0,8);return `<ul class="fl">${show.map(li).join('')}</ul>${!all&&rows.length>8?`<button class="btn open" data-all="${t}" style="justify-content:center">Voir les ${rows.length} formations</button>`:''}`};
+  const paint=(t,all)=>{fz.innerHTML=`<div class="tabs" role="tablist">${order.map(k=>`<button class="tab${k===t?' on':''}" role="tab" aria-selected="${k===t}" data-t="${k}">${LBL[k]} <em>${n[k].length}</em></button>`).join('')}</div><p class="mini" style="margin:4px 2px 8px">${SUB[t]}</p>${list(t,all)}`;
     fz.querySelectorAll('.tab').forEach(x=>x.onclick=()=>paint(x.dataset.t,false));const a=fz.querySelector('[data-all]');if(a)a.onclick=()=>paint(t,true)};
-  const k_alt=t=>t==='A'?'École + entreprise, tu es payé':'Cours en présentiel';
-  paint(n[order[0]].length||!n[order[1]].length?order[0]:order[1],false);
+  paint(order.find(t=>n[t].length)||order[0],false);
 }
 
 /* ---------- maintenance ---------- */
