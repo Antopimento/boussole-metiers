@@ -25,6 +25,7 @@ Tu peux aussi changer le texte affiché aux visiteurs dans `"message"`.
 | `questions.js` | Les 50+ questions (parties, choix multiples, parcours concernés) et les secteurs |
 | `metiers.js` | 168 métiers (stage et après bac) |
 | `metiers_master.js` | 70 métiers niveau master |
+| `ecoles.js` | Classements des écoles de commerce (SIGEM, Financial Times) et leurs campus : à mettre à jour chaque année |
 | `grandes_ecoles.js` | Parcours « Grandes écoles » : 29 métiers de commerce/finance/conseil avec leurs salaires, et ses 33 questions |
 | `index.html` | L'apparence et la logique de la page |
 | `parcoursup.json` | Toute l'offre Parcoursup 2026 (25 793 formations, prépas incluses), générée par `outils/build_parcoursup.js` |

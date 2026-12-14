@@ -245,6 +245,18 @@ footer{max-width:880px;margin:0 auto;padding:10px max(4vw,16px) 40px;color:var(-
 .plat svg{opacity:.5}
 .job .offbtn{margin-top:12px;justify-content:center;width:100%}
 @media(max-width:700px){.plats,.ofrow{grid-template-columns:1fr}}
+.ecos{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.eco{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px;border-radius:14px;background:var(--track)}
+.eco.nr{background:color-mix(in srgb,var(--a3) 13%,var(--track));outline:1.5px solid color-mix(in srgb,var(--a3) 40%,transparent)}
+.eco .pos{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--card2);font:800 15px var(--disp);font-variant-numeric:tabular-nums}
+.eco:nth-child(-n+3) .pos{background:var(--grad);color:#fff}
+.eco b{font-size:15.5px;font-weight:700}
+.eco .here{margin-left:8px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--a3);color:#fff;vertical-align:2px}
+.eco small{display:block;color:var(--soft);font-size:12.5px;margin-top:3px}.eco small strong{color:var(--ink)}
+.eco .rk{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.eco .rk i{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:7px;background:var(--card2);color:var(--soft)}
+.eco .rk i.on{background:color-mix(in srgb,var(--a1) 18%,var(--card2));color:var(--ink)}
+.eco .adm{margin-top:6px}
 @media(max-width:700px){.modes,.feats{grid-template-columns:1fr}.mc{grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}.mc .ic{grid-row:1/4;margin:0}.grid2{grid-template-columns:1fr}.feats{grid-template-columns:repeat(3,minmax(0,1fr))}.feat{padding:14px}.feat b{font-size:21px}.feat span{font-size:12.5px}}
 @media(max-width:560px){.rhero{grid-template-columns:1fr}.rhero svg.cmp{width:110px;height:110px;order:-1}.ring{width:50px;height:50px}.qnav .kbd{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
@@ -271,6 +283,7 @@ footer{max-width:880px;margin:0 auto;padding:10px max(4vw,16px) 40px;color:var(-
 <script src="metiers.js"></script>
 <script src="metiers_master.js"></script>
 <script src="grandes_ecoles.js"></script>
+<script src="ecoles.js"></script>
 <script>
 {
 /* ---------- icônes ---------- */
@@ -515,6 +528,28 @@ function offersInit(names,ALTfirst){
   document.querySelectorAll('.job').forEach(c=>{if(c.querySelector('.offbtn'))return;const h=c.querySelector('h4');if(!h)return;const b=document.createElement('button');b.className='btn offbtn';b.innerHTML=`${MODE==='st'?'Trouver un stage':'Stages et alternances'} ${I.right}`;b.onclick=()=>{st.k=kwOf(h.textContent);paint();document.getElementById('offres').scrollIntoView({behavior:calm.matches?'auto':'smooth'})};c.append(b)});
 }
 
+/* ---------- écoles classées (Programme Grande École) ---------- */
+const FINF=['CF','MKTS','AUD','IMP'],ord=n=>n===1?'1re':n+'e';
+// place une école hors SIGEM parmi les écoles du SIGEM, d'après son rang FT management
+const ecoSig=e=>e[1]||(e[3]?ECO.filter(x=>x[1]&&x[3]&&x[3]<=e[3]).length+.5:99);
+const ecoKey=(e,k)=>k==='mif'?(e[2]||100+ecoSig(e)):k==='mim'?(e[3]||999):ecoSig(e);
+function ecoHTML(job,famK){
+  const kind=FINF.includes(famK)?'mif':'sigem';
+  const rows=ECO.map(e=>{const c=e[5].map(([v,la,lo])=>({v,d:km(GP.la,GP.lo,la,lo)})).sort((a,b)=>a.d-b.d);return{e,c,near:c[0].d<=50}});
+  const TABS={toi:'Pour toi',mif:'Finance',sigem:'Général',mim:'International'};
+  const SUBS={toi:`Les écoles à moins de 50 km de ${esc(GP.n)} d'abord, puis les meilleures de France, selon le classement ${kind==='mif'?'finance du Financial Times':'SIGEM'}, le plus utile pour « ${esc(job)} ».`,
+    mif:`${ECO_SRC.mif} : rang mondial. Les écoles françaises y sont parmi les meilleures du monde.`,sigem:`${ECO_SRC.sigem} : les écoles préférées des élèves de prépa (classement de référence en France).`,mim:`${ECO_SRC.mim} : rang mondial des programmes grande école.`};
+  const list=t=>{let r=rows;if(t==='toi')r=[...r].sort((a,b)=>(b.near-a.near)||ecoKey(a.e,kind)-ecoKey(b.e,kind));else r=r.filter(x=>x.e[{mif:2,sigem:1,mim:3}[t]]).sort((a,b)=>ecoKey(a.e,t)-ecoKey(b.e,t));return r};
+  const li=(x,k)=>{const e=x.e;return `<li class="eco${x.near?' nr':''}"><span class="pos">${k+1}</span><div><b>${esc(e[0])}</b>${x.near?'<span class="here">Près de toi</span>':''}
+    <small>${x.c.map(c=>c.d<=50?`<strong>${esc(c.v)} · ${c.d<1?'< 1':Math.round(c.d)} km</strong>`:esc(c.v)).join(' · ')}</small>
+    <span class="rk">${e[1]?`<i class="${kind==='sigem'?'on':''}">SIGEM ${ord(e[1])}</i>`:''}${e[2]?`<i class="${kind==='mif'?'on':''}">FT Finance ${ord(e[2])} mondial</i>`:''}${e[3]?`<i>FT Management ${ord(e[3])} mondial</i>`:''}</span>
+    <small class="adm">${esc(e[4])}</small></div></li>`};
+  return {html:`<div class="sect-t"><h3>Les meilleures écoles pour devenir ${esc(job.split(/[,(]/)[0].trim().replace(/^./,c=>c.toLowerCase()))}</h3><span>classements 2026</span></div><section class="card pad" id="eco"></section>`,
+    init(){const box=document.getElementById('eco');const paint=(t,all)=>{const r=list(t),show=all?r:r.slice(0,10);
+      box.innerHTML=`<div class="tabs" role="tablist">${Object.entries(TABS).map(([k,v])=>`<button class="tab${k===t?' on':''}" role="tab" aria-selected="${k===t}" data-t="${k}">${v}</button>`).join('')}</div><p class="ofn">${SUBS[t]}</p><ol class="ecos">${show.map(li).join('')}</ol>${!all&&r.length>10?`<button class="btn open" data-all="1" style="justify-content:center">Voir les ${r.length} écoles</button>`:''}`;
+      box.querySelectorAll('.tab').forEach(b=>b.onclick=()=>paint(b.dataset.t,false));const a=box.querySelector('[data-all]');if(a)a.onclick=()=>paint(t,true)};paint('toi',false)}};
+}
+
 /* ---------- parcours grandes écoles (commerce, finance, conseil) ---------- */
 let GEP=null,XP={tab:'Pour toi',step:'jr',sort:'m'};
 const keur=v=>v?`${v} k€`:'Variable',meur=v=>v?`${v.toLocaleString('fr-FR')} €`:'—';
@@ -564,6 +599,7 @@ function resultGE(){
   <section class="card pad"><div class="seg" id="xt">${['Pour toi',...Object.keys(GEFAM)].map(t=>`<button data-t="${t}">${t}</button>`).join('')}</div>
     <div class="seg" id="xs">${Object.entries(STEPS).map(([k,v])=>`<button data-s="${k}">${v}</button>`).join('')}<button data-o="s" style="margin-left:auto">Trier par salaire</button></div>
     <div class="xp" id="xp"></div></section>
+  <div id="ecowrap"></div>
   <div class="sect-t"><h3>Comment y arriver</h3></div>
   <div class="routes"><div class="${route==='P'?'hi':''}"><b>Prépa ECG ou ECT (2 ans)</b>Publique et gratuite. Concours BCE et Ecricome pour HEC, ESSEC, ESCP, emlyon, EDHEC… La voie la plus sûre vers le top.</div>
   <div class="${route==='E'?'hi':''}"><b>École post-bac (3 à 5 ans)</b>Bachelor ou programme grande école sur Parcoursup, souvent via les concours Accès, Sésame ou Atout+3. Payant, alternance possible.</div>
@@ -571,7 +607,7 @@ function resultGE(){
   <div class="sect-t"><h3>Où étudier près de ${esc(GP.n)}</h3></div>
   <section class="card pad"><div class="fz" id="gef"></div></section>
   ${offersHTML()}
-  <p class="note">Salaires : ordres de grandeur à Paris, en brut, hors bonus sauf mention, issus d'études de rémunération publiques. Ce ne sont pas des chiffres officiels et ils varient beaucoup selon l'école, l'entreprise et la ville. Formations : open data Parcoursup 2026.</p>
+  <p class="note">Salaires : ordres de grandeur à Paris, en brut, hors bonus sauf mention, issus d'études de rémunération publiques. Ce ne sont pas des chiffres officiels et ils varient beaucoup selon l'école, l'entreprise et la ville. Formations : open data Parcoursup 2026. Classements : SIGEM 2026 et Financial Times 2026 (finance, management).</p>
   <div class="actions"><button class="cta" id="share">${I.share} Partager le test</button><button class="btn" id="review">${I.left} Revoir mes réponses</button><button class="btn" id="again">${I.redo} Recommencer</button></div>`,()=>{
     const paintJobs=()=>{const list=GEJ.map(j=>({j,s:scoreGE(j)})).sort((a,b)=>b.s-a.s).slice(0,6);document.getElementById('gej').innerHTML=list.map(({j,s},k)=>{const x=j[4],p=Math.round(40+s*59);return `<article class="card job" style="--k:${k}"><div class="jh"><div><h4>${esc(j[0])}</h4><p class="d">${esc(j[3])}</p></div><div class="ring" style="--p:${p}" title="Correspondance avec ton profil"><span>${p}%</span></div></div>
       <div class="tags"><span class="tag">${esc(GEF[j[1]][0])}</span></div>
@@ -586,8 +622,9 @@ function resultGE(){
     document.querySelectorAll('#xs [data-s]').forEach(b=>b.onclick=()=>{XP.step=b.dataset.s;paintXP()});
     document.querySelector('#xs [data-o]').onclick=()=>{XP.sort=XP.sort==='s'?'m':'s';paintXP()};
     const rs=document.getElementById('rs'),rv=document.getElementById('rv');
-    rs.oninput=()=>{GEP.sal=+rs.value;paintJobs();paintXP();offersInit(geTop(),(pts.ALT||0)>=3)};rv.oninput=()=>{GEP.vie=+rv.value;paintJobs();paintXP();offersInit(geTop(),(pts.ALT||0)>=3)};
+    rs.oninput=()=>{GEP.sal=+rs.value;paintJobs();paintXP();paintEco();offersInit(geTop(),(pts.ALT||0)>=3)};rv.oninput=()=>{GEP.vie=+rv.value;paintJobs();paintXP();paintEco();offersInit(geTop(),(pts.ALT||0)>=3)};
     paintJobs();paintXP();
+    const paintEco=()=>{const t=GEJ.map(j=>({j,s:scoreGE(j)})).sort((a,b)=>b.s-a.s)[0].j;const w=document.getElementById('ecowrap');if(w.dataset.j===t[0])return;w.dataset.j=t[0];const E=ecoHTML(t[0],t[1]);w.innerHTML=E.html;E.init()};paintEco();
     const geTop=()=>GEJ.map(j=>({j,s:scoreGE(j)})).sort((a,b)=>b.s-a.s).slice(0,6).map(x=>x.j[0]).filter(n=>!/Fondateur/.test(n));
     offersInit(geTop(),(pts.ALT||0)>=3);
     // formations
