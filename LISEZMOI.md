@@ -11,7 +11,7 @@ Hébergé gratuitement sur GitHub Pages : toi seul peux modifier le site (il fau
 4. Clique sur **Commit changes**. En une à deux minutes, tous les visiteurs voient
    « Site en cours de modification ».
 5. Toi, tu continues à voir le vrai site en ajoutant `?apercu` à la fin de l'adresse,
-   par exemple `https://TON-PSEUDO.github.io/boussole-metiers/?apercu`.
+   par exemple `https://antopimento.github.io/boussole-metiers/?apercu`.
 6. Quand tu as fini tes modifications, remets `"maintenance": false` et valide.
    Le site redevient accessible à tout le monde.
 
