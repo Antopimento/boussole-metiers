@@ -4,11 +4,12 @@
 #      par outils/erasmus_extract.py
 #   2. eche.xlsx : liste des établissements titulaires de la charte Erasmus (ECHE), pour retrouver
 #      les noms complets et les sites web derrière les sigles (« UL » = Université de Lorraine…).
-# Usage : python outils/build_erasmus.py fr_learners.csv eche.xlsx site/erasmus.json
+#   3. cities5000.txt (GeoNames, download.geonames.org/export/dump, licence CC BY 4.0) : coordonnées des villes pour la carte.
+# Usage : python outils/build_erasmus.py fr_learners.csv eche.xlsx site/erasmus.json cities5000.txt
 import csv, json, re, sys, unicodedata, collections
 import openpyxl
 
-src, eche_path, out = sys.argv[1:4]
+src, eche_path, out, geo_path = sys.argv[1:5]
 
 def nrm(s):
     s = unicodedata.normalize('NFD', str(s or '')).encode('ascii', 'ignore').decode().lower()
@@ -118,6 +119,26 @@ def accents(n, cc):
     for a, b in ACC.get(cc, {}).items(): n = re.sub(r'\b' + a + r'\b', b, n)
     return n
 
+# ---- coordonnées des villes (GeoNames) ----
+GEO = {}
+for line in open(geo_path, encoding='utf8'):
+    f = line.rstrip('\n').split('\t')
+    if len(f) < 15: continue
+    cc = {'GR': 'EL', 'GB': 'UK'}.get(f[8], f[8]); pop = int(f[14] or 0)
+    for nm in {f[1], f[2], *f[3].split(',')}:
+        k = (cc, nrm(nm))
+        if k[1] and (k not in GEO or GEO[k][2] < pop): GEO[k] = (round(float(f[4]), 2), round(float(f[5]), 2), pop)
+def geo(cc, city):
+    c = nrm(re.sub(r'(?i)cedex.*$', '', city or ''))
+    tries = [c, re.sub(r'\b\d+\b', '', c).strip()]
+    for sep in [',', '/', ' et ', ' - ', '(']:
+        if sep in (city or ''): tries.append(nrm(re.sub(r'(?i)cedex.*$', '', city.split(sep)[0])))
+    tries += [c.replace('st ', 'saint '), c.split(' ')[0] if c else '']
+    for t in tries:
+        g = GEO.get((cc, re.sub(r'\b\d+\b', '', t).strip()))
+        if g: return [g[0], g[1]]
+    return []
+
 # ---- domaines (ISCED-F) ----
 DOM = [
     ("Commerce, gestion, management", ["041"]), ("Droit", ["042"]), ("Économie, sciences sociales, psychologie", ["031"]),
@@ -167,7 +188,7 @@ for r in csv.reader(open(src, encoding='utf8')):
     if skey not in S_idx:
         S_idx[skey] = len(S)
         disp = accents(pretty(sm[0]), 'FR') if sm else (FR_NAMES.get(nrm(s_name).replace(' ', '')) or (pretty(s_name) if nrm(s_name) not in ('', '-') else ''))
-        S.append([disp, pretty(re.sub(r'(?i)\s*cedex.*$', '', s_city)).strip().title() if s_city.isupper() else pretty(re.sub(r'(?i)\s*cedex.*$', '', s_city)).strip(), 1 if sm else 0])
+        S.append([disp, pretty(re.sub(r'(?i)\s*cedex.*$', '', s_city)).strip().title() if s_city.isupper() else pretty(re.sub(r'(?i)\s*cedex.*$', '', s_city)).strip(), 1 if sm else 0, *geo('FR', s_city)])
     rm = match(cc, r_city, r_name)
     rkey = (cc, rm[0]) if rm else (cc, nrm(r_name), city_key(r_city))
     if rkey not in R_idx:
@@ -175,7 +196,7 @@ for r in csv.reader(open(src, encoding='utf8')):
         web = (rm[3] if rm else '').replace(' ', '')
         if web and not web.startswith('http'): web = 'https://' + web
         rcity = pretty(r_city); rcity = rcity.title() if rcity.isupper() else rcity
-        R.append([accents(pretty(rm[0]), cc) if rm else pretty(r_name), rcity, cc, web])
+        R.append([accents(pretty(rm[0]), cc) if rm else pretty(r_name), rcity, cc, web, *geo(cc, r_city)])
     stats['sender_match' if sm else 'sender_brut'] += n
     stats['dest_match' if rm else 'dest_brut'] += n
     agg[(S_idx[skey], R_idx[rkey], dom_of(r[5]), level_of(r[6], vet))] += n

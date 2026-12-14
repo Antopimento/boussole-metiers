@@ -30,6 +30,7 @@ Tu peux aussi changer le texte affiché aux visiteurs dans `"message"`.
 | `grandes_ecoles.js` | Parcours « Grandes écoles » : 29 métiers de commerce/finance/conseil avec leurs salaires, et ses 33 questions |
 | `index.html` | L'apparence et la logique de la page |
 | `erasmus.json` | Onglet Erasmus : les écoles à l'étranger où sont partis les élèves de chaque établissement français (données Erasmus+ 2022-2024), générée par `outils/build_erasmus.py` |
+| `carte.json` | Fond de carte du monde de l'onglet Erasmus (Natural Earth, domaine public), généré par `outils/build_carte.py` |
 | `parcoursup.json` | Toute l'offre Parcoursup 2026 (25 793 formations, prépas incluses), générée par `outils/build_parcoursup.js` |
 | `formations.json`, `communes.txt` | CAP, bac pro, masters et communes (ne pas modifier à la main) |
 | `googlee3aff7b70b5c1571.html` | Vérification Google Search Console : **ne jamais supprimer** |
@@ -61,5 +62,7 @@ ajoute l'adresse de ton site, et demande l'indexation. Google met en général q
    la liste des établissements de la charte Erasmus.
 2. Dans un dossier à part, mets les fichiers `ka1_AAAA.xlsx` et lance `python outils/erasmus_extract.py` (adapte la liste des années en haut du script) :
    il produit `fr_learners.csv`.
-3. Lance `python outils/build_erasmus.py fr_learners.csv eche.xlsx erasmus.json` et remplace `erasmus.json` sur le site.
+3. Télécharge aussi `cities5000.zip` sur download.geonames.org/export/dump (coordonnées des villes, gratuit) et décompresse-le.
+4. Lance `python outils/build_erasmus.py fr_learners.csv eche.xlsx erasmus.json cities5000.txt` et remplace `erasmus.json` sur le site.
+   (La carte `carte.json` n'a pas besoin d'être refaite.)
    Pense à changer les années citées dans `index.html` (cherche « 2022 et 2024 »).
