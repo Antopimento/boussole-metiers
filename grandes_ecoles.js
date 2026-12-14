@@ -128,3 +128,16 @@ QB.push(
 {s:"Ton parcours",modes:"ge",multi:true,q:"Ce qui te freine dans les grandes écoles",o:[
 ["Le prix",{UNI:1,ALT:1}],["La prépa et les concours",{PB:1}],["L'ambiance élitiste",{UNI:1}],["Partir loin de chez moi",{}],["Rien",{}]]}
 );
+
+// Mot-clé utilisé pour chercher les offres de stage / alternance de chaque métier (LinkedIn, Indeed…)
+const GEKW={
+"Analyste M&A (banque d'affaires)":"M&A","Analyste private equity":"private equity","Analyste venture capital":"venture capital",
+"Chargé d'affaires financement":"financement structuré","Trader, sales (salle de marché)":"sales trading","Analyste quantitatif (quant)":"analyste quantitatif",
+"Gérant, analyste gestion d'actifs":"gestion d'actifs","Banquier privé, gestionnaire de patrimoine":"banque privée","Consultant en stratégie":"consultant stratégie",
+"Consultant en management":"consultant management","Consultant transaction services":"transaction services","Auditeur financier (Big 4)":"audit financier",
+"Contrôleur de gestion":"contrôle de gestion","Trésorier, finance d'entreprise":"trésorerie","Directeur administratif et financier":"finance d'entreprise",
+"Chef de produit marketing":"chef de produit marketing","Chef de projet marketing luxe":"marketing luxe","Responsable communication, influence":"communication influence",
+"Business developer (start-up tech)":"business developer","Key account manager (grands comptes)":"key account manager","Product manager":"product manager",
+"Data analyst, business analyst":"data analyst","Growth marketer":"growth marketing","Chief of staff, bras droit de dirigeant":"chief of staff",
+"Acheteur, responsable supply chain":"supply chain","Chargé de ressources humaines":"ressources humaines","Analyste ESG, finance durable":"ESG",
+"Chargé de mission secteur public, ONG":"chargé de mission"};

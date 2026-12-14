@@ -69,6 +69,7 @@ h1{font:800 clamp(38px,8.5vw,76px)/.98 var(--disp);letter-spacing:-.035em;margin
 .mc{position:relative;display:grid;align-content:start;gap:6px;text-align:left;padding:16px;border:1.5px solid var(--line);border-radius:18px;background:var(--card2);cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
 .mc:hover{transform:translateY(-2px);box-shadow:var(--sh)}
 .mc .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--track);margin-bottom:6px;transition:background .2s,color .2s}
+.mc .kick{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--a3)}
 .mc strong{font:700 18px/1.15 var(--disp)}
 .mc span{color:var(--soft);font-size:13.5px;line-height:1.4}
 .mc.sel{border-color:transparent;background:linear-gradient(var(--card2),var(--card2)) padding-box,var(--grad) border-box;box-shadow:0 12px 30px -14px color-mix(in srgb,var(--a2) 60%,transparent)}
@@ -232,7 +233,19 @@ footer{max-width:880px;margin:0 auto;padding:10px max(4vw,16px) 40px;color:var(-
 .routes div.hi{background:color-mix(in srgb,var(--a3) 14%,var(--track))}
 @media(max-width:700px){.sal{grid-template-columns:repeat(2,minmax(0,1fr))}.routes{grid-template-columns:1fr}.xr{grid-template-columns:minmax(0,1fr) auto}.xr .bar{grid-column:1/-1;grid-row:2}.xh .hs{display:none}}
 
-@media(max-width:700px){.modes,.feats{grid-template-columns:1fr}.mc{grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}.mc .ic{grid-row:1/3;margin:0}.grid2{grid-template-columns:1fr}.feats{grid-template-columns:repeat(3,minmax(0,1fr))}.feat{padding:14px}.feat b{font-size:21px}.feat span{font-size:12.5px}}
+.ofrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:12px}
+.ofrow .tabs{margin:0}.ofrow .tab{padding:0 14px}
+.ofn{color:var(--soft);font-size:13.5px;line-height:1.45;margin:0 2px 12px}
+.plats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.plat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.plat:hover{border-color:color-mix(in srgb,var(--a3) 55%,var(--line));transform:translateY(-2px)}
+.plat .lg{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--c);color:#fff;font:800 17px var(--disp)}
+.plat b{display:block;font-size:14.5px}.plat b em{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:4px;vertical-align:2px;background:color-mix(in srgb,#000091 14%,transparent);color:light-dark(#000091,#9aa8ff)}
+.plat small{color:var(--soft);font-size:12.5px;line-height:1.35}
+.plat svg{opacity:.5}
+.job .offbtn{margin-top:12px;justify-content:center;width:100%}
+@media(max-width:700px){.plats,.ofrow{grid-template-columns:1fr}}
+@media(max-width:700px){.modes,.feats{grid-template-columns:1fr}.mc{grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}.mc .ic{grid-row:1/4;margin:0}.grid2{grid-template-columns:1fr}.feats{grid-template-columns:repeat(3,minmax(0,1fr))}.feat{padding:14px}.feat b{font-size:21px}.feat span{font-size:12.5px}}
 @media(max-width:560px){.rhero{grid-template-columns:1fr}.rhero svg.cmp{width:110px;height:110px;order:-1}.ring{width:50px;height:50px}.qnav .kbd{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
@@ -267,6 +280,7 @@ const I={
   pin:ic('<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>'),
   bag:ic('<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7M3 13h18"/>'),
   cap:ic('<path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5M22 9.5V15"/>'),
+  search:ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
   chart:ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
   book:ic('<path d="M4 4.5h5.5A2.5 2.5 0 0 1 12 7v13a2 2 0 0 0-2-2H4z"/><path d="M20 4.5h-5.5A2.5 2.5 0 0 0 12 7v13a2 2 0 0 1 2-2h6z"/>'),
   check:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),down:ic('<path d="M6 9l6 6 6-6"/>'),
@@ -301,7 +315,7 @@ function near(name,la,lo){const out={A:[],S:[],P:[]},seen=new Set();
 const T=[["M","Manuel"],["A","Analytique"],["O","Organisateur"],["R","Relationnel"],["C","Créatif"]];
 const IA={f:["Résiste bien à l'IA","ia-f"],m:["Moyennement exposé à l'IA","ia-m"],e:["Très exposé à l'IA","ia-e"]};
 const LV={1:"Formation courte",2:"Bac+2/3",3:"Bac+5"};
-const MODES={st:["Stage","Collège ou lycée : trouver où faire mon stage ou une journée découverte.",I.bag],pb:["Après le bac","BTS, BUT, licence, école : je cherche ma voie.",I.cap],m:["Master","Je finis ma licence et je choisis mon master.",I.book],ge:["Grandes écoles","Commerce, finance, conseil : métiers, salaires et écoles.",I.chart]};
+const MODES={st:["Stage","Collège ou lycée : trouver où faire mon stage ou une journée découverte.",I.bag,"Collège · lycée"],pb:["Cursus classique","BTS, BUT, licence, prépa, santé, écoles d'ingénieurs : trouve ta voie après le bac.",I.cap,"Post-bac"],ge:["Programme Grande École","Écoles de commerce, finance, conseil : métiers, salaires et écoles pour y arriver.",I.chart,"Post-bac"],m:["Master","Je finis ma licence et je choisis mon master.",I.book,"Bac+3"]};
 const LIST=()=>MODE==='m'?JM:MODE==='st'?J:J.filter(j=>PS.P[j[0]]);
 
 /* ---------- état (sauvegardé sur l'appareil uniquement) ---------- */
@@ -336,7 +350,7 @@ function intro(){
   </section>
   <section class="card setup">
     <div class="step"><span class="n">1</span><h2>Où en es-tu ?</h2></div>
-    <div class="modes" role="radiogroup" aria-label="Ton parcours">${Object.entries(MODES).map(([k,m])=>`<button class="mc${MODE===k?' sel':''}" role="radio" aria-checked="${MODE===k}" data-m="${k}"><span class="ic">${m[2]}</span><strong>${m[0]}</strong><span>${m[1]}</span><span class="ck">${I.check}</span></button>`).join('')}</div>
+    <div class="modes" role="radiogroup" aria-label="Ton parcours">${Object.entries(MODES).map(([k,m])=>`<button class="mc${MODE===k?' sel':''}" role="radio" aria-checked="${MODE===k}" data-m="${k}"><span class="ic">${m[2]}</span><em class="kick">${m[3]}</em><strong>${m[0]}</strong><span>${m[1]}</span><span class="ck">${I.check}</span></button>`).join('')}</div>
     <div class="step"><span class="n">2</span><h2>Dans quelle ville veux-tu étudier ?</h2></div>
     <div class="city"><label class="field">${I.pin}<input id="zone" type="text" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" autocomplete="off" placeholder="Ville ou code postal, ex. Lyon ou 19100" value="${esc(zone)}"></label><ul class="sug" id="sug" role="listbox"></ul></div>
     <p class="hint" id="zh">Pas forcément la tienne : on cherche les formations dans un rayon de 50 km.</p>
@@ -440,8 +454,10 @@ function result(){
   ${MODE==='st'?`<div class="note"><strong>Ton stage de seconde (juin)</strong> : choisis un des métiers ci-dessus et cherche une entreprise sur la plateforme officielle <a href="https://1eleve1stage.education.gouv.fr" target="_blank" rel="noopener">1eleve1stage.education.gouv.fr</a>. Une convention signée par ton lycée est obligatoire.</div>`:''}
   <div class="sect-t"><h3>Tes autres pistes</h3></div>
   ${sec.slice(1,4).map(s=>`<details class="card alt"><summary><span>${esc(S[s.k])}</span><span style="display:flex;gap:10px;align-items:center"><small>${Math.min(4,s.list.length)} métiers</small>${I.down}</span></summary><div class="jobs">${s.list.slice(0,4).map(card).join('')}</div></details>`).join('')}
+  ${offersHTML()}
   <div class="actions"><button class="cta" id="share">${I.share} Partager le test</button><button class="btn" id="review">${I.left} Revoir mes réponses</button><button class="btn" id="again">${I.redo} Recommencer</button></div>`,()=>{
     app.querySelectorAll('.open').forEach(b=>b.onclick=()=>toggle(b));
+    offersInit(best.list.slice(0,6).map(x=>x.j[0]),ALT>=2);
     document.getElementById('again').onclick=()=>{ans=blank();i=0;save();intro()};
     document.getElementById('review').onclick=()=>{i=0;ask()};
     document.getElementById('share').onclick=async()=>{const url=location.origin+location.pathname,text=`J'ai fait le test Boussole Métiers : mon secteur, c'est « ${S[best.k]} ». Gratuit, 10 minutes :`;try{if(navigator.share){await navigator.share({title:'Boussole Métiers',text,url});return}await navigator.clipboard.writeText(text+' '+url);toast('Lien copié, colle-le à tes amis !')}catch(e){}};
@@ -459,6 +475,44 @@ function toggle(b){
   const paint=(t,all)=>{fz.innerHTML=`<div class="tabs" role="tablist">${order.map(k=>`<button class="tab${k===t?' on':''}" role="tab" aria-selected="${k===t}" data-t="${k}">${LBL[k]} <em>${n[k].length}</em></button>`).join('')}</div><p class="mini" style="margin:4px 2px 8px">${SUB[t]}</p>${list(t,all)}`;
     fz.querySelectorAll('.tab').forEach(x=>x.onclick=()=>paint(x.dataset.t,false));const a=fz.querySelector('[data-all]');if(a)a.onclick=()=>paint(t,true)};
   paint(order.find(t=>n[t].length)||order[0],false);
+}
+
+/* ---------- stages, alternances, premiers emplois ---------- */
+// Liens de recherche pré-remplis : les offres s'affichent en direct sur chaque site (toujours à jour).
+const kwOf=n=>(typeof GEKW!=='undefined'&&GEKW[n.trim()])||n.split(/[,(]/)[0].replace(/\s+/g,' ').trim();
+const OFS={S:'Stage',A:'Alternance',E:'1er emploi'};
+const PLAT=[
+ {n:"LinkedIn",c:"#0a66c2",t:"SAE",d:"Le réseau des grandes entreprises",u:(k,t,g)=>`https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent((t==='S'?'stage ':t==='A'?'alternance ':'')+k)}&location=${encodeURIComponent(g.n+', France')}${t==='S'?'&f_JT=I':t==='E'?'&f_E=2':''}`},
+ {n:"Indeed",c:"#2557a7",t:"SAE",d:"Le plus grand nombre d'offres",u:(k,t,g)=>`https://fr.indeed.com/jobs?q=${encodeURIComponent((t==='S'?'stage ':t==='A'?'alternance ':'')+k)}&l=${encodeURIComponent(g.n)}&radius=50`},
+ {n:"La bonne alternance",c:"#000091",t:"A",o:1,d:"Offres et entreprises qui recrutent en alternance",u:()=>`https://labonnealternance.apprentissage.beta.gouv.fr/`},
+ {n:"1jeune1solution",c:"#000091",t:"SAE",o:1,d:"Stages, alternances et emplois des moins de 30 ans",u:(k,t,g)=>t==='S'?`https://www.1jeune1solution.gouv.fr/stages?motCle=${encodeURIComponent(k)}&libelleCommune=${encodeURIComponent(g.n)}`:t==='A'?`https://www.1jeune1solution.gouv.fr/apprentissage`:`https://www.1jeune1solution.gouv.fr/emplois?motCle=${encodeURIComponent(k)}`},
+ {n:"France Travail",c:"#1d3d8f",t:"SAE",o:1,d:"Toutes les offres publiques de ton département",u:(k,t,g)=>`https://candidat.francetravail.fr/offres/recherche?motsCles=${encodeURIComponent((t==='S'?'stage ':t==='A'?'alternance ':'')+k)}&lieux=${encodeURIComponent(g.d)}D&offresPartenaires=true`},
+ {n:"HelloWork",c:"#ff5a3c",t:"SAE",d:"Beaucoup d'offres en région",u:(k,t,g)=>`https://www.hellowork.com/fr-fr/emploi/recherche.html?k=${encodeURIComponent(k)}&l=${encodeURIComponent(g.n)}&c=${t==='S'?'Stage':t==='A'?'Alternance':'CDI'}`},
+ {n:"Welcome to the Jungle",c:"#00a36c",t:"SAE",d:"Start-ups et entreprises qui recrutent des jeunes",u:k=>`https://www.welcometothejungle.com/fr/jobs?query=${encodeURIComponent(k)}`},
+ {n:"JobTeaser",c:"#16233c",t:"SE",d:"Offres réservées aux étudiants, via ton école",u:()=>`https://www.jobteaser.com/fr/job-offers`}
+];
+const PLAT_ST=[
+ {n:"1 élève 1 stage",c:"#000091",o:1,d:"Stage de seconde : la plateforme officielle",u:()=>`https://1eleve1stage.education.gouv.fr/`},
+ {n:"Mon stage de 3e",c:"#000091",o:1,d:"Stage d'observation de 3e : offres près de chez toi",u:()=>`https://www.monstagedetroisieme.fr/`},
+ {n:"Indeed",c:"#2557a7",d:"Entreprises qui proposent des stages découverte",u:(k,t,g)=>`https://fr.indeed.com/jobs?q=${encodeURIComponent('stage découverte '+k)}&l=${encodeURIComponent(g.n)}&radius=30`}
+];
+function offersHTML(){return `<div class="sect-t" id="offres"><h3>${MODE==='st'?'Trouve ton stage':'Trouve ton stage ou ton alternance'}</h3><span>autour de ${esc(GP.n)}</span></div><section class="card pad of" id="of"></section>`}
+function offersInit(names,ALTfirst){
+  const box=document.getElementById('of');if(!box)return;
+  const st={k:kwOf(names[0]||''),t:MODE==='st'?'S':ALTfirst?'A':'S'};
+  const paint=()=>{const plats=MODE==='st'?PLAT_ST:PLAT.filter(p=>p.t.includes(st.t));
+    box.innerHTML=`<p class="ofn">Choisis un métier, le type de contrat, puis ouvre les offres. Elles s'affichent en direct sur chaque site, donc toujours à jour.</p>
+    <div class="seg" id="ofj">${names.map(n=>`<button data-k="${esc(kwOf(n))}" class="${kwOf(n)===st.k?'on':''}">${esc(kwOf(n).replace(/^./,c=>c.toUpperCase()))}</button>`).join('')}</div>
+    <div class="ofrow"><label class="field">${I.search||''}<input id="ofk" type="text" value="${esc(st.k)}" placeholder="Métier ou mot-clé, ex. analyste financier" aria-label="Métier recherché"></label>
+    ${MODE==='st'?'':`<div class="tabs ofc" role="tablist">${Object.entries(OFS).map(([k,v])=>`<button class="tab${k===st.t?' on':''}" role="tab" aria-selected="${k===st.t}" data-t="${k}">${v}</button>`).join('')}</div>`}</div>
+    <div class="plats">${plats.map(p=>`<a class="plat" href="${esc(p.u(st.k,st.t,GP))}" target="_blank" rel="noopener"><span class="lg" style="--c:${p.c}">${esc(p.n[0])}</span><span class="pt"><b>${esc(p.n)}${p.o?' <em>Officiel</em>':''}</b><small>${esc(p.d)}</small></span>${I.right}</a>`).join('')}</div>
+    <p class="ofn" style="margin:12px 2px 0">${st.t==='A'?'Alternance : il faut à la fois une école et une entreprise. Commence à chercher l\'entreprise dès février.':st.t==='S'?'Stage de plus de 2 mois : il doit être payé (au moins 4,35 € de l\'heure). Une convention de stage signée par ton école est obligatoire.':'Pense aussi aux forums emploi et au réseau des anciens de ton école.'} Boussole Métiers n'enregistre aucune de tes recherches.</p>`;
+    box.querySelectorAll('#ofj button').forEach(b=>b.onclick=()=>{st.k=b.dataset.k;paint()});
+    box.querySelectorAll('.ofc .tab').forEach(b=>b.onclick=()=>{st.t=b.dataset.t;paint()});
+    const inp=document.getElementById('ofk');inp.onchange=()=>{st.k=inp.value.trim()||st.k;paint()};inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()};};
+  paint();
+  // bouton « Offres » sur chaque carte métier
+  document.querySelectorAll('.job').forEach(c=>{if(c.querySelector('.offbtn'))return;const h=c.querySelector('h4');if(!h)return;const b=document.createElement('button');b.className='btn offbtn';b.innerHTML=`${MODE==='st'?'Trouver un stage':'Stages et alternances'} ${I.right}`;b.onclick=()=>{st.k=kwOf(h.textContent);paint();document.getElementById('offres').scrollIntoView({behavior:calm.matches?'auto':'smooth'})};c.append(b)});
 }
 
 /* ---------- parcours grandes écoles (commerce, finance, conseil) ---------- */
@@ -496,7 +550,7 @@ function resultGE(){
   const g=geo(zone);GP=g||{n:"Paris",d:"75",la:48.857,lo:2.352};
   const ang=tn.indexOf(1)*72;
   const route=(pts.PREPA||0)>=Math.max(pts.PB||0,pts.UNI||0)?'P':(pts.PB||0)>=(pts.UNI||0)?'E':'U';
-  render(`<section class="rhero"><div><p class="eyebrow">Grandes écoles · ta famille de métiers</p><h2>${esc(GEF[best][0])}</h2><p>${esc(GEF[best][1])}</p></div>
+  render(`<section class="rhero"><div><p class="eyebrow">Programme Grande École · ta famille de métiers</p><h2>${esc(GEF[best][0])}</h2><p>${esc(GEF[best][1])}</p></div>
     <svg class="cmp" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="78" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="2"/>${[0,1,2,3,4,5,6,7].map(k=>`<line x1="85" y1="12" x2="85" y2="${k%2?18:26}" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round" transform="rotate(${k*45} 85 85)"/>`).join('')}<g class="needle" style="--a:${ang}deg"><path d="M85 24 L95 85 L85 146 L75 85Z" fill="#fff"/><path d="M85 85 L95 85 L85 146 L75 85Z" fill="#0b0f1e" opacity=".55"/></g><circle cx="85" cy="85" r="6" fill="#fff"/></svg></section>
   ${g?'':`<p class="note">Ville non reconnue : les écoles sont affichées autour de Paris. Reviens à l'accueil pour indiquer ta ville.</p>`}
   <div class="grid2"><section class="card pad"><h3>Tes familles de métiers</h3><div class="rows">${fams.slice(0,6).map((k,n)=>`<div class="row${n?' dim':''}"><span>${esc(GEF[k][0])}</span><span>${Math.round(fam[k]*100)}</span><div class="t"><i style="width:${Math.round(fam[k]*100)}%"></i></div></div>`).join('')}</div></section>
@@ -516,6 +570,7 @@ function resultGE(){
   <div class="${route==='U'?'hi':''}"><b>Université puis admission parallèle</b>Licence éco-gestion, BUT GEA ou TC, puis entrée en grande école en 1re ou 2e année de master (concours Passerelle, Tremplin, Ambitions+), ou master IAE.</div></div>
   <div class="sect-t"><h3>Où étudier près de ${esc(GP.n)}</h3></div>
   <section class="card pad"><div class="fz" id="gef"></div></section>
+  ${offersHTML()}
   <p class="note">Salaires : ordres de grandeur à Paris, en brut, hors bonus sauf mention, issus d'études de rémunération publiques. Ce ne sont pas des chiffres officiels et ils varient beaucoup selon l'école, l'entreprise et la ville. Formations : open data Parcoursup 2026.</p>
   <div class="actions"><button class="cta" id="share">${I.share} Partager le test</button><button class="btn" id="review">${I.left} Revoir mes réponses</button><button class="btn" id="again">${I.redo} Recommencer</button></div>`,()=>{
     const paintJobs=()=>{const list=GEJ.map(j=>({j,s:scoreGE(j)})).sort((a,b)=>b.s-a.s).slice(0,6);document.getElementById('gej').innerHTML=list.map(({j,s},k)=>{const x=j[4],p=Math.round(40+s*59);return `<article class="card job" style="--k:${k}"><div class="jh"><div><h4>${esc(j[0])}</h4><p class="d">${esc(j[3])}</p></div><div class="ring" style="--p:${p}" title="Correspondance avec ton profil"><span>${p}%</span></div></div>
@@ -531,8 +586,10 @@ function resultGE(){
     document.querySelectorAll('#xs [data-s]').forEach(b=>b.onclick=()=>{XP.step=b.dataset.s;paintXP()});
     document.querySelector('#xs [data-o]').onclick=()=>{XP.sort=XP.sort==='s'?'m':'s';paintXP()};
     const rs=document.getElementById('rs'),rv=document.getElementById('rv');
-    rs.oninput=()=>{GEP.sal=+rs.value;paintJobs();paintXP()};rv.oninput=()=>{GEP.vie=+rv.value;paintJobs();paintXP()};
+    rs.oninput=()=>{GEP.sal=+rs.value;paintJobs();paintXP();offersInit(geTop(),(pts.ALT||0)>=3)};rv.oninput=()=>{GEP.vie=+rv.value;paintJobs();paintXP();offersInit(geTop(),(pts.ALT||0)>=3)};
     paintJobs();paintXP();
+    const geTop=()=>GEJ.map(j=>({j,s:scoreGE(j)})).sort((a,b)=>b.s-a.s).slice(0,6).map(x=>x.j[0]).filter(n=>!/Fondateur/.test(n));
+    offersInit(geTop(),(pts.ALT||0)>=3);
     // formations
     const n=geNear(GP.la,GP.lo),fz=document.getElementById('gef');
     let order=['P','E','U','A'];order=[route,...order.filter(x=>x!==route)];if((pts.ALT||0)>=3)order=['A',...order.filter(x=>x!=='A')];
