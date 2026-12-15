@@ -727,5 +727,8 @@ fetch('config.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).catch(()
   if(c.maintenance&&!preview)return maintenance(c.message);
   if(c.maintenance){const d=document.createElement('div');d.className='banner';d.textContent='Mode maintenance actif : seul cet aperçu voit le site.';document.body.append(d)}
   load();intro();
+  // lien direct vers l'inscription : …/boussole-metiers/#inscription
+  const signup=()=>{if(location.hash==='#inscription'&&BMAuth.enabled()){BMAuth.warm();acctMode='up';acctOpen()}};
+  signup();addEventListener('hashchange',signup);
 });
 }
