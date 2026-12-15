@@ -17,7 +17,7 @@ function installer() {
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   lireComptes_(0, 1); // s'arrête ici avec une erreur claire si l'accès à Firebase ne marche pas
   ScriptApp.newTrigger('verifierInscriptions').timeBased().everyMinutes(5).create();
-  MailApp.sendEmail(MON_EMAIL, 'Boussole Métiers : alertes activées', 'Tu recevras un e-mail ici à chaque nouvelle inscription.');
+  MailApp.sendEmail(MON_EMAIL, 'Kelvoie : alertes activées', 'Tu recevras un e-mail ici à chaque nouvelle inscription.');
 }
 
 function verifierInscriptions() {
@@ -42,7 +42,7 @@ function verifierInscriptions() {
       + (u.emailVerified ? '  |  adresse validée' : '  |  adresse pas encore validée'));
     const n = nouveaux.length;
     MailApp.sendEmail(MON_EMAIL,
-      n > 1 ? n + ' nouvelles inscriptions sur Boussole Métiers' : 'Nouvelle inscription sur Boussole Métiers',
+      n > 1 ? n + ' nouvelles inscriptions sur Kelvoie' : 'Nouvelle inscription sur Kelvoie',
       lignes.join('\n') + '\n\nTotal : ' + total + ' compte(s).'
       + '\n\nCes adresses sont des données personnelles : ne les transmets à personne.');
     // mémorisé après l'envoi : si l'e-mail échoue, on réessaie au prochain passage

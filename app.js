@@ -1,9 +1,9 @@
-// Boussole Métiers : code de la page (accueil, questionnaire, résultats, Erasmus, comptes).
+// Kelvoie : code de la page (accueil, questionnaire, résultats, Erasmus, comptes).
 {
 /* © Antopimento, tous droits réservés (voir LICENSE). Le site ne fonctionne que sur son adresse officielle. */
 const CHEZMOI='https://antopimento.github.io/boussole-metiers/';
 if(!['antopimento.github.io','antopimento-github-io.translate.goog','localhost','127.0.0.1'].includes(location.hostname)||self!==top){
-  document.body.innerHTML=`<main class="wrap"><section class="maint"><div class="card"><h1>Ceci est une copie</h1><p class="lead">Le vrai Boussole Métiers est gratuit et se trouve ici :</p><p><a class="cta" style="text-decoration:none" href="${CHEZMOI}" target="_top">Ouvrir le site officiel</a></p></div></section></main>`;
+  document.body.innerHTML=`<main class="wrap"><section class="maint"><div class="card"><h1>Ceci est une copie</h1><p class="lead">Le vrai Kelvoie est gratuit et se trouve ici :</p><p><a class="cta" style="text-decoration:none" href="${CHEZMOI}" target="_top">Ouvrir le site officiel</a></p></div></section></main>`;
   throw new Error('copie non autorisée');
 }
 /* ---------- icônes ---------- */
@@ -518,7 +518,7 @@ const ENDBTN=`<div class="actions"><button class="cta" id="share">${I.share} Par
 function endInit(what){
   document.getElementById('again').onclick=()=>cityStep(MODE);
   document.getElementById('review').onclick=()=>{i=0;ask()};
-  document.getElementById('share').onclick=async()=>{const url=location.origin+location.pathname,text=`J'ai fait le test Boussole Métiers : ${what}. Gratuit, 10 minutes :`;try{if(navigator.share){await navigator.share({title:'Boussole Métiers',text,url});return}await navigator.clipboard.writeText(text+' '+url);toast('Lien copié, colle-le à tes amis !')}catch(e){}};
+  document.getElementById('share').onclick=async()=>{const url=location.origin+location.pathname,text=`J'ai fait le test Kelvoie : ${what}. Gratuit, 10 minutes :`;try{if(navigator.share){await navigator.share({title:'Kelvoie',text,url});return}await navigator.clipboard.writeText(text+' '+url);toast('Lien copié, colle-le à tes amis !')}catch(e){}};
 }
 /* toute la carte métier est cliquable */
 function cardsInit(box,open){box.querySelectorAll('.job').forEach(c=>c.onclick=()=>open(+c.dataset.j))}
@@ -597,7 +597,7 @@ function offersInit(names,ALTfirst){
     <div class="ofrow"><label class="field">${I.search||''}<input id="ofk" type="text" value="${esc(st.k)}" placeholder="Métier ou mot-clé, ex. analyste financier" aria-label="Métier recherché"></label>
     ${MODE==='st'?'':`<div class="tabs ofc" role="tablist">${Object.entries(OFS).map(([k,v])=>`<button class="tab${k===st.t?' on':''}" role="tab" aria-selected="${k===st.t}" data-t="${k}">${v}</button>`).join('')}</div>`}</div>
     <div class="plats">${plats.map(p=>`<a class="plat" href="${esc(p.u(st.k,st.t,GP))}" target="_blank" rel="noopener"><span class="lg" style="--c:${p.c}">${esc(p.n[0])}</span><span class="pt"><b>${esc(p.n)}${p.o?' <em>Officiel</em>':''}</b><small>${esc(p.d)}</small></span>${I.right}</a>`).join('')}</div>
-    <p class="ofn" style="margin:12px 2px 0">${st.t==='A'?'Alternance : il faut à la fois une école et une entreprise. Commence à chercher l\'entreprise dès février.':st.t==='S'?'Stage de plus de 2 mois : il doit être payé (au moins 4,35 € de l\'heure). Une convention de stage signée par ton école est obligatoire.':'Pense aussi aux forums emploi et au réseau des anciens de ton école.'} Boussole Métiers n'enregistre aucune de tes recherches.</p>`;
+    <p class="ofn" style="margin:12px 2px 0">${st.t==='A'?'Alternance : il faut à la fois une école et une entreprise. Commence à chercher l\'entreprise dès février.':st.t==='S'?'Stage de plus de 2 mois : il doit être payé (au moins 4,35 € de l\'heure). Une convention de stage signée par ton école est obligatoire.':'Pense aussi aux forums emploi et au réseau des anciens de ton école.'} Kelvoie n'enregistre aucune de tes recherches.</p>`;
     box.querySelectorAll('#ofj button').forEach(b=>b.onclick=()=>{st.k=b.dataset.k;paint()});
     box.querySelectorAll('.ofc .tab').forEach(b=>b.onclick=()=>{st.t=b.dataset.t;paint()});
     const inp=document.getElementById('ofk');inp.onchange=()=>{st.k=inp.value.trim()||st.k;paint()};inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()};};
