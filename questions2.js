@@ -11,7 +11,7 @@ QB.push(...[
 {s:"Tes matières",modes:"st pb",q:"Quand un prof te félicite, c'est le plus souvent pour…",o:[
 ["Ta rigueur, ton travail soigné",{A:1,O:1,FIN:1}],["Tes idées originales",{C:2}],["Ta participation à l'oral",{R:2,COM:1}],["L'aide que tu apportes aux autres",{R:1,SOC:1,SAN:1}],["Ton habileté en TP ou en atelier",{M:2,IND:1}]]},
 {s:"Tes matières",modes:"st pb",multi:true,q:"Un sujet d'exposé que tu choisirais avec plaisir",o:[
-["Comment marche une voiture électrique ou une fusée",{IND:2,SCI:1}],["Le cerveau et les émotions",{SAN:1,SCI:1,SOC:1}],["Les réseaux sociaux et l'intelligence artificielle",{NUM:2,MED:1}],["Un procès célèbre",{DRO:3}],["Le changement climatique",{ENV:2,SCI:1}],["Le succès d'une grande marque",{COM:2,FIN:1}],["Un artiste ou un film que tu aimes",{ART:1,MED:2,C:1}],["Un grand sportif",{SPO:2}],["La cuisine d'un pays",{HOT:2}]]},
+["Comment marche une voiture électrique ou une fusée",{IND:2,SCI:1}],["Le cerveau et les émotions",{SAN:1,SCI:1,SOC:1}],["Les réseaux sociaux et l'intelligence artificielle",{NUM:2,MED:1}],["Un procès célèbre",{DRO:3}],["Le changement climatique",{ENV:2,SCI:1}],["Le succès d'une grande marque",{COM:2,FIN:1}],["Un artiste ou un film que tu aimes",{ART:1,MED:2,C:1}],["Un grand sportif",{SPO:2}],["La cuisine d'un pays",{HOT:2}],["Les océans ou les éoliennes en mer",{MER:2,ENV:1}]]},
 {s:"Tes matières",modes:"st pb",q:"Les maths, pour toi, ça sert surtout à…",o:[
 ["Comprendre comment le monde fonctionne",{A:2,SCI:2}],["Gérer l'argent, les budgets",{FIN:2,A:1}],["Mesurer, construire, fabriquer",{M:1,BTP:1,IND:1}],["Pas grand-chose pour l'instant",{R:1,C:1}]]},
 {s:"Tes matières",modes:"st pb",multi:true,q:"Si tu avais 2 heures de cours en plus par semaine, tu choisirais…",o:[
@@ -22,11 +22,11 @@ QB.push(...[
 ["Manipule le matériel",{M:2,SCI:1}],["Note les mesures et fait les calculs",{A:2}],["Explique aux autres",{R:1,SOC:1}],["Se demande toujours pourquoi",{SCI:2,A:1}]]},
 // ---------- Tes loisirs ----------
 {s:"Tes loisirs",multi:true,q:"Une sortie qui te ferait vraiment plaisir",o:[
-["Un match ou une compétition",{SPO:2}],["Un musée, une exposition",{ART:1,MED:1}],["Un salon de l'auto, du jeu vidéo ou de la tech",{NUM:1,IND:1}],["Un concert, un festival",{MED:1,ART:1,HOT:1}],["Une rando, une ferme, un zoo",{ENV:2}],["Un escape game",{A:1,SCI:1}],["La visite d'un chantier ou d'une usine",{BTP:1,IND:1}],["Un bon restaurant",{HOT:2}]]},
+["Un match ou une compétition",{SPO:2}],["Un musée, une exposition",{ART:1,MED:1}],["Un salon de l'auto, du jeu vidéo ou de la tech",{NUM:1,IND:1}],["Un concert, un festival",{MED:1,ART:1,HOT:1}],["Une rando, une ferme, un zoo",{ENV:2}],["Un escape game",{A:1,SCI:1}],["La visite d'un chantier ou d'une usine",{BTP:1,IND:1}],["Un bon restaurant",{HOT:2}],["Une sortie en mer, un aquarium",{MER:2}]]},
 {s:"Tes loisirs",multi:true,q:"Les applis que tu ouvres le plus sur ton téléphone",o:[
 ["Messagerie, réseaux sociaux",{R:1,MED:1}],["Jeux",{NUM:1}],["Montage photo ou vidéo",{MED:2,C:1}],["Sport, course à pied",{SPO:1}],["Bourse, cryptos, budget",{FIN:2}],["Apprendre une langue",{HOT:1}],["Actualités",{DRO:1,MED:1}],["Musique",{ART:1}]]},
 {s:"Tes loisirs",q:"Si tu pouvais suivre un professionnel pendant une journée",o:[
-["Une chirurgienne",{SAN:3}],["Un pilote d'avion",{TRA:3}],["Un chef cuisinier",{HOT:3}],["Une avocate",{DRO:3}],["Un ingénieur sur un chantier géant",{BTP:2,IND:1}],["Une développeuse de jeux vidéo",{NUM:3}],["Un journaliste",{MED:3}],["Une directrice d'entreprise",{COM:1,FIN:1,ADM:1,O:1}],["Un vétérinaire",{ENV:2,SAN:1}],["Une pompière",{SEC:3}]]},
+["Une chirurgienne",{SAN:3}],["Un pilote d'avion",{TRA:3}],["Un chef cuisinier",{HOT:3}],["Une avocate",{DRO:3}],["Un ingénieur sur un chantier géant",{BTP:2,IND:1}],["Une développeuse de jeux vidéo",{NUM:3}],["Un journaliste",{MED:3}],["Une directrice d'entreprise",{COM:1,FIN:1,ADM:1,O:1}],["Un vétérinaire",{ENV:2,SAN:1}],["Une pompière",{SEC:3}],["Un marin-pêcheur ou une ostréicultrice",{MER:3}]]},
 {s:"Tes loisirs",multi:true,q:"Tes séries et films préférés parlent souvent de…",o:[
 ["Hôpital, médecine",{SAN:2}],["Enquêtes policières",{SEC:2,DRO:1}],["Procès, avocats",{DRO:2}],["Science-fiction",{SCI:1,NUM:1}],["Concours de cuisine",{HOT:2}],["Sport",{SPO:2}],["Business, argent",{FIN:1,COM:1}],["Histoires vraies, documentaires",{MED:1,SCI:1}]]},
 {s:"Tes loisirs",q:"Pendant les vacances, pour gagner un peu d'argent, tu choisirais…",o:[
@@ -74,19 +74,19 @@ QB.push(...[
 {s:"Ton futur travail",q:"Plus tard, avoir des responsabilités (diriger, décider), ça te tente ?",h:"Ces postes sont ouverts à tout le monde, quel que soit le métier de tes parents.",o:[
 ["Oui, un poste important",{O:2,L:.5}],["Oui, une petite équipe",{O:1}],["Non, je veux être expert de mon métier",{A:1}],["Je ne sais pas encore",{}]]},
 {s:"Ton futur travail",q:"Si l'argent n'existait pas, tu passerais tes journées à…",o:[
-["Soigner",{SAN:3}],["Créer",{ART:2,MED:1,C:1}],["Construire",{BTP:2,IND:1}],["Enseigner, aider",{SOC:3}],["Être dans la nature",{ENV:3}],["Chercher, découvrir",{SCI:3}],["Faire du sport",{SPO:3}],["Voyager, accueillir des gens",{HOT:2,TRA:1}],["Défendre des causes",{DRO:2,SOC:1}]]},
+["Soigner",{SAN:3}],["Créer",{ART:2,MED:1,C:1}],["Construire",{BTP:2,IND:1}],["Enseigner, aider",{SOC:3}],["Être dans la nature",{ENV:3}],["Chercher, découvrir",{SCI:3}],["Faire du sport",{SPO:3}],["Voyager, accueillir des gens",{HOT:2,TRA:1}],["Défendre des causes",{DRO:2,SOC:1}],["Vivre au bord de la mer, naviguer",{MER:3}]]},
 {s:"Ton futur travail",q:"Un métier qui t'intrigue, même si tu ne le connais pas bien",o:[
-["Data scientist",{NUM:2,A:1}],["Ingénieur en énergies renouvelables",{ENV:1,IND:1,SCI:1}],["Avocat d'affaires",{DRO:2,FIN:1}],["Designer",{ART:2,C:1}],["Kinésithérapeute",{SAN:2}],["Trader",{FIN:3}],["Architecte",{BTP:2,C:1}],["Commissaire de police",{SEC:2,DRO:1}],["Pilote de ligne",{TRA:3}],["Aucun en particulier",{}]]},
+["Data scientist",{NUM:2,A:1}],["Ingénieur en énergies renouvelables",{ENV:1,IND:1,SCI:1}],["Avocat d'affaires",{DRO:2,FIN:1}],["Designer",{ART:2,C:1}],["Kinésithérapeute",{SAN:2}],["Trader",{FIN:3}],["Architecte",{BTP:2,C:1}],["Commissaire de police",{SEC:2,DRO:1}],["Pilote de ligne",{TRA:3}],["Technicien d'éoliennes en mer",{MER:3}],["Aucun en particulier",{}]]},
 {s:"Ton futur travail",q:"Que les gens soient impressionnés par ton métier…",o:[
 ["C'est important pour moi",{L:.5,FIN:1,DRO:1,SAN:1}],["Un peu",{}],["Pas du tout",{SOC:1}]]},
 {s:"Ton futur travail",multi:true,q:"Les problèmes du monde que tu aimerais aider à résoudre",o:[
-["Les maladies",{SAN:2,SCI:1}],["Le climat",{ENV:2,SCI:1}],["La pauvreté, les inégalités",{SOC:2}],["L'insécurité",{SEC:2,DRO:1}],["Les cyberattaques, les fausses infos",{NUM:2,MED:1}],["Le logement",{BTP:2}],["La solitude des personnes âgées",{SAN:1,SOC:1}],["Le chômage",{ADM:1,COM:1}]]},
+["Les maladies",{SAN:2,SCI:1}],["Le climat",{ENV:2,SCI:1}],["La pauvreté, les inégalités",{SOC:2}],["L'insécurité",{SEC:2,DRO:1}],["Les cyberattaques, les fausses infos",{NUM:2,MED:1}],["Le logement",{BTP:2}],["La solitude des personnes âgées",{SAN:1,SOC:1}],["Le chômage",{ADM:1,COM:1}],["La pollution des océans",{MER:2,ENV:1}]]},
 {s:"Ton futur travail",q:"Ton futur métier doit avant tout…",o:[
 ["Te passionner",{C:1}],["Bien payer",{FIN:1,COM:1}],["Être stable",{ADM:2}],["Être utile",{SOC:1,SAN:1}]]},
 {s:"Ton futur travail",q:"Travailler la nuit ou le week-end…",o:[
 ["Aucun problème",{SAN:1,SEC:1,HOT:1,TRA:1}],["De temps en temps",{}],["Jamais",{ADM:1}]]},
 {s:"Ton futur travail",multi:true,q:"Les outils que tu aimerais utiliser au travail",o:[
-["Un stéthoscope",{SAN:2}],["Un ordinateur pour coder",{NUM:2}],["Des outils, des machines",{IND:2,M:1}],["Une caméra, un micro",{MED:2}],["Des couteaux de cuisine",{HOT:2}],["Des engins de chantier",{BTP:2}],["Un microscope",{SCI:2}],["Des dossiers, des textes de loi",{DRO:2}],["Un ballon, un chrono",{SPO:2}],["Un tableur",{FIN:2}]]},
+["Un stéthoscope",{SAN:2}],["Un ordinateur pour coder",{NUM:2}],["Des outils, des machines",{IND:2,M:1}],["Une caméra, un micro",{MED:2}],["Des couteaux de cuisine",{HOT:2}],["Des engins de chantier",{BTP:2}],["Un microscope",{SCI:2}],["Des dossiers, des textes de loi",{DRO:2}],["Un ballon, un chrono",{SPO:2}],["Un tableur",{FIN:2}],["Une barre de bateau, des filets, une combinaison de plongée",{MER:2}]]},
 {s:"Ton futur travail",q:"Créer ta propre entreprise un jour…",o:[
 ["Oui, sûrement",{COM:2,O:1}],["Peut-être",{COM:1}],["Non",{ADM:1}]]},
 {s:"Ton futur travail",q:"Dans ton travail, tu préfères voir…",o:[
@@ -100,7 +100,7 @@ QB.push(...[
 {s:"Ton futur travail",q:"Parler devant 100 personnes…",o:[
 ["J'adore",{R:2,MED:1,COM:1}],["J'y arrive",{R:1}],["Mon pire cauchemar",{A:1}]]},
 {s:"Ton futur travail",q:"Ton métier idéal se passe…",o:[
-["En ville",{COM:1,MED:1}],["À la campagne",{ENV:2}],["À la mer ou à la montagne",{SPO:1,ENV:1,SEC:1}],["Peu importe",{}]]},
+["En ville",{COM:1,MED:1}],["À la campagne",{ENV:2}],["À la montagne",{SPO:1,ENV:1,SEC:1}],["Au bord de la mer ou en mer",{MER:3}],["Peu importe",{}]]},
 {s:"Ton futur travail",q:"Être appelé en urgence pour aider quelqu'un…",o:[
 ["Ça me motive",{SEC:2,SAN:2}],["Si c'est rare",{}],["Ce n'est pas pour moi",{ADM:1}]]},
 // ---------- Tes études (stage, après le bac) ----------

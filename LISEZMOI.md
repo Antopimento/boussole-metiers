@@ -24,8 +24,8 @@ Tu peux aussi changer le texte affiché aux visiteurs dans `"message"`.
 | `config.json` | Mode maintenance et son message |
 | `questions.js` | Les 50+ questions (parties, choix multiples, parcours concernés) et les secteurs |
 | `questions2.js` | Deuxième série de questions. À chaque test, le site mélange les deux séries (voir `FIXES` dans index.html pour les questions toujours posées) |
-| `metiers.js` | 168 métiers (stage et après bac) |
-| `metiers_master.js` | 70 métiers niveau master |
+| `metiers.js` | 200 métiers (stage et après bac) |
+| `metiers_master.js` | 80 métiers niveau master. Après un ajout de métier : `node outils/relier_metiers.js` (stage, master) et `outils/build_parcoursup.js` (après le bac) pour le relier aux formations |
 | `ecoles.js` | Classements des écoles de commerce (SIGEM, Financial Times) et leurs campus : à mettre à jour chaque année |
 | `grandes_ecoles.js` | Parcours « Grandes écoles » : 29 métiers de commerce/finance/conseil avec leurs salaires, et ses 33 questions |
 | `index.html` | L'apparence et la logique de la page |

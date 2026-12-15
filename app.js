@@ -109,7 +109,7 @@ function cityBox(z,sg,onChange,onEnter){
 }
 function intro(){
   screen='intro';const going=started(),done=finished();pickM=pickM||MODE;
-  const njobs=k=>J.filter(j=>j[1]===k).length+JM.filter(j=>j[1]===k).length;
+  const njobs=k=>new Set([...J,...JM].filter(j=>j[1]===k).map(j=>j[0])).size;
   render(`<section class="stage hx"><div class="stage-bg">${DIAL}</div>
     <h1>Trouve le métier<br><span class="grad">qui te ressemble.</span></h1>
     <p class="lead">Réponds à quelques questions. La boussole te montre tes métiers et les écoles près de chez toi.</p>
