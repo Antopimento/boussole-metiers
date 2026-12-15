@@ -1,5 +1,11 @@
 // Boussole Métiers : code de la page (accueil, questionnaire, résultats, Erasmus, comptes).
 {
+/* © Antopimento, tous droits réservés (voir LICENSE). Le site ne fonctionne que sur son adresse officielle. */
+const CHEZMOI='https://antopimento.github.io/boussole-metiers/';
+if(!['antopimento.github.io','antopimento-github-io.translate.goog','localhost','127.0.0.1'].includes(location.hostname)||self!==top){
+  document.body.innerHTML=`<main class="wrap"><section class="maint"><div class="card"><h1>Ceci est une copie</h1><p class="lead">Le vrai Boussole Métiers est gratuit et se trouve ici :</p><p><a class="cta" style="text-decoration:none" href="${CHEZMOI}" target="_top">Ouvrir le site officiel</a></p></div></section></main>`;
+  throw new Error('copie non autorisée');
+}
 /* ---------- icônes ---------- */
 const ic=(d,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const I={
@@ -295,20 +301,44 @@ let FAV=[];try{FAV=JSON.parse(localStorage.getItem('bm-fav')||'[]');if(!Array.is
 if(ERS.fav&&ERS.fav.length){for(const k of ERS.fav)if(!FAV.includes('er:'+k))FAV.push('er:'+k);ERS.fav=[];erSave();try{localStorage.setItem('bm-fav',JSON.stringify(FAV))}catch(e){}}
 const isFav=k=>FAV.includes(k);
 function favBadge(){const b=document.getElementById('acct');if(b)b.querySelector('em').textContent=FAV.length||''}
-function favSave(){try{localStorage.setItem('bm-fav',JSON.stringify(FAV))}catch(e){}favBadge();if(window.BMAuth&&BMAuth.user())BMAuth.save(FAV).catch(e=>toast(BMAuth.msg(e)))}
-function toggleFav(k){const i=FAV.indexOf(k);if(i<0){FAV.unshift(k);toast(BMAuth.user()?'Ajoutée à tes favoris ♥':'Ajoutée à tes favoris ♥ · crée un compte pour les garder partout')}else{FAV.splice(i,1);toast('Retirée de tes favoris')}favSave();return i<0}
+/* résultats enregistrés : {d:date, m:parcours, z:ville, q:numéros des questions, a:réponses, t:titre} */
+let RES=[],CURT='',PEND=null,LOADED='';
+const okRes=r=>r&&typeof r==='object'&&Number.isFinite(r.d)&&typeof r.t==='string'&&r.t.length<120&&MODES[r.m]&&r.m!=='er'&&Array.isArray(r.q)&&Array.isArray(r.a)&&r.q.length===r.a.length&&r.q.length<120;
+try{const r=JSON.parse(localStorage.getItem('bm-res')||'[]');if(Array.isArray(r))RES=r.filter(okRes).slice(0,10)}catch(e){}
+/* on n'écrit en ligne qu'après avoir lu le compte, pour ne jamais écraser ce qui y est déjà */
+function sync(){if(BMAuth.user()&&BMAuth.verified()&&LOADED===BMAuth.user().uid)BMAuth.save(FAV,RES).catch(e=>toast(BMAuth.msg(e)))}
+function resStore(){try{localStorage.setItem('bm-res',JSON.stringify(RES))}catch(e){}}
+function favStore(){try{localStorage.setItem('bm-fav',JSON.stringify(FAV))}catch(e){}favBadge()}
+function favSave(){favStore();sync()}
+const resNow=()=>({d:Date.now(),m:MODE,z:zone,q:Q.map(q=>QB.indexOf(q)),a:ans,t:CURT});
+const resSame=r=>r.m===MODE&&r.z===zone&&JSON.stringify(r.a)===JSON.stringify(ans)&&r.q.every((k,n)=>QB[k]===Q[n]);
+const later=()=>BMAuth.user()&&!BMAuth.verified()?' · valide ton e-mail pour le retrouver partout':'';
+function addRes(r){if(!RES.some(x=>x.m===r.m&&x.z===r.z&&JSON.stringify(x.a)===JSON.stringify(r.a)))RES=[r,...RES].slice(0,10);resStore();sync();toast('Résultat enregistré ✓'+later())}
+/* sans compte, on garde l'action en attente et on ouvre l'inscription */
+function needAcct(p){PEND=p;BMAuth.warm();acctMode='up';acctOpen()}
+function runPend(){const p=PEND;PEND=null;if(!p)return;if(p.fav){if(!isFav(p.fav))FAV.unshift(p.fav);favSave();markFav(p.fav,true);toast('Ajoutée à tes favoris ♥'+later())}else{addRes(p.res);paintKeep()}}
+const keepHTML=()=>!BMAuth.enabled()?'':RES.some(resSame)&&BMAuth.known()?`<div><b>Résultat enregistré ✓</b><small>Tu le retrouves dans ton espace.</small></div><button class="btn" data-keep="open">Mon espace</button>`:`<div><b>Garde ton résultat</b><small>${BMAuth.known()?'Enregistre-le dans ton espace.':'Crée ton compte gratuit pour le retrouver partout, avec tes écoles favorites.'}</small></div><button class="btn go" data-keep="save">Enregistrer</button>`;
+function paintKeep(){const k=document.getElementById('keep');if(k)k.innerHTML=keepHTML()}
+function openRes(r){const qs=r.q.map(k=>QB[k]);if(!qs.length||qs.some((q,n)=>!q||(r.a[n]!==null&&(!Array.isArray(r.a[n])||r.a[n].some(x=>!q.o[x]))))){toast('Les questions ont changé depuis : refais le test');return}
+  if(started()&&!finished()&&!confirm('Tu as un test en cours. Le remplacer par ce résultat ?'))return;
+  MODE=r.m;Q=qs;ans=r.a;zone=typeof r.z==='string'?r.z:'';i=Q.length-1;save();dlg.close();dataFor(MODE);result()}
+function markFav(k,on){document.querySelectorAll(`[data-fav="${CSS.escape(k)}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'♥':'♡'})}
+function toggleFav(k){const i=FAV.indexOf(k);if(i<0){FAV.unshift(k);toast('Ajoutée à tes favoris ♥'+later())}else{FAV.splice(i,1);toast('Retirée de tes favoris')}favSave();return i<0}
 const heart=(k,cls='fv')=>`<button class="${cls}${isFav(k)?' on':''}" data-fav="${esc(k)}" aria-pressed="${isFav(k)}" aria-label="${isFav(k)?'Retirer des':'Ajouter aux'} favoris">${isFav(k)?'♥':'♡'}</button>`;
 /* un clic sur un cœur ou sur un nom d'école, n'importe où dans la page */
 document.addEventListener('click',e=>{
-  const f=e.target.closest('[data-fav]');if(f){e.preventDefault();e.stopPropagation();const on=toggleFav(f.dataset.fav);
-    document.querySelectorAll(`[data-fav="${CSS.escape(f.dataset.fav)}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'♥':'♡'});
+  const f=e.target.closest('[data-fav]');if(f){e.preventDefault();e.stopPropagation();const fk=f.dataset.fav;
+    if(BMAuth.enabled()&&!BMAuth.known()&&!isFav(fk)){needAcct({fav:fk});return}
+    markFav(fk,toggleFav(fk));
     if(dlg.open&&dlg.dataset.v==='acct')acctOpen();if(screen==='er'&&ER&&document.querySelector('.ermap')){const t=document.querySelector('.ertabs button[data-t=f] small'),n=FAV.filter(x=>x.startsWith('er:')).length;if(erTab==='f'||!t||!n)erResult(1);else t.textContent=n}return}
+  const kp=e.target.closest('[data-keep]');if(kp){if(kp.dataset.keep==='open'){BMAuth.warm();acctOpen()}else if(BMAuth.known()){addRes(resNow());paintKeep()}else needAcct({res:resNow()});return}
+  if(e.target.closest('[data-priv]')){privacy();return}
   const o=e.target.closest('[data-fiche]');if(o){e.preventDefault();fiche(o.dataset.fiche)}
 },true);
 
 /* fenêtre (feuille sur mobile) */
 const dlg=document.createElement('dialog');dlg.className='sheet';document.body.append(dlg);
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});dlg.addEventListener('close',()=>{if(!dlg.open)PEND=null});
 function sheet(v,html,bind){dlg.dataset.v=v;dlg.innerHTML=`<button class="sheet-x" aria-label="Fermer">×</button>${html}`;dlg.querySelector('.sheet-x').onclick=()=>dlg.close();if(!dlg.open)dlg.showModal();dlg.scrollTop=0;bind&&bind(dlg)}
 
 /* fiches écoles */
@@ -344,26 +374,35 @@ function fiche(k){
 
 /* compte */
 let acctMode='in';
+function privacy(){const from=dlg.open&&dlg.dataset.v==='acct';sheet('priv',`<p class="eyebrow">Confidentialité</p><h2>Tes données, en clair</h2>
+  <h3 class="fh3">Sans compte</h3><p class="fs">Tes réponses restent sur ton appareil. Rien ne nous est envoyé.</p>
+  <h3 class="fh3">Avec un compte</h3><p class="fs">Nous enregistrons ton adresse e-mail, tes écoles favorites et les résultats que tu choisis de garder (avec tes réponses au test). Ça sert uniquement à faire marcher ton compte.</p>
+  <h3 class="fh3">Qui peut les voir</h3><p class="fs">Toi et le créateur du site, qui est prévenu par e-mail de chaque inscription et reçoit ton adresse. Elle n'est ni vendue, ni publiée, ni utilisée pour de la publicité. Personne ne peut lire ton mot de passe, pas même le créateur du site.</p>
+  <h3 class="fh3">Où et combien de temps</h3><p class="fs">Chez Google Firebase, dont certains serveurs sont hors d'Europe, tant que ton compte existe. Le message d'alerte reste dans la boîte mail du créateur du site.</p>
+  <h3 class="fh3">Tes droits</h3><p class="fs">Tu peux tout voir et supprimer ton compte à tout moment dans « Mon espace ». Pour une autre demande, par exemple effacer le message d'alerte, contacte <a href="https://github.com/Antopimento" target="_blank" rel="noopener">le créateur du site</a>. Tu peux aussi t'adresser à la <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>. Si tu as moins de 15 ans, il faut l'accord d'un parent.</p>${from?`<div class="fl2"><button class="btn" id="pback">${I.left} Retour</button></div>`:''}`,d=>{const b=d.querySelector('#pback');if(b)b.onclick=acctOpen})}
 function acctOpen(){
   if(!ER&&FAV.some(k=>k.startsWith('er:')))loadER().then(()=>{if(ER&&dlg.open&&dlg.dataset.v==='acct')acctOpen()});
   const u=BMAuth.user(),on=BMAuth.enabled();
   const favs=FAV.map(k=>[k,favLabel(k)]).filter(x=>x[1]);
   const list=favs.length?`<ul class="favl">${favs.map(([k,l])=>`<li><button class="favi" data-fiche="${esc(k)}"><em>${l.t}</em><b>${esc(l.n)}</b><small>${esc(l.d)}</small></button>${heart(k)}</li>`).join('')}</ul>`:`<p class="empty">Aucune école pour l'instant. Touche le ♡ sur une école (onglet Erasmus ou Programme Grande École) pour la garder ici.</p>`;
-  const form=!on?`<div class="note" style="margin-top:0">Les comptes arrivent bientôt. En attendant, tes favoris sont gardés sur cet appareil.</div>`:u?`<div class="who"><span class="av">${esc((u.email||'?')[0].toUpperCase())}</span><div><b>${esc(u.email||'')}</b><small>${u.emailVerified?'Adresse vérifiée · favoris synchronisés':'Adresse pas encore vérifiée'}</small></div></div>
-    ${u.emailVerified?'':`<div class="note">Clique sur le lien reçu par e-mail (regarde aussi les spams). C'est obligatoire pour enregistrer tes favoris en ligne : ça empêche les faux comptes.<div class="fl2"><button class="cta" id="aok">J'ai validé mon adresse</button><button class="btn" id="arsd">Renvoyer l'e-mail</button></div></div>`}
+  const form=!on?`<div class="note" style="margin-top:0">Les comptes arrivent bientôt. En attendant, tes favoris sont gardés sur cet appareil.</div>`:u?`<div class="who"><span class="av">${esc((u.email||'?')[0].toUpperCase())}</span><div><b>${esc(u.email||'')}</b><small>${u.emailVerified?'Adresse vérifiée · tout est synchronisé':'Adresse pas encore vérifiée'}</small></div></div>
+    ${u.emailVerified?'':`<div class="note">Clique sur le lien reçu par e-mail (regarde aussi les spams). C'est obligatoire pour retrouver tes favoris et tes résultats partout : ça empêche les faux comptes.<div class="fl2"><button class="cta" id="aok">J'ai validé mon adresse</button><button class="btn" id="arsd">Renvoyer l'e-mail</button></div></div>`}
     <div class="fl2"><button class="btn" id="aout">Se déconnecter</button><button class="btn danger" id="adel">Supprimer mon compte</button></div>`
     :`<div class="seg aseg"><button data-m="in" class="${acctMode==='in'?'on':''}">Se connecter</button><button data-m="up" class="${acctMode==='up'?'on':''}">Créer un compte</button></div>
     <form id="aform" class="aform" novalidate>
       <label>E-mail<input name="em" type="email" autocomplete="email" required></label>
       <label>Mot de passe<span class="pw"><input name="pw" type="password" autocomplete="${acctMode==='up'?'new-password':'current-password'}" minlength="${acctMode==='up'?10:1}" maxlength="128" required><button type="button" class="eye" aria-label="Afficher le mot de passe">👁</button></span></label>
-      ${acctMode==='up'?`<label>Confirme le mot de passe<input name="pw2" type="password" autocomplete="new-password" required></label><label class="chk"><input name="ok" type="checkbox" required> J'accepte que mon e-mail et mes écoles favorites soient enregistrés pour faire marcher mon compte (rien d'autre, jamais revendu). Si j'ai moins de 15 ans, un parent est d'accord.</label>`:''}
+      ${acctMode==='up'?`<label>Confirme le mot de passe<input name="pw2" type="password" autocomplete="new-password" required></label><label class="chk"><input name="ok" type="checkbox" required> <span>J'accepte que mon e-mail, mes favoris et mes résultats soient enregistrés pour mon compte. Le créateur du site voit mon adresse ; elle n'est jamais revendue. Si j'ai moins de 15 ans, un parent est d'accord.</span></label><button type="button" class="lnk" data-priv>Confidentialité</button>`:''}
       <p class="err" id="aerr" role="alert"></p>
       <button class="cta" type="submit">${acctMode==='up'?'Créer mon compte':'Me connecter'}</button>
       ${acctMode==='in'?'<button type="button" class="lnk" id="aforgot">Mot de passe oublié ?</button>':''}
     </form>`;
-  sheet('acct',`<p class="eyebrow">Mon espace</p><h2>${u?'Tes écoles favorites':'Garde tes écoles partout'}</h2><p class="fs">${u?'Retrouve-les sur ton téléphone comme sur ton ordinateur.':'Un compte gratuit pour retrouver tes favoris sur tous tes appareils. Ton mot de passe est géré par Google Firebase : nous ne le voyons jamais.'}</p>
-    ${form}<h3 class="fh3">Mes favoris <small>${favs.length}</small></h3>${list}`,d=>{
+  sheet('acct',`<p class="eyebrow">Mon espace</p><h2>${u?'Tes écoles et tes résultats':PEND&&PEND.res?'Enregistre ton résultat':PEND?'Garde cette école en favori':'Garde tout au même endroit'}</h2><p class="fs">${u?'Retrouve-les sur ton téléphone comme sur ton ordinateur.':'Un compte gratuit pour retrouver tes résultats et tes écoles sur tous tes appareils. Ton mot de passe est géré par Google Firebase : nous ne le voyons jamais.'}</p>
+    ${form}${RES.length?`<h3 class="fh3">Mes résultats <small>${RES.length}</small></h3><ul class="favl">${RES.map((r,n)=>`<li><button class="favi" data-res="${n}"><em>${esc(TILES[r.m][0])}</em><b>${esc(r.t)}</b><small>${new Date(r.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}${r.z?' · '+esc(r.z):''}</small></button><button class="fv" data-resdel="${n}" aria-label="Supprimer ce résultat">×</button></li>`).join('')}</ul>`:''}
+    <h3 class="fh3">Mes favoris <small>${favs.length}</small></h3>${list}`,d=>{
     d.querySelectorAll('.aseg button').forEach(b=>b.onclick=()=>{acctMode=b.dataset.m;acctOpen()});
+    d.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>openRes(RES[+b.dataset.res]));
+    d.querySelectorAll('[data-resdel]').forEach(b=>b.onclick=()=>{RES.splice(+b.dataset.resdel,1);resStore();sync();paintKeep();acctOpen()});
     const f=d.querySelector('#aform'),err=d.querySelector('#aerr');
     if(f){d.querySelector('.eye').onclick=()=>{const i=f.pw;i.type=i.type==='password'?'text':'password'};
       f.onsubmit=async e=>{e.preventDefault();err.textContent='';const em=f.em.value.trim(),pw=f.pw.value;
@@ -373,17 +412,28 @@ function acctOpen(){
         try{if(acctMode==='up'){await BMAuth.signUp(em,pw);toast('Compte créé ✓ Valide ton adresse avec le lien reçu par e-mail')}else{await BMAuth.signIn(em,pw);toast('Connecté ✓')}}
         catch(x){err.textContent=BMAuth.msg(x);btn.disabled=false;btn.textContent=acctMode==='up'?'Créer mon compte':'Me connecter'}};
       const fg=d.querySelector('#aforgot');if(fg)fg.onclick=async()=>{const em=f.em.value.trim();if(!em){err.textContent='Écris d\'abord ton e-mail ci-dessus.';return}try{await BMAuth.reset(em);err.textContent='';toast('E-mail de réinitialisation envoyé (regarde aussi les spams)')}catch(x){err.textContent=BMAuth.msg(x)}}}
-    const ok=d.querySelector('#aok');if(ok)ok.onclick=async()=>{try{const v=await BMAuth.refresh();toast(v?'Adresse vérifiée ✓ Favoris synchronisés':'Pas encore validée : clique sur le lien de l\'e-mail')}catch(x){toast(BMAuth.msg(x))}};
+    const ok=d.querySelector('#aok');if(ok)ok.onclick=async()=>{try{const v=await BMAuth.refresh();toast(v?'Adresse vérifiée ✓ Tout est synchronisé':'Pas encore validée : clique sur le lien de l\'e-mail')}catch(x){toast(BMAuth.msg(x))}};
     const rs=d.querySelector('#arsd');if(rs)rs.onclick=async()=>{try{await BMAuth.resend();toast('E-mail renvoyé')}catch(x){toast(BMAuth.msg(x))}};
-    const out=d.querySelector('#aout');if(out)out.onclick=async()=>{await BMAuth.signOut();FAV=[];favSave();toast('Déconnecté');acctOpen()};
+    const out=d.querySelector('#aout');if(out)out.onclick=async()=>{await BMAuth.signOut();FAV=[];RES=[];resStore();favSave();paintKeep();toast('Déconnecté');acctOpen()};
     const del=d.querySelector('#adel');if(del)del.onclick=()=>{sheet('acct',`<p class="eyebrow">Supprimer mon compte</p><h2>Tu es sûr ?</h2><p class="fs">Ton compte et tes favoris en ligne seront effacés définitivement. Cette action est irréversible.</p>
       <form id="dform" class="aform"><label>Ton mot de passe, pour confirmer<input name="pw" type="password" autocomplete="current-password" required></label><p class="err" id="derr" role="alert"></p><div class="fl2"><button type="button" class="btn" id="dno">Annuler</button><button class="btn danger" type="submit">Supprimer définitivement</button></div></form>`,d2=>{
-        d2.querySelector('#dno').onclick=acctOpen;const df=d2.querySelector('#dform');df.onsubmit=async e=>{e.preventDefault();try{await BMAuth.remove(df.pw.value);FAV=[];favSave();toast('Compte supprimé');acctOpen()}catch(x){d2.querySelector('#derr').textContent=BMAuth.msg(x)}}})};
+        d2.querySelector('#dno').onclick=acctOpen;const df=d2.querySelector('#dform');df.onsubmit=async e=>{e.preventDefault();try{await BMAuth.remove(df.pw.value);FAV=[];RES=[];resStore();favSave();paintKeep();toast('Compte supprimé');acctOpen()}catch(x){d2.querySelector('#derr').textContent=BMAuth.msg(x)}}})};
   });
 }
 document.getElementById('acct').onclick=()=>{BMAuth.warm();acctOpen()};
-BMAuth.onChange(async u=>{if(u&&u.emailVerified){try{const r=await BMAuth.load();const m=[...new Set([...FAV,...r])].filter(k=>typeof k==='string'&&/^(er|ge):.{1,300}$/.test(k)).slice(0,400);const changed=m.length!==r.length;FAV=m;try{localStorage.setItem('bm-fav',JSON.stringify(FAV))}catch(e){}favBadge();if(changed)BMAuth.save(FAV).catch(()=>{})}catch(e){toast(BMAuth.msg(e))}}
-  document.getElementById('acct').classList.toggle('in',!!u);if(dlg.open&&dlg.dataset.v==='acct')acctOpen()});
+BMAuth.onChange(async u=>{
+  const ui=()=>{paintKeep();if(dlg.open&&dlg.dataset.v==='acct')acctOpen()};
+  document.getElementById('acct').classList.toggle('in',!!u);
+  if(!u)LOADED='';
+  if(!u||!u.emailVerified){if(u)runPend();ui();return}
+  const p=PEND;PEND=null;ui();
+  try{const r=await BMAuth.load(),far=r.res.filter(okRes);if(BMAuth.user()!==u)return;LOADED=u.uid;
+    FAV=[...new Set([...FAV,...r.fav])].filter(k=>typeof k==='string'&&/^(er|ge):.{1,300}$/.test(k)).slice(0,400);
+    const ds=new Set(RES.map(x=>x.d));RES=[...RES,...far.filter(x=>!ds.has(x.d))].sort((a,b)=>b.d-a.d).slice(0,10);
+    favStore();resStore();FAV.forEach(k=>markFav(k,true));
+    if(!p&&(FAV.length!==r.fav.length||RES.length!==far.length||RES.some((x,n)=>x.d!==far[n].d)))sync();
+  }catch(e){toast(BMAuth.msg(e))}
+  if(p){PEND=p;runPend()}ui()});
 BMAuth.start();favBadge();
 
 /* ---------- questions ---------- */
@@ -446,9 +496,9 @@ let JOBS=[],GP=null,ALTP=0,PREPAP=0,goPane=()=>{},offerFor=()=>{};
 const pct=s=>Math.round(40+s*59);
 const ring=s=>`<div class="ring" style="--p:${pct(s)}" title="Correspondance avec ton profil"><span>${pct(s)}%</span></div>`;
 /* bandeau du haut : boussole, secteur, trois chiffres */
-function resHero(eyebrow,title,desc,ang,stats){return `<section class="stage rhero"><div class="stage-bg">${DIAL}</div><div class="rh"><div><p class="eyebrow">${eyebrow}</p><h2>${esc(title)}</h2><p>${esc(desc)}</p></div>
+function resHero(eyebrow,title,desc,ang,stats){CURT=title;return `<section class="stage rhero"><div class="stage-bg">${DIAL}</div><div class="rh"><div><p class="eyebrow">${eyebrow}</p><h2>${esc(title)}</h2><p>${esc(desc)}</p></div>
     <svg class="cmp" viewBox="0 0 170 170" aria-hidden="true"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a2f"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient></defs><circle cx="85" cy="85" r="78"/>${[0,1,2,3,4,5,6,7].map(k=>`<line x1="85" y1="12" x2="85" y2="${k%2?18:26}" transform="rotate(${k*45} 85 85)"/>`).join('')}<g class="needle" style="--a:${ang}deg"><path d="M85 22 L97 85 L73 85Z" fill="url(#ng)"/><path d="M85 148 L97 85 L73 85Z" fill="#fff" opacity=".85"/></g><circle cx="85" cy="85" r="6" class="c"/></svg></div>
-    <div class="erstats">${stats.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></section>`}
+    <div class="erstats">${stats.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></section>${BMAuth.enabled()?`<section class="card keep" id="keep">${keepHTML()}</section>`:''}`}
 /* onglets en bas de l'écran, comme dans une application */
 const PANES={jobs:['Métiers',I.bag],sal:['Salaires',I.chart],eco:['Écoles',I.cap],of:['Stages',I.search],moi:['Profil','<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>']};
 const pane=(k,html)=>`<section class="pane" id="p-${k}" data-p="${k}" role="tabpanel" aria-labelledby="t-${k}"${k==='jobs'?'':' hidden'}>${html}</section>`;

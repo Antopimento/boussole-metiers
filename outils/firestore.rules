@@ -1,7 +1,7 @@
 rules_version = '2';
 // Règles de sécurité Firestore — à coller dans la console Firebase : Firestore Database > Règles > Publier.
 // Principe : tout est interdit, sauf qu'un utilisateur connecté, dont l'e-mail est vérifié,
-// peut lire, écrire et supprimer SON document de favoris, et rien d'autre.
+// peut lire, écrire et supprimer SON document (favoris et résultats), et rien d'autre.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -11,19 +11,20 @@ service cloud.firestore {
     function verified() {
       return request.auth.token.email_verified == true;
     }
-    // Un document de favoris valide : exactement deux champs, un texte de 40 000 caractères au plus
-    // (les écoles séparées par des retours à la ligne), et une date fixée par le serveur (impossible à falsifier).
-    function validFavs() {
+    // Un document valide : exactement trois champs, deux textes de taille limitée (favoris et résultats),
+    // et une date fixée par le serveur (impossible à falsifier).
+    function validDoc() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['fav', 't']) && d.keys().hasAll(['fav', 't'])
+      return d.keys().hasOnly(['fav', 'res', 't']) && d.keys().hasAll(['fav', 'res', 't'])
         && d.fav is string && d.fav.size() <= 40000
+        && d.res is string && d.res.size() <= 30000
         && d.t == request.time;
     }
 
     match /users/{uid} {
       allow get: if owner(uid);
       allow list: if false;
-      allow create, update: if owner(uid) && verified() && validFavs();
+      allow create, update: if owner(uid) && verified() && validDoc();
       allow delete: if owner(uid);
     }
 

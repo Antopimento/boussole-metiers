@@ -1,7 +1,7 @@
 // COMPTES ET FAVORIS SYNCHRONISÉS — Firebase (Google), offre gratuite « Spark », sans carte bancaire.
 // Sécurité :
 //  - les mots de passe ne passent jamais par ce site : Firebase Authentication les stocke chiffrés (hachage scrypt) ;
-//  - seuls l'e-mail et la liste des écoles favorites sont enregistrés (document users/<id>) ;
+//  - seuls l'e-mail, les écoles favorites et les résultats de test sont enregistrés (document users/<id>) ;
 //  - la base n'accepte d'écritures que d'un compte à l'e-mail vérifié, sur son propre document (outils/firestore.rules) ;
 //  - App Check (reCAPTCHA v3, invisible) bloque les robots si une clé est fournie dans firebase-config.js ;
 //  - les messages d'erreur ne révèlent jamais si une adresse a un compte.
@@ -28,7 +28,9 @@
     'auth/requires-recent-login':'Par sécurité, reconnecte-toi puis recommence.','auth/user-disabled':'Ce compte a été désactivé.','permission-denied':'Valide d\'abord ton adresse e-mail (lien reçu par e-mail).'};
   const pack=f=>f.join('\n').slice(0,40000),unpack=v=>typeof v==='string'?v.split('\n').filter(Boolean):Array.isArray(v)?v:[];
   window.BMAuth={
-    enabled,user:()=>user,verified:()=>!!(user&&user.emailVerified),
+    enabled,user:()=>user,
+    // vrai aussi pendant le démarrage, si la dernière visite était connectée
+    known(){try{return enabled()&&(!!user||(!mods&&!!localStorage.getItem('bm-auth')))}catch(e){return !!user}},verified:()=>!!(user&&user.emailVerified),
     warm(){if(enabled())init().catch(()=>{})},
     start(){try{if(enabled()&&localStorage.getItem('bm-auth'))init().catch(()=>{})}catch(e){}},
     onChange(f){subs.push(f)},
@@ -39,8 +41,9 @@
     async resend(){const {b}=await init();if(user)await b.sendEmailVerification(user)},
     async refresh(){await init();if(!user)return false;await user.reload();await user.getIdToken(true);subs.forEach(f=>f(user));return user.emailVerified},
     async signOut(){const {b}=await init();await b.signOut(auth)},
-    async load(){const {c}=await init();if(!user)return [];const s=await c.getDoc(c.doc(db,'users',user.uid));return s.exists()?unpack(s.data().fav):[]},
-    async save(fav){const {c}=await init();if(!user||!user.emailVerified)return;await c.setDoc(c.doc(db,'users',user.uid),{fav:pack(fav),t:c.serverTimestamp()})},
+    async load(){const {c}=await init();if(!user)return {fav:[],res:[]};await user.getIdToken(true);const s=await c.getDoc(c.doc(db,'users',user.uid));if(!s.exists())return {fav:[],res:[]};
+      let res=[];try{res=JSON.parse(s.data().res||'[]')}catch(e){}return {fav:unpack(s.data().fav),res:Array.isArray(res)?res:[]}},
+    async save(fav,res){const {c}=await init();if(!user||!user.emailVerified)return;await c.setDoc(c.doc(db,'users',user.uid),{fav:pack(fav),res:JSON.stringify(res||[]),t:c.serverTimestamp()})},
     async remove(pw){const {b,c}=await init();if(!user)return;await b.reauthenticateWithCredential(user,b.EmailAuthProvider.credential(user.email,pw));
       try{await c.deleteDoc(c.doc(db,'users',user.uid))}catch(e){}await b.deleteUser(user)}
   };

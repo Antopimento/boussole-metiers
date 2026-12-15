@@ -73,7 +73,8 @@ ajoute l'adresse de ton site, et demande l'indexation. Google met en général q
 
 ## Activer les comptes (une seule fois, 10 minutes, gratuit)
 
-Sans ça, le site marche quand même : les favoris restent sur l'appareil de chaque visiteur.
+Sans ça, le site marche quand même : les favoris restent sur l'appareil de chaque visiteur, et la carte « Garde ton résultat » reste cachée.
+Une fois les comptes activés, il faut un compte pour mettre une école en favori ou enregistrer un résultat.
 
 1. Va sur console.firebase.google.com et connecte-toi avec ton compte Google (tu tapes ton mot de passe toi-même).
 2. « Créer un projet », nom : boussole-metiers. Tu peux refuser Google Analytics. Reste sur l'offre **Spark (gratuite)** :
@@ -90,13 +91,35 @@ Sans ça, le site marche quand même : les favoris restent sur l'appareil de cha
 
 Pour voir les comptes créés ou en supprimer un : Authentication > Utilisateurs.
 
+## Recevoir un e-mail à chaque inscription (privé, gratuit)
+
+Le script tourne dans ton compte Google, pas sur le site : aucun visiteur ne peut y accéder.
+
+1. Va sur script.google.com avec **le même compte Google que Firebase** > Nouveau projet > nom : Alertes Boussole.
+2. Roue crantée > coche « Afficher le fichier manifeste appsscript.json ». Remplace son contenu par `outils/appsscript.json`.
+3. Dans `Code.gs`, colle `outils/alerte_inscriptions.gs`, puis écris l'ID de ton projet Firebase et ton adresse e-mail
+   en haut. **Fais-le seulement là-bas, jamais dans les fichiers du site** (ils sont publics).
+4. Choisis la fonction `installer` > Exécuter > accepte les autorisations. Tu reçois un e-mail de test.
+5. Ensuite, chaque inscription arrive par e-mail en 5 minutes environ. Regarde les spams la première fois.
+
+Ne partage ce projet Apps Script avec personne et ne le déploie jamais en « application Web ».
+Les adresses reçues sont des données personnelles : pas de publicité ni de transmission sans l'accord des personnes.
+Si quelqu'un demande à être effacé, supprime son compte dans Firebase et l'e-mail d'alerte.
+
+## Protection contre la copie
+
+- `LICENSE` : tous droits réservés. Si quelqu'un republie le site, tu peux demander son retrait à son hébergeur.
+- `app.js` refuse de fonctionner ailleurs que sur l'adresse officielle. Si l'adresse du site change, mets à jour
+  la liste au début de `app.js`, sinon le site s'affichera comme une copie.
+- Limite : le navigateur doit recevoir le code pour afficher le site, donc une copie reste techniquement possible.
+
 ## Sécurité maximale : la checklist (à faire une fois)
 
 Ce qui est déjà en place dans le code :
 - Les mots de passe ne passent jamais par le site : Firebase les stocke chiffrés (scrypt). Ni toi ni personne ne peut les lire.
 - La base est fermée par défaut. Un compte ne peut lire, écrire et supprimer que son propre document,
   et il doit avoir validé son e-mail pour écrire : ça empêche les faux comptes de remplir la base.
-- Chaque document est limité à 2 champs et 40 000 caractères, et la date d'écriture est fixée par le serveur.
+- Chaque document est limité à 3 champs et 70 000 caractères, et la date d'écriture est fixée par le serveur.
 - Mot de passe d'au moins 10 caractères avec lettres et chiffres, qui ne contient pas l'e-mail.
 - Les messages d'erreur ne disent jamais si une adresse a un compte (on ne peut pas « deviner » les inscrits).
 - Suppression du compte : il faut retaper son mot de passe. Déconnexion : les favoris sont effacés de l'appareil.
@@ -121,7 +144,7 @@ Ce que toi seul peux faire (le plus important en premier) :
    le service jusqu'au lendemain si les quotas gratuits sont dépassés).
 6. Une fois par an : Authentication > Utilisateurs, pour repérer des comptes suspects (des centaines créés d'un coup).
 
-Rien n'est inviolable à 100 %, mais avec tout ça, il n'y a presque rien à voler (des e-mails et des listes d'écoles)
+Rien n'est inviolable à 100 %, mais avec tout ça, il n'y a presque rien à voler (des e-mails, des listes d'écoles et des résultats de test)
 et voler ces données est très difficile.
 
 ## Pictogrammes des réponses
