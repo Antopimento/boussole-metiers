@@ -57,9 +57,12 @@ const LIST=()=>MODE==='m'?JM:MODE==='st'?J:J.filter(j=>PS.P[j[0]]);
    parmi les deux séries (questions.js + questions2.js), dans un ordre mélangé. Les questions FIXES sont toujours posées. */
 const FIXES=[/^Les matières que tu aimes vraiment/,/^Ta filière ou tes spécialités/,/^Pour te former/,/^Une classe prépa/,/^Te former en alternance/,/^Ta licence ou ton domaine/,/^Juste après le master/,/^Faire ton master en alternance/,/^Les matières que tu préfères/,/^Tu es en/,/^Deux ans de prépa ECG/,/^Le salaire, pour toi/,/^Étudier en alternance/];
 const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a};
-function drawQ(m){const all=byMode(m),parts=[...new Set(all.map(q=>q.s))],out=[];
+/* questions du dernier test de chaque parcours : si on refait le test, les autres questions passent en premier */
+const vues=()=>{try{return JSON.parse(localStorage.getItem('bm-vues')||'{}')||{}}catch(e){return{}}};
+function noteVues(){try{const v=vues();v[MODE]=Q.map(q=>q.q);localStorage.setItem('bm-vues',JSON.stringify(v))}catch(e){}}
+function drawQ(m){const vu=new Set(vues()[m]||[]),all=byMode(m),parts=[...new Set(all.map(q=>q.s))],out=[];
   for(const p of parts){const pool=all.filter(q=>q.s===p),n=pool.filter(q=>!q.b).length,fix=pool.filter(q=>FIXES.some(r=>r.test(q.q)));
-    out.push(...mix([...fix,...mix(pool.filter(q=>!fix.includes(q))).slice(0,Math.max(0,n-fix.length))]))}
+    out.push(...mix([...fix,...mix(pool.filter(q=>!fix.includes(q))).sort((a,b)=>vu.has(a.q)-vu.has(b.q)).slice(0,Math.max(0,n-fix.length))]))}
   return out}
 let MODE='pb',Q=drawQ('pb'),i=0,ans=Array(Q.length).fill(null),zone='',screen='intro';
 const blank=()=>Array(Q.length).fill(null);
@@ -95,7 +98,7 @@ const TILES={
 };
 let pickM=null;
 const started=()=>ans.some(a=>a!==null),finished=()=>ans.every(a=>a!==null);
-function startTest(m,z){MODE=m;Q=drawQ(m);ans=blank();zone=z;i=0;save();dataFor(m);ask()}
+function startTest(m,z){MODE=m;Q=drawQ(m);noteVues();ans=blank();zone=z;i=0;save();dataFor(m);ask()}
 function openMode(m){if(m==='er'){prevMode=MODE;erasmus()}else cityStep(m)}
 /* champ ville avec suggestions : onPick est appelé quand une ville est choisie, onEnter sur Entrée */
 function cityBox(z,sg,onChange,onEnter){
@@ -112,8 +115,9 @@ function intro(){
   const njobs=k=>new Set([...J,...JM].filter(j=>j[1]===k).map(j=>j[0])).size;
   render(`<section class="stage hx"><div class="stage-bg">${DIAL}</div>
     <h1>Trouve le métier<br><span class="grad">qui te ressemble.</span></h1>
-    <p class="lead">Réponds à quelques questions. La boussole te montre tes métiers et les écoles près de chez toi.</p>
+    <p class="lead">Réponds à quelques questions. La boussole te montre tes métiers et les écoles dans la ville de ton choix.</p>
     <div class="box"><div class="city"><label class="bfield">${I.pin}<input id="zone" type="text" role="combobox" aria-label="Ville où tu veux étudier" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" autocomplete="off" placeholder="Dans quelle ville veux-tu étudier ?" value="${esc(zone)}"></label><ul class="sug" id="sug" role="listbox"></ul><p class="bfield ber">${I.globe}Trouve ton école partout dans le monde</p></div>
+      <p class="bville">Envie d'étudier ailleurs ? Écris une grande ville, par exemple Paris : tu auras plus de choix.</p>
       <div class="brow"><div class="bchips" role="radiogroup" aria-label="Ton parcours">${Object.keys(TILES).map(k=>`<button role="radio" data-m="${k}" aria-checked="${k===pickM}">${TILES[k][0]}</button>`).join('')}</div><button class="bgo" id="go" aria-label="Commencer">${I.right}</button></div></div>
     <p class="hx-t"><span>${I.free}100 % gratuit</span><span>${I.lock}Sans inscription</span><span>${I.clock}10 minutes</span></p>
   </section>
@@ -144,7 +148,7 @@ const VILLES=['Paris','Lyon','Marseille','Toulouse','Bordeaux','Lille','Nantes',
 function cityStep(m){
   screen='city';const going=started(),same=going&&MODE===m&&!finished();
   render(`<section class="erw"><div class="erw-top"><button class="iconbtn" id="prev" aria-label="Retour">${I.left}</button><div class="erdots"></div><span class="erw-k">${MODES[m][2]} ${TILES[m][0]}</span></div>
-    <h2 class="erw-q">Dans quelle ville veux-tu étudier ?</h2><p class="erw-h">Pas forcément la tienne. On cherche dans un rayon de 50 km.</p>
+    <h2 class="erw-q">Dans quelle ville veux-tu étudier ?</h2><p class="erw-h">On cherche à 50 km autour. Envie d'étudier ailleurs ? Choisis une grande ville, par exemple Paris : tu auras plus de choix.</p>
     <div class="city"><label class="field erfield">${I.pin}<input id="zone" type="text" role="combobox" aria-label="Ville" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" autocomplete="off" placeholder="Ville ou code postal" value="${esc(zone)}"></label><ul class="sug" id="sug" role="listbox"></ul></div>
     <p class="hint" id="zh"></p>
     <div class="vils">${VILLES.map(v=>`<button data-v="${v}">${v}</button>`).join('')}</div>
@@ -453,13 +457,15 @@ function ask(){
     document.getElementById('next').onclick=()=>{if((ans[i]||[]).length)fwd()};
   });
 }
+/* réponses « aucune » : elles décochent les autres */
+const NONE=/^(Aucun|Rien|Je ne |Je lis peu|Je suis au collège|Peu importe|Pas grand-chose|Je préfère laisser)/;
 let lock=false;
 function choose(k){
   const q=Q[i];if(lock||k>=q.o.length)return;
   if(q.multi){
     let s=[...(ans[i]||[])];const mx=q.max||(/trois maximum/.test(q.h||'')?3:0);
-    const none=q.o[k][0].match(/^(Aucun|Rien|Je ne |Je lis peu|Je suis au collège)/);
-    if(s.includes(k))s=s.filter(x=>x!==k);else{if(none)s=[];else s=s.filter(x=>!q.o[x][0].match(/^(Aucun|Rien|Je ne |Je lis peu|Je suis au collège)/));if(mx&&s.length>=mx){toast(`${mx} réponses maximum`);return}s.push(k)}
+    const none=q.o[k][0].match(NONE);
+    if(s.includes(k))s=s.filter(x=>x!==k);else{if(none)s=[];else s=s.filter(x=>!q.o[x][0].match(NONE));if(mx&&s.length>=mx){toast(`${mx} réponses maximum`);return}s.push(k)}
     ans[i]=s.length?s:null;save();
     app.querySelectorAll('.opt').forEach(b=>{const on=s.includes(+b.dataset.k);b.classList.toggle('sel',on);b.setAttribute('aria-checked',on)});
     document.getElementById('next').disabled=!s.length;const n=app.querySelector('.qn');if(n)n.textContent=nSel(s);return;
