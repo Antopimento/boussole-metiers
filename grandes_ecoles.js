@@ -85,7 +85,7 @@ QB.push(
 ["J'adore l'adrénaline",{MKTS:2,CF:1,VIE:-1}],["Je la gère bien",{CF:1,CONS:1}],["Je préfère un rythme régulier",{VIE:1,AUD:1}],["Ça me bloque",{VIE:2}]]},
 {s:"Ton style",modes:"ge",q:"Face au risque, tu es plutôt…",o:[
 ["Tout miser sur une idée",{ENT:2,MKTS:1}],["Risques calculés",{CF:1,CONS:1,MKTS:1}],["La sécurité avant tout",{AUD:1,VIE:1}]]},
-{s:"Ton style",modes:"ge",multi:true,max:3,q:"Tes trois plus grandes qualités",o:[
+{s:"Ton style",modes:"ge",multi:true,max:3,q:"Tes trois plus grands atouts",o:[
 ["Rigueur",{AUD:2,A:1}],["Aisance à l'oral",{SALES:2,CONS:1,R:1}],["Créativité",{MKG:2,C:2}],["Logique, sens des chiffres",{MKTS:2,CF:1,A:2}],["Leadership",{ENT:1,CONS:1,O:1}],["Empathie, écoute",{RH:2,R:1}],["Résistance au stress",{CF:2,MKTS:1}],["Curiosité pour la tech",{TECH:2}],["Sens du concret",{OPS:2,M:1}]]},
 {s:"Ton style",modes:"ge",q:"Faire une présentation PowerPoint parfaite pour un patron…",o:[
 ["J'adore",{CONS:2,CF:1}],["Ça me va",{CONS:1}],["Bof, je préfère agir",{OPS:1,SALES:1}]]},

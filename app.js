@@ -55,7 +55,7 @@ const LIST=()=>MODE==='m'?JM:MODE==='st'?J:J.filter(j=>PS.P[j[0]]);
 /* ---------- état (sauvegardé sur l'appareil uniquement) ---------- */
 /* Tirage des questions : pour chaque partie, autant de questions que dans la 1re série, prises au hasard
    parmi les deux séries (questions.js + questions2.js), dans un ordre mélangé. Les questions FIXES sont toujours posées. */
-const FIXES=[/^Les matières que tu aimes vraiment/,/^Ta filière ou tes spécialités/,/^Pour te former/,/^Une classe prépa/,/^Te former en alternance/,/^Ta licence ou ton domaine/,/^Juste après le master/,/^Faire ton master en alternance/,/^Les matières que tu préfères/,/^Tu es en/,/^Deux ans de prépa ECG/,/^Le salaire, pour toi/,/^Étudier en alternance/];
+const FIXES=[/^Les matières que tu aimes vraiment/,/^Ta filière ou tes spécialités/,/^Pour te former/,/^Une classe prépa/,/^Te former en alternance/,/^Ta licence ou ton domaine/,/^Juste après le master/,/^Faire ton master en alternance/,/^Les matières que tu préfères/,/^Tu es en/,/^Deux ans de prépa ECG/,/^Le salaire, pour toi/,/^Étudier en alternance/,/^Ton niveau en maths/];
 const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a};
 /* questions du dernier test de chaque parcours : si on refait le test, les autres questions passent en premier */
 const vues=()=>{try{return JSON.parse(localStorage.getItem('bm-vues')||'{}')||{}}catch(e){return{}}};
@@ -637,13 +637,15 @@ function computeGE(){
   const raw={};for(const k in GEF){const mx=Math.max(4,Q.reduce((s,q)=>s+Math.max(0,...q.o.map(o=>o[1][k]||0)),0));raw[k]=Math.max(0,pts[k]||0)/mx}
   const top=Math.max(.01,...Object.values(raw)),fam={};for(const k in raw)fam[k]=raw[k]/top;
   const cl=v=>Math.round(Math.min(100,Math.max(0,v)));
-  return{pts,tn,fam,sal:cl((pts.SAL||0)/4*100),vie:cl(((pts.VIE||0)+1)/5*100)};
+  // réglages salaire / temps libre / maths : comparés au maximum possible avec les questions tirées
+  const mx=k=>Math.max(1,Q.reduce((s,q)=>s+Math.max(0,...q.o.map(o=>o[1][k]||0)),0));
+  return{pts,tn,fam,sal:cl((pts.SAL||0)/(mx('SAL')*.57)*100),vie:cl(((pts.VIE||0)+1)/(mx('VIE')*.5)*100),maths:(pts.MATH||0)>=mx('MATH')*.4};
 }
 function scoreGE(j){
   const {fam,tn,sal,vie,pts}=GEP,x=j[4];let d=0,a=0,b=0;j[2].forEach((v,k)=>{d+=v*tn[k];a+=v*v;b+=tn[k]*tn[k]});const cos=a&&b?d/Math.sqrt(a*b):0;
   const salN=x.x5?Math.min(1,x.x5/120):.5,vieN=(x.v-1)/2,ws=sal/100,wv=vie/100;
   let s=.6*(fam[j[1]]||0)+.2*cos+.2*(ws+wv?(ws*salN+wv*vieN)/(ws+wv):.5);
-  if(/quant/i.test(j[0])&&(pts.MATH||0)<3)s*=.75;
+  if(/quant/i.test(j[0])&&!GEP.maths)s*=.75;
   return Math.max(0,Math.min(1,s));
 }
 function geNear(la,lo){

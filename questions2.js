@@ -184,3 +184,101 @@ QB.push(
 {b:1,s:"Tes études",modes:"m",multi:true,q:"Ce que tu attends surtout de ton master",o:[
 ["Un long stage pour être embauché",{O:1,COM:1}],["Devenir très bon dans un domaine",{A:2}],["Rencontrer des professionnels",{R:2}],["Faire de la recherche",{SCI:2}],["Apprendre à diriger une équipe",{O:2}],["Partir à l'étranger",{COM:1,HOT:1,TRA:1}]]}
 );
+
+// ---------- Programme Grande École : questions ajoutées pour arriver à 50 + 50 ----------
+QB.push(
+{s:"Tes cours",modes:"ge",multi:true,q:"Le devoir que tu rends avec le plus de fierté",o:[
+["Un problème de maths bien résolu",{MATH:1,A:1,MKTS:1}],["Une dissertation bien construite",{CONS:2}],["Un exposé à l'oral",{SALES:1,R:2}],["Une affiche, une vidéo, un projet créatif",{MKG:2,C:1}],["Un travail de groupe que tu as organisé",{OPS:1,RH:1,O:1}],["Un projet en informatique",{TECH:2}]]},
+{s:"Tes cours",modes:"ge",multi:true,q:"Un thème de grand oral qui te tenterait",o:[
+["Pourquoi les marchés s'affolent-ils ?",{MKTS:2}],["Pourquoi paie-t-on plus cher une marque ?",{MKG:2}],["Une entreprise peut-elle vraiment être verte ?",{IMP:2}],["L'IA va-t-elle changer les métiers ?",{TECH:2,RH:1}],["Comment un colis traverse-t-il le monde en deux jours ?",{OPS:3}],["Pourquoi certaines start-ups échouent-elles ?",{ENT:2,CONS:1}]]},
+{s:"Tes cours",modes:"ge",multi:true,q:"Dans un graphique, ce qui t'intéresse",o:[
+["Vérifier que les chiffres sont justes",{AUD:3}],["Prévoir la suite de la courbe",{MKTS:2,A:1}],["Trouver l'explication",{CONS:2,A:1}],["Le rendre plus beau et plus clair",{MKG:1,C:2}],["Rien, les graphiques m'ennuient",{RH:1,SALES:1}]]},
+{s:"Tes cours",modes:"ge",q:"Face à un texte long et compliqué, tu…",o:[
+["Le résumes en trois idées",{CONS:2}],["Vérifies chaque détail",{AUD:2}],["Préfères en parler avec quelqu'un",{R:1,RH:1}],["Vas directement aux chiffres",{A:1,CF:1}]]},
+{s:"Tes cours",modes:"ge",multi:true,q:"Un cours que tu ajouterais à ton emploi du temps",o:[
+["Gérer son argent",{MKTS:1,AUD:1}],["Négocier et convaincre",{SALES:2,CF:1}],["Comprendre les gens et les équipes",{RH:3}],["Le droit des affaires",{CF:2,AUD:1}],["Créer une application",{TECH:3}],["Agir pour le climat",{IMP:3}],["Comprendre comment on fabrique les objets",{OPS:3}]]},
+{b:1,s:"Tes cours",modes:"ge",multi:true,q:"En maths, le chapitre qui te parle le plus",o:[
+["Les probabilités",{MATH:1,MKTS:2}],["Les statistiques",{MATH:1,TECH:1,CONS:1}],["Les fonctions",{MATH:1,A:1,CF:1}],["Les pourcentages, les calculs utiles au quotidien",{AUD:1,SALES:1}],["Aucun en particulier",{}]]},
+{b:1,s:"Tes cours",modes:"ge",multi:true,q:"En histoire-géo, tu préfères étudier…",o:[
+["L'histoire des entreprises et des inventions",{OPS:1,ENT:1}],["Les échanges entre pays",{INTL:1,OPS:1,SALES:1}],["Les conflits et la diplomatie",{IMP:2,INTL:1}],["Les crises économiques",{MKTS:2,CF:1}],["Les grands dirigeants",{CONS:2}],["Les luttes sociales",{RH:2,IMP:1}]]},
+{b:1,s:"Tes cours",modes:"ge",q:"Quand une notion d'économie est floue, tu…",o:[
+["Cherches un exemple d'entreprise connue",{CONS:1,MKG:1}],["Refais le calcul toi-même",{A:1,CF:1}],["Regardes une vidéo",{TECH:1}],["En discutes avec un ami",{R:1,RH:1}]]},
+{b:1,s:"Tes cours",modes:"ge",multi:true,q:"Le projet de classe où tu t'inscris",o:[
+["Une mini-entreprise",{ENT:3}],["Un concours de Bourse",{MKTS:3}],["Un concours d'éloquence",{SALES:1,CONS:1,R:1}],["Un projet pour la planète",{IMP:3}],["Le journal ou la radio du lycée",{MKG:2}],["Un hackathon",{TECH:3}],["L'organisation du bal ou du voyage",{OPS:2,O:1}]]},
+{b:1,s:"Tes cours",modes:"ge",q:"Un prof te rend une copie avec une erreur de notation en ta faveur…",o:[
+["Je le dis tout de suite",{AUD:2}],["J'hésite, puis je le dis",{}],["Je ne dis rien",{}]]},
+{b:1,s:"Tes cours",modes:"ge",multi:true,q:"Ce que tu retiens le plus facilement",o:[
+["Les chiffres",{CF:1,MKTS:1,AUD:1}],["Les prénoms et les visages",{SALES:1,RH:2}],["Les images, les slogans",{MKG:2}],["Les plans, les étapes",{OPS:2,O:1}],["Les arguments",{CONS:2}]]},
+{s:"Tes envies",modes:"ge",multi:true,q:"Une entreprise à visiter pendant une journée",o:[
+["Une salle de marché",{MKTS:3}],["Un atelier de luxe",{MKG:2}],["Un entrepôt géant automatisé",{OPS:3}],["Un incubateur de start-ups",{ENT:3}],["Un cabinet de conseil",{CONS:3}],["Une organisation internationale",{IMP:3}],["Le siège d'une entreprise du numérique",{TECH:3}]]},
+{s:"Tes envies",modes:"ge",multi:true,q:"Le film ou la série qui te tente",o:[
+["Les coulisses de la finance",{CF:1,MKTS:2}],["L'ascension d'un patron parti de rien",{ENT:3}],["Les coulisses de la mode",{MKG:3}],["Une enquête sur une fraude",{AUD:3}],["La naissance d'un géant du web",{TECH:2}],["Un combat pour une cause",{IMP:2}]]},
+{s:"Tes envies",modes:"ge",multi:true,q:"On te confie un stand à la fête du lycée. Tu t'occupes de…",o:[
+["La caisse et les comptes",{AUD:3}],["L'affiche et la pub",{MKG:3}],["L'achat du matériel au meilleur prix",{OPS:3}],["Attirer les gens et vendre",{SALES:3}],["Répartir les rôles de l'équipe",{RH:2,O:1}],["Trouver le concept",{ENT:2,C:1}]]},
+{s:"Tes envies",modes:"ge",multi:true,q:"Les réussites qui t'impressionnent",o:[
+["Négocier un accord à plusieurs millions",{CF:2,SALES:1}],["Transformer une idée en entreprise",{ENT:3}],["Sauver une entreprise en difficulté",{CONS:3}],["Réunir une équipe soudée",{RH:3}],["Améliorer la vie de milliers de personnes",{IMP:3}],["Prévoir une tendance avant tout le monde",{MKTS:2,TECH:1}]]},
+{s:"Tes envies",modes:"ge",multi:true,q:"Un produit que tu aimerais gérer",o:[
+["Une appli",{TECH:3}],["Une paire de baskets",{MKG:2,OPS:1}],["Une voiture électrique",{OPS:3}],["Une carte bancaire pour les jeunes",{MKTS:1,TECH:1,CF:1}],["Une marque de chocolat équitable",{IMP:2,MKG:1}]]},
+{s:"Tes envies",modes:"ge",multi:true,q:"Les personnes avec qui tu aimerais déjeuner",o:[
+["Une gérante de fonds",{MKTS:2,CF:1}],["Une créatrice d'application",{TECH:2,ENT:1}],["Un directeur artistique",{MKG:2}],["Une consultante qui conseille des ministres",{CONS:2,IMP:1}],["La patronne d'une usine",{OPS:2}],["Un directeur des ressources humaines",{RH:2}],["Un grand vendeur",{SALES:2}]]},
+{s:"Tes envies",modes:"ge",multi:true,q:"Une idée de business qui te ressemble",o:[
+["Revendre des vêtements",{SALES:2,ENT:1}],["Créer un service en ligne",{TECH:2,ENT:1}],["Organiser des événements",{MKG:1,OPS:1,ENT:1}],["Donner des cours, former",{RH:2}],["Réparer ou recycler",{IMP:2,OPS:1}],["Aucune, je préfère être salarié",{AUD:1,VIE:1}]]},
+{b:1,s:"Tes envies",modes:"ge",multi:true,q:"Ta matinée de travail idéale",o:[
+["Suivre les marchés dès 8 h",{MKTS:3}],["Appeler des clients",{SALES:3}],["Travailler un gros dossier",{CF:2,A:1}],["Choisir les visuels d'une campagne",{MKG:3}],["Faire passer des entretiens d'embauche",{RH:3}],["Vérifier que les livraisons avancent",{OPS:3}],["Réunir l'équipe qui construit l'appli",{TECH:3}]]},
+{b:1,s:"Tes envies",modes:"ge",multi:true,q:"Un prix que tu aimerais gagner",o:[
+["Meilleure jeune entreprise",{ENT:3}],["Meilleure campagne de pub",{MKG:3}],["Projet le plus utile à la société",{IMP:3}],["Meilleur vendeur de l'année",{SALES:3}],["Plus belle opération financière",{CF:3}],["Entreprise où l'on travaille le mieux",{RH:3}]]},
+{b:1,s:"Tes envies",modes:"ge",multi:true,q:"Dans un magasin, ce que tu remarques",o:[
+["Les prix et les promotions",{SALES:1,AUD:1}],["La vitrine, l'ambiance",{MKG:3}],["Les rayons vides ou mal rangés",{OPS:3}],["La façon dont l'équipe t'accueille",{RH:2}],["Le paiement, les écrans, l'appli",{TECH:2}],["D'où viennent les produits",{IMP:2}]]},
+{b:1,s:"Tes envies",modes:"ge",multi:true,q:"Un stage d'une semaine : tu choisis…",o:[
+["Dans une banque",{CF:2,MKTS:1}],["Dans un cabinet d'audit",{AUD:3}],["Dans une marque",{MKG:2}],["Dans une start-up",{ENT:2,TECH:1}],["Dans une mairie ou une association",{IMP:3}],["Dans un service de recrutement",{RH:3}],["Dans un port ou une plateforme logistique",{OPS:3}]]},
+{b:1,s:"Tes envies",modes:"ge",multi:true,q:"Les mots qui te donnent envie",o:[
+["Objectif",{SALES:2}],["Stratégie",{CONS:3}],["Investissement",{CF:2,MKTS:2}],["Innovation",{TECH:2,ENT:1}],["Solidarité",{IMP:3}],["Création",{MKG:2,C:1}],["Précision",{AUD:3}],["Équipe",{RH:2}]]},
+{b:1,s:"Tes envies",modes:"ge",multi:true,q:"Tu as un an devant toi et un budget. Tu…",o:[
+["Pars travailler à l'étranger",{INTL:3}],["Montes ton projet",{ENT:3}],["Aides une association",{IMP:3}],["Suis une formation en finance ou en code",{MKTS:1,TECH:1,CF:1}],["Enchaînes les stages",{CONS:2}]]},
+{b:1,s:"Tes envies",modes:"ge",multi:true,q:"Une marque change de logo. Tu te demandes…",o:[
+["Si c'est réussi",{MKG:3}],["Combien ça a coûté",{AUD:2,CF:1}],["Si elle vendra plus",{SALES:2}],["Pourquoi elle l'a fait",{CONS:2}],["Rien, ça m'est égal",{}]]},
+{b:1,s:"Tes envies",modes:"ge",multi:true,q:"Les métiers que tu aimerais comprendre",o:[
+["Banquier d'affaires",{CF:3}],["Auditrice",{AUD:3}],["Consultant",{CONS:3}],["Product manager",{TECH:3}],["Responsable de la supply chain",{OPS:3}],["Spécialiste de la finance durable",{IMP:3}],["Responsable grands comptes",{SALES:3}]]},
+{s:"Ton style",modes:"ge",multi:true,q:"Dans un projet, le moment que tu préfères",o:[
+["Le début, quand tout est possible",{ENT:2,C:1}],["La préparation du planning",{OPS:3}],["La vérification finale",{AUD:3}],["La présentation",{SALES:1,CONS:2}],["Le bilan avec l'équipe",{RH:3}]]},
+{s:"Ton style",modes:"ge",q:"On te donne un dossier de 80 pages pour demain…",o:[
+["Je relève le défi, même tard le soir",{CF:2,VIE:-1}],["Je cherche l'essentiel",{CONS:2}],["Je le partage avec d'autres",{RH:1,O:1}],["Je demande un délai",{VIE:1}]]},
+{s:"Ton style",modes:"ge",multi:true,q:"Ce qui te fatigue vite",o:[
+["Refaire la même chose",{CONS:1,ENT:1}],["Parler toute la journée",{AUD:1,TECH:1}],["Les tableaux de chiffres",{MKG:1,RH:1}],["Le flou, l'imprévu",{AUD:2,OPS:1}],["Les projets trop lents",{MKTS:1,SALES:1}]]},
+{s:"Ton style",modes:"ge",multi:true,q:"Pour convaincre, ton arme, c'est…",o:[
+["Les chiffres",{CF:1,A:1,AUD:1}],["L'émotion",{MKG:2}],["L'écoute",{RH:2,SALES:1}],["La logique",{CONS:2}],["L'enthousiasme",{SALES:2,ENT:1}]]},
+{b:1,s:"Ton style",modes:"ge",multi:true,q:"Ton bureau idéal",o:[
+["Une tour dans un quartier d'affaires",{CF:1,MKTS:1,AUD:1}],["Un espace ouvert de start-up",{TECH:2,ENT:1}],["Chez les clients, en déplacement",{CONS:2,SALES:1}],["Près des équipes, sur un site",{OPS:3}],["Chez moi, une partie de la semaine",{VIE:1,TECH:1}],["Un lieu créatif",{MKG:2}]]},
+{b:1,s:"Ton style",modes:"ge",multi:true,q:"Deux amis se disputent. Tu…",o:[
+["Écoutes chacun",{RH:3}],["Cherches un accord",{SALES:1,CF:1}],["Analyses d'où vient le problème",{CONS:2}],["Attends que ça passe",{}]]},
+{b:1,s:"Ton style",modes:"ge",multi:true,q:"Tu prépares un voyage entre amis. Ton rôle, c'est…",o:[
+["Tenir le budget",{AUD:3}],["Organiser le trajet et les horaires",{OPS:3}],["Trouver les plus beaux endroits",{MKG:2}],["Mettre tout le monde d'accord",{RH:2}],["Négocier les prix",{SALES:2}],["Trouver la bonne appli",{TECH:2}]]},
+{b:1,s:"Ton style",modes:"ge",q:"Une décision à prendre sans toutes les informations…",o:[
+["Je me lance",{ENT:2,MKTS:1}],["Je calcule les chances",{MKTS:1,A:2}],["J'attends d'en savoir plus",{AUD:2}],["Je demande à des gens d'expérience",{CONS:1,R:1}]]},
+{b:1,s:"Ton style",modes:"ge",multi:true,q:"Les remarques qu'on te fait souvent",o:[
+["« Tu parles à tout le monde »",{SALES:2,R:1}],["« Tu vois toutes les erreurs »",{AUD:3}],["« Tu as toujours une idée »",{ENT:1,MKG:1,C:1}],["« Tu es très organisé »",{OPS:2,O:1}],["« Tu restes calme »",{MKTS:1,CF:1}],["« On peut se confier à toi »",{RH:3}]]},
+{b:1,s:"Ton style",modes:"ge",q:"Perdre une compétition, pour toi…",o:[
+["Ça me donne envie de recommencer",{SALES:2,MKTS:1}],["J'analyse ce qui n'a pas marché",{CONS:1,A:1}],["Ce n'est pas grave, on s'est amusés",{VIE:1,RH:1}]]},
+{b:1,s:"Ton style",modes:"ge",multi:true,q:"Les outils que tu prendrais plaisir à maîtriser",o:[
+["Un tableur",{AUD:2,CF:1}],["Un langage de programmation",{TECH:2,MKTS:1}],["Un logiciel de création",{MKG:2,C:1}],["Un logiciel de présentation",{CONS:2}],["Un fichier clients",{SALES:2}],["Un outil de planning",{OPS:2}]]},
+{s:"Ta vie",modes:"ge",multi:true,q:"Ce que tu attends de ton premier emploi",o:[
+["Un bon salaire",{SAL:2}],["Apprendre vite",{CONS:1,CF:1}],["Une bonne équipe",{RH:1,VIE:1}],["Partir à l'étranger",{INTL:2}],["Être utile",{IMP:2}],["Des horaires raisonnables",{VIE:2}]]},
+{b:1,s:"Ta vie",modes:"ge",multi:true,q:"À 40 ans, tu seras fier si…",o:[
+["Tu diriges une grande équipe",{CONS:1,OPS:1,O:1}],["Tu as créé des emplois",{ENT:2,RH:1}],["Tu es à l'abri financièrement",{SAL:2}],["Tu as du temps pour tes proches",{VIE:2}],["Tu as changé quelque chose dans la société",{IMP:3}]]},
+{b:1,s:"Ta vie",modes:"ge",q:"Répondre à un message de travail le soir…",o:[
+["Oui, si c'est important",{CF:1,CONS:1}],["Rarement",{VIE:1}],["Jamais, le soir c'est pour moi",{VIE:2}]]},
+{b:1,s:"Ta vie",modes:"ge",q:"Deux offres d'emploi. Tu choisis…",o:[
+["La mieux payée, avec plus d'heures",{SAL:2,CF:1,VIE:-1}],["La moins payée, avec plus de temps libre",{VIE:2}],["La plus utile aux autres",{IMP:2}],["Celle où tu apprendras le plus",{CONS:1,TECH:1}]]},
+{b:1,s:"Ta vie",modes:"ge",multi:true,q:"Les avantages qui te feraient choisir une entreprise",o:[
+["Le télétravail",{VIE:1,TECH:1}],["Les missions à l'étranger",{INTL:2}],["Les primes",{SAL:2,SALES:1}],["Évoluer vite",{CONS:1,CF:1}],["Ses engagements pour la planète",{IMP:2}],["Les formations",{RH:1}]]},
+{b:1,s:"Ton parcours",modes:"ge",multi:true,q:"Ce qui t'attire dans une grande école",o:[
+["Le réseau d'anciens élèves",{SALES:1,CONS:1}],["Les séjours à l'étranger",{INTL:2}],["Les associations étudiantes",{MKG:1,RH:1}],["Les stages",{CONS:1}],["Le nom sur le CV",{PREPA:1}],["Rien de spécial",{UNI:1}]]},
+{b:1,s:"Ton parcours",modes:"ge",q:"Travailler beaucoup pendant deux ans pour viser une très bonne école…",o:[
+["Je suis prêt",{PREPA:2}],["Peut-être, si on m'accompagne",{PREPA:1}],["Je préfère un rythme plus équilibré",{PB:1,UNI:1}]]},
+{b:1,s:"Ton parcours",modes:"ge",q:"Les concours…",o:[
+["Ça me motive",{PREPA:1}],["Ça me stresse, mais je peux le faire",{}],["Je préfère être jugé sur mon dossier",{UNI:1,PB:1}]]},
+{b:1,s:"Ton parcours",modes:"ge",q:"Être entouré d'élèves très forts…",o:[
+["Ça me pousse vers le haut",{PREPA:1}],["Ça m'est égal",{}],["Ça me ferait douter",{PB:1}]]},
+{b:1,s:"Ton parcours",modes:"ge",multi:true,q:"Comment tu aimes apprendre",o:[
+["Des cours approfondis",{PREPA:1,UNI:1}],["Des projets concrets",{PB:1}],["Directement en entreprise",{ALT:1}],["En petits groupes",{PB:1}],["Seul, à mon rythme",{UNI:1}]]}
+);

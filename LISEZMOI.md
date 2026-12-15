@@ -23,11 +23,11 @@ Tu peux aussi changer le texte affiché aux visiteurs dans `"message"`.
 |---|---|
 | `config.json` | Mode maintenance et son message |
 | `questions.js` | La série A (parties, choix multiples, parcours concernés) et les secteurs |
-| `questions2.js` | La série B et les questions ajoutées. Séries A et B : 50 questions chacune en Stage, Après le bac et Master (33 et 20 en Grande École). Si on refait le test, les questions pas encore vues passent en premier ; seules celles de `FIXES` (app.js) reviennent toujours. Ajouter une question : toujours à la fin du fichier ; en retirer une : `off:1` |
+| `questions2.js` | La série B et les questions ajoutées. Séries A et B : 50 questions chacune, dans les quatre parcours. Si on refait le test, les questions pas encore vues passent en premier ; seules celles de `FIXES` (app.js) reviennent toujours. Ajouter une question : toujours à la fin du fichier ; en retirer une : `off:1` |
 | `metiers.js` | 200 métiers (stage et après bac) |
 | `metiers_master.js` | 80 métiers niveau master. Après un ajout de métier : `node outils/relier_metiers.js` (stage, master) et `outils/build_parcoursup.js` (après le bac) pour le relier aux formations |
 | `ecoles.js` | Classements des écoles de commerce (SIGEM, Financial Times) et leurs campus : à mettre à jour chaque année |
-| `grandes_ecoles.js` | Parcours « Grandes écoles » : 29 métiers de commerce/finance/conseil avec leurs salaires, et ses 33 questions |
+| `grandes_ecoles.js` | Parcours « Grandes écoles » : 29 métiers de commerce/finance/conseil avec leurs salaires, et ses premières questions (la suite est dans `questions2.js`) |
 | `index.html` | L'apparence et la logique de la page |
 | `erasmus.json` | Onglet Erasmus : les écoles à l'étranger où sont partis les élèves de chaque établissement français (données Erasmus+ 2022-2024), générée par `outils/build_erasmus.py` |
 | `carte.json` | Fond de carte du monde de l'onglet Erasmus (Natural Earth, domaine public), généré par `outils/build_carte.py` |
