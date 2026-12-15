@@ -123,3 +123,7 @@ Ce que toi seul peux faire (le plus important en premier) :
 
 Rien n'est inviolable à 100 %, mais avec tout ça, il n'y a presque rien à voler (des e-mails et des listes d'écoles)
 et voler ces données est très difficile.
+
+## Pictogrammes des réponses
+
+Le fichier `picto.js` contient un emoji par réponse, dans l'ordre des réponses de chaque question. Si tu changes le texte d'une question ou le nombre de ses réponses, mets aussi `picto.js` à jour : sinon le site affiche simplement A, B, C à la place des emojis.
