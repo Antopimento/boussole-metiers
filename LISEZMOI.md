@@ -150,3 +150,7 @@ et voler ces données est très difficile.
 ## Pictogrammes des réponses
 
 Le fichier `picto.js` contient un emoji par réponse, dans l'ordre des réponses de chaque question. Si tu changes le texte d'une question ou le nombre de ses réponses, mets aussi `picto.js` à jour : sinon le site affiche simplement A, B, C à la place des emojis.
+
+## Après chaque modification
+
+Dans `index.html`, change le numéro `?v=…` derrière les fichiers `.js` (par exemple la date et l'heure) : les visiteurs reçoivent alors la nouvelle version tout de suite.
